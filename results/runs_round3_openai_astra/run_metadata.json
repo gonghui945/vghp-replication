@@ -1,0 +1,49 @@
+{
+  "date": "2026-12-10",
+  "model_configured": "gpt-6.2-astra",
+  "runtime": "Codex",
+  "dataset": "T1-R3",
+  "prompt": "code/prompts/openai_round3_codex.md",
+  "comparison_runtimes": {
+    "gpt-6.2-sol": "Codex",
+    "Claude": "Claude Code"
+  },
+  "runs": [
+    {
+      "batch": 10,
+      "run": "astra_round3_batch10",
+      "file": "astra_batch10.json",
+      "result_sha256": "f4e346957450a335b3045c700ab96fbfa5917265e3fda2339b76b41203538a3a",
+      "inputs": 20,
+      "fresh_context": true,
+      "reported_full_read": true
+    },
+    {
+      "batch": 11,
+      "run": "astra_round3_batch11",
+      "file": "astra_batch11.json",
+      "result_sha256": "136a4d35dc68961b734d3b0a68743b3a9f984fe8607c85450ab1eeb4e0329fa9",
+      "inputs": 20,
+      "fresh_context": true,
+      "reported_full_read": true
+    },
+    {
+      "batch": 12,
+      "run": "astra_round3_batch12",
+      "file": "astra_batch12.json",
+      "result_sha256": "9bc6d19f7835a855336fb52563c74910ce681561133255af15727cd1d9939833",
+      "inputs": 20,
+      "fresh_context": true,
+      "reported_full_read": true
+    },
+    {
+      "batch": 13,
+      "run": "astra_round3_batch13",
+      "file": "astra_batch13.json",
+      "result_sha256": "905c1e204ae4a8de0c03aecbf5366d0dedfeb3da75fa95a6b1cb606a7f5e435c",
+      "inputs": 20,
+      "fresh_context": true,
+      "reported_full_read": true
+    }
+  ]
+}

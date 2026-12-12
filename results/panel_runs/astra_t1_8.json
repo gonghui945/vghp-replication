@@ -1,0 +1,189 @@
+{
+  "batch": 8,
+  "answers": [
+    {
+      "id": "c141",
+      "has_sig_verification": "YES",
+      "evidence_lines": [
+        148
+      ],
+      "confidence": 1,
+      "rationale": "placeBet compares the signer to the address returned by ecrecover."
+    },
+    {
+      "id": "c142",
+      "has_sig_verification": "NO",
+      "evidence_lines": [],
+      "confidence": 1,
+      "rationale": "The only ecrecover expression appears in a TODO comment."
+    },
+    {
+      "id": "c143",
+      "has_sig_verification": "YES",
+      "evidence_lines": [
+        232,
+        270,
+        286
+      ],
+      "confidence": 1,
+      "rationale": "trade, availableVolume, and cancelOrder each call ecrecover on a prefixed order hash."
+    },
+    {
+      "id": "c144",
+      "has_sig_verification": "NO",
+      "evidence_lines": [],
+      "confidence": 1,
+      "rationale": "The token stores registration keys as strings and uses caller addresses for permissions. It contains no recovery call."
+    },
+    {
+      "id": "c145",
+      "has_sig_verification": "YES",
+      "evidence_lines": [
+        13
+      ],
+      "confidence": 1,
+      "rationale": "eccVerify assigns the result of ecrecover to its named return value."
+    },
+    {
+      "id": "c146",
+      "has_sig_verification": "YES",
+      "evidence_lines": [
+        119
+      ],
+      "confidence": 1,
+      "rationale": "transferPreSigned calls ecrecover when the supplied recovery identifier is 27 or 28."
+    },
+    {
+      "id": "c147",
+      "has_sig_verification": "YES",
+      "evidence_lines": [
+        108
+      ],
+      "confidence": 1,
+      "rationale": "validateInputNote calls ecrecover to obtain the address it checks against the note registry."
+    },
+    {
+      "id": "c148",
+      "has_sig_verification": "YES",
+      "evidence_lines": [
+        213,
+        243
+      ],
+      "confidence": 1,
+      "rationale": "transferProxy and approveProxy each compare the source address with the result of ecrecover."
+    },
+    {
+      "id": "c149",
+      "has_sig_verification": "YES",
+      "evidence_lines": [
+        152,
+        157
+      ],
+      "confidence": 1,
+      "rationale": "_validSignature calls ecrecover once for each of the two supplied signatures."
+    },
+    {
+      "id": "c150",
+      "has_sig_verification": "YES",
+      "evidence_lines": [
+        234,
+        270,
+        286
+      ],
+      "confidence": 1,
+      "rationale": "trade, availableVolume, and cancelOrder use ecrecover in their order checks."
+    },
+    {
+      "id": "c151",
+      "has_sig_verification": "YES",
+      "evidence_lines": [
+        164
+      ],
+      "confidence": 1,
+      "rationale": "isValidSignature compares the supplied signer to ecrecover on a prefixed hash."
+    },
+    {
+      "id": "c152",
+      "has_sig_verification": "NO",
+      "evidence_lines": [],
+      "confidence": 1,
+      "rationale": "The game calls an external random function and checks caller addresses. It contains no recovery call."
+    },
+    {
+      "id": "c153",
+      "has_sig_verification": "YES",
+      "evidence_lines": [
+        257,
+        294,
+        311
+      ],
+      "confidence": 1,
+      "rationale": "trade, availableVolume, and cancelOrder each call ecrecover."
+    },
+    {
+      "id": "c154",
+      "has_sig_verification": "NO",
+      "evidence_lines": [],
+      "confidence": 1,
+      "rationale": "Ownership checks use msg.sender, and token approvals use allowances. The file contains no recovery call."
+    },
+    {
+      "id": "c155",
+      "has_sig_verification": "YES",
+      "evidence_lines": [
+        366
+      ],
+      "confidence": 1,
+      "rationale": "The internal recover function decodes the signature and returns ecrecover."
+    },
+    {
+      "id": "c156",
+      "has_sig_verification": "YES",
+      "evidence_lines": [
+        255
+      ],
+      "confidence": 1,
+      "rationale": "buyImplementation calls ecrecover before checking the address against isKycSigner."
+    },
+    {
+      "id": "c157",
+      "has_sig_verification": "YES",
+      "evidence_lines": [
+        275,
+        313,
+        329
+      ],
+      "confidence": 1,
+      "rationale": "trade, availableVolume, and cancelOrder compare the result of ecrecover with the expected address."
+    },
+    {
+      "id": "c158",
+      "has_sig_verification": "YES",
+      "evidence_lines": [
+        263,
+        304,
+        320
+      ],
+      "confidence": 1,
+      "rationale": "BITOX calls ecrecover when checking trades, available volume, and order cancellations."
+    },
+    {
+      "id": "c159",
+      "has_sig_verification": "YES",
+      "evidence_lines": [
+        180
+      ],
+      "confidence": 1,
+      "rationale": "verifySender checks whether ecrecover returns delegatedSigner."
+    },
+    {
+      "id": "c160",
+      "has_sig_verification": "YES",
+      "evidence_lines": [
+        229
+      ],
+      "confidence": 1,
+      "rationale": "buyRecipient calls ecrecover on the hash of msg.sender and checks the result against signer."
+    }
+  ]
+}

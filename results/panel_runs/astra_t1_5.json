@@ -1,0 +1,161 @@
+{
+  "batch": 5,
+  "answers": [
+    {
+      "id": "c081",
+      "has_sig_verification": "NO",
+      "evidence_lines": [],
+      "confidence": 1,
+      "rationale": "The owner check compares msg.sender with owner, and release calls the token transfer function."
+    },
+    {
+      "id": "c082",
+      "has_sig_verification": "NO",
+      "evidence_lines": [],
+      "confidence": 1,
+      "rationale": "The ecrecover expression in transferFrom appears only in a line comment."
+    },
+    {
+      "id": "c083",
+      "has_sig_verification": "NO",
+      "evidence_lines": [],
+      "confidence": 1,
+      "rationale": "Token transfers check balances and allowances, and the fallback throws. Neither invokes recovery."
+    },
+    {
+      "id": "c084",
+      "has_sig_verification": "YES",
+      "evidence_lines": [
+        185
+      ],
+      "confidence": 1,
+      "rationale": "The convict function calls ecrecover and compares the returned address with the server owner."
+    },
+    {
+      "id": "c085",
+      "has_sig_verification": "NO",
+      "evidence_lines": [],
+      "confidence": 1,
+      "rationale": "The fallback calls deposit, which uses balances, timestamps and arithmetic. The file contains no recovery call."
+    },
+    {
+      "id": "c086",
+      "has_sig_verification": "NO",
+      "evidence_lines": [],
+      "confidence": 1,
+      "rationale": "Role checks use sender addresses and stored memberships. The token implementation contains no recovery call."
+    },
+    {
+      "id": "c087",
+      "has_sig_verification": "NO",
+      "evidence_lines": [],
+      "confidence": 1,
+      "rationale": "The allowance declaration and token functions contain no recovery call. The mention of ecrecover appears in a comment."
+    },
+    {
+      "id": "c088",
+      "has_sig_verification": "NO",
+      "evidence_lines": [],
+      "confidence": 1,
+      "rationale": "The ERC20 implementation manages allowances, minting and pausing without a recovery call."
+    },
+    {
+      "id": "c089",
+      "has_sig_verification": "YES",
+      "evidence_lines": [
+        209,
+        236,
+        248
+      ],
+      "confidence": 1,
+      "rationale": "trade, availableVolume and cancelOrder each call ecrecover on an order hash."
+    },
+    {
+      "id": "c090",
+      "has_sig_verification": "NO",
+      "evidence_lines": [],
+      "confidence": 1,
+      "rationale": "Bidding uses msg.sender, and SafeMath computes the deadline. Neither contract calls a recovery primitive."
+    },
+    {
+      "id": "c091",
+      "has_sig_verification": "YES",
+      "evidence_lines": [
+        138
+      ],
+      "confidence": 1,
+      "rationale": "buyRecipient calls ecrecover on a hash of msg.sender and compares the result with signer."
+    },
+    {
+      "id": "c092",
+      "has_sig_verification": "YES",
+      "evidence_lines": [
+        220,
+        275,
+        295
+      ],
+      "confidence": 1,
+      "rationale": "trade, availableVolume and cancelOrder each call ecrecover on a prefixed order digest."
+    },
+    {
+      "id": "c093",
+      "has_sig_verification": "NO",
+      "evidence_lines": [],
+      "confidence": 1,
+      "rationale": "The ecrecover expression in transfer appears only in a line comment."
+    },
+    {
+      "id": "c094",
+      "has_sig_verification": "NO",
+      "evidence_lines": [],
+      "confidence": 1,
+      "rationale": "The Ownable constructor assigns msg.sender to owner. Its ecrecover expression appears only in a comment."
+    },
+    {
+      "id": "c095",
+      "has_sig_verification": "NO",
+      "evidence_lines": [],
+      "confidence": 1,
+      "rationale": "The token lock checks ownership, balances and elapsed time. Its source contains no recovery call."
+    },
+    {
+      "id": "c096",
+      "has_sig_verification": "YES",
+      "evidence_lines": [
+        100
+      ],
+      "confidence": 1,
+      "rationale": "ECRecovery.recover returns the result of ecrecover after parsing the signature."
+    },
+    {
+      "id": "c097",
+      "has_sig_verification": "NO",
+      "evidence_lines": [],
+      "confidence": 1,
+      "rationale": "The allowance getter returns a mapping entry. Its ecrecover expression appears only in a comment."
+    },
+    {
+      "id": "c098",
+      "has_sig_verification": "NO",
+      "evidence_lines": [],
+      "confidence": 1,
+      "rationale": "Participation and voting check msg.sender and tx.origin. The contest code contains no recovery call."
+    },
+    {
+      "id": "c099",
+      "has_sig_verification": "YES",
+      "evidence_lines": [
+        341
+      ],
+      "confidence": 1,
+      "rationale": "isValidSignature compares signer with the result of ecrecover on a prefixed message hash."
+    },
+    {
+      "id": "c100",
+      "has_sig_verification": "NO",
+      "evidence_lines": [],
+      "confidence": 1,
+      "rationale": "The reserve uses token transfers, approvals and owner checks without calling a recovery primitive."
+    }
+  ]
+}

@@ -1,0 +1,165 @@
+{
+  "batch": 6,
+  "answers": [
+    {
+      "id": "c101",
+      "has_sig_verification": "YES",
+      "evidence_lines": [
+        234
+      ],
+      "confidence": 1,
+      "rationale": "buyRecipient calls the Solidity recovery builtin and compares the result with signer."
+    },
+    {
+      "id": "c102",
+      "has_sig_verification": "YES",
+      "evidence_lines": [
+        161,
+        251
+      ],
+      "confidence": 1,
+      "rationale": "Both expire and orderMatch call the Solidity recovery builtin in executable conditions."
+    },
+    {
+      "id": "c103",
+      "has_sig_verification": "NO",
+      "evidence_lines": [],
+      "confidence": 1,
+      "rationale": "The token uses sender and balance checks and contains no recovery calls."
+    },
+    {
+      "id": "c104",
+      "has_sig_verification": "NO",
+      "evidence_lines": [],
+      "confidence": 1,
+      "rationale": "The sole ecrecover expression appears in a line comment."
+    },
+    {
+      "id": "c105",
+      "has_sig_verification": "NO",
+      "evidence_lines": [],
+      "confidence": 1,
+      "rationale": "The ecrecover expression in balanceOf is commented out. The approval callback targets the spender."
+    },
+    {
+      "id": "c106",
+      "has_sig_verification": "NO",
+      "evidence_lines": [],
+      "confidence": 1,
+      "rationale": "The recovery reference is in a comment. The cited function implements transferFrom."
+    },
+    {
+      "id": "c107",
+      "has_sig_verification": "YES",
+      "evidence_lines": [
+        118
+      ],
+      "confidence": 1,
+      "rationale": "The internal recoverSigner helper returns the result of ecrecover."
+    },
+    {
+      "id": "c108",
+      "has_sig_verification": "NO",
+      "evidence_lines": [],
+      "confidence": 1,
+      "rationale": "The recovery reference is in a comment. The cited function updates airdrop balances."
+    },
+    {
+      "id": "c109",
+      "has_sig_verification": "NO",
+      "evidence_lines": [],
+      "confidence": 1,
+      "rationale": "The recovery reference is in a comment. The cited line declares the ERC20 approve method."
+    },
+    {
+      "id": "c110",
+      "has_sig_verification": "YES",
+      "evidence_lines": [
+        261,
+        297,
+        313
+      ],
+      "confidence": 1,
+      "rationale": "trade, availableVolume, and cancelOrder each call ecrecover to obtain the signer address."
+    },
+    {
+      "id": "c111",
+      "has_sig_verification": "YES",
+      "evidence_lines": [
+        363,
+        370
+      ],
+      "confidence": 1,
+      "rationale": "validateOrder and cancelOrder each call ecrecover in a require condition."
+    },
+    {
+      "id": "c112",
+      "has_sig_verification": "NO",
+      "evidence_lines": [],
+      "confidence": 1,
+      "rationale": "AquaToken and its supporting contracts contain no builtin or assembly recovery calls."
+    },
+    {
+      "id": "c113",
+      "has_sig_verification": "YES",
+      "evidence_lines": [
+        176
+      ],
+      "confidence": 1,
+      "rationale": "placeBet calls ecrecover on the prefixed hash and compares the recovered address with secretSigner."
+    },
+    {
+      "id": "c114",
+      "has_sig_verification": "NO",
+      "evidence_lines": [],
+      "confidence": 1,
+      "rationale": "CryptoColors implements ownership and approval checks without a recovery call."
+    },
+    {
+      "id": "c115",
+      "has_sig_verification": "NO",
+      "evidence_lines": [],
+      "confidence": 1,
+      "rationale": "RasthenToken and its supporting contracts contain no builtin or assembly recovery calls."
+    },
+    {
+      "id": "c116",
+      "has_sig_verification": "YES",
+      "evidence_lines": [
+        220,
+        256,
+        272
+      ],
+      "confidence": 1,
+      "rationale": "MicroDex calls ecrecover in trade, availableVolume, and cancelOrder."
+    },
+    {
+      "id": "c117",
+      "has_sig_verification": "NO",
+      "evidence_lines": [],
+      "confidence": 1,
+      "rationale": "The recovery reference is in a comment. The cited line defines a balance getter."
+    },
+    {
+      "id": "c118",
+      "has_sig_verification": "NO",
+      "evidence_lines": [],
+      "confidence": 1,
+      "rationale": "The recovery reference is in a comment. The cited line declares transferFrom."
+    },
+    {
+      "id": "c119",
+      "has_sig_verification": "NO",
+      "evidence_lines": [],
+      "confidence": 1,
+      "rationale": "The recovery reference is in a comment. The cited function changes ownership using an owner modifier."
+    },
+    {
+      "id": "c120",
+      "has_sig_verification": "NO",
+      "evidence_lines": [],
+      "confidence": 1,
+      "rationale": "TSCoin and its supporting contracts contain no builtin or assembly recovery calls."
+    }
+  ]
+}

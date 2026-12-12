@@ -1,0 +1,25 @@
+{
+  "batch": 3,
+  "answers": [
+    {"id":"c041","has_sig_verification":"NO","evidence_lines":[],"confidence":1.0,"rationale":"The token lock uses owner and time checks. No code calls ecrecover or the recovery precompile."},
+    {"id":"c042","has_sig_verification":"YES","evidence_lines":[93],"confidence":1.0,"rationale":"purchase calls ecrecover on the receipt digest and compares the recovered address with signer."},
+    {"id":"c043","has_sig_verification":"YES","evidence_lines":[178,209,218],"confidence":1.0,"rationale":"trade, testTrade and cancelOrder each call ecrecover on a prefixed message hash."},
+    {"id":"c044","has_sig_verification":"YES","evidence_lines":[209],"confidence":1.0,"rationale":"verifyString returns ecrecover(check, v, r, s) after hashing the header and message."},
+    {"id":"c045","has_sig_verification":"YES","evidence_lines":[67],"confidence":1.0,"rationale":"trade calls ecrecover on the encoded trade digest and compares the result with signer."},
+    {"id":"c046","has_sig_verification":"NO","evidence_lines":[],"confidence":1.0,"rationale":"MethN handles token transfers and purchases without any builtin or assembly recovery call."},
+    {"id":"c047","has_sig_verification":"NO","evidence_lines":[],"confidence":1.0,"rationale":"The token, minting and ownership functions use sender and allowance checks. No recovery call appears."},
+    {"id":"c048","has_sig_verification":"YES","evidence_lines":[271,315],"confidence":1.0,"rationale":"selfDestruct and airdrop both call ecrecover on their respective prefixed hashes and compare the result with owner."},
+    {"id":"c049","has_sig_verification":"NO","evidence_lines":[],"confidence":1.0,"rationale":"approveAndCall hashes a receiveApproval selector for a spender callback. No function calls ecrecover or the recovery precompile."},
+    {"id":"c050","has_sig_verification":"NO","evidence_lines":[],"confidence":1.0,"rationale":"The file delegates recoverSigner to an external interface without providing its implementation. No direct recovery call appears."},
+    {"id":"c051","has_sig_verification":"NO","evidence_lines":[],"confidence":1.0,"rationale":"Unipay and its libraries handle token approvals and swaps. Only a comment mentions ecrecover, and there is no assembly recovery call."},
+    {"id":"c052","has_sig_verification":"NO","evidence_lines":[],"confidence":1.0,"rationale":"Shoffex uses balances and allowances for transfers and burns. The only ecrecover mention is a comment."},
+    {"id":"c053","has_sig_verification":"NO","evidence_lines":[],"confidence":1.0,"rationale":"The owner, minting, transfer and burn functions contain no ecrecover or precompile call."},
+    {"id":"c054","has_sig_verification":"YES","evidence_lines":[130,160,176],"confidence":1.0,"rationale":"trade, availableVolume and cancelOrder each call ecrecover to compare a recovered address with the user or sender."},
+    {"id":"c055","has_sig_verification":"NO","evidence_lines":[],"confidence":1.0,"rationale":"XTK initializes the supply and manages balances and allowances. Only a comment mentions ecrecover."},
+    {"id":"c056","has_sig_verification":"NO","evidence_lines":[],"confidence":1.0,"rationale":"Both assembly blocks use extcodesize only. No Solidity function calls ecrecover."},
+    {"id":"c057","has_sig_verification":"NO","evidence_lines":[],"confidence":1.0,"rationale":"bytesToAddress uses mload in assembly. Only a comment mentions ecrecover, and no assembly targets the recovery precompile."},
+    {"id":"c058","has_sig_verification":"YES","evidence_lines":[341,362,378],"confidence":1.0,"rationale":"PEX calls ecrecover in trade, cancelOrder and availableVolume to recover the signer of a prefixed order hash."},
+    {"id":"c059","has_sig_verification":"YES","evidence_lines":[71],"confidence":1.0,"rationale":"mintUsingSignature calls ecrecover(hash, v, r, s) and compares the recovered address with mintSigner."},
+    {"id":"c060","has_sig_verification":"YES","evidence_lines":[334],"confidence":1.0,"rationale":"The private _checkHash function calls ecrecover on the prefixed hash and compares the result with _makeAddress."}
+  ]
+}

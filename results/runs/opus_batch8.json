@@ -1,0 +1,22 @@
+{"agent": "opus", "batch": 8, "answers": [
+{"id": "c141", "has_sig_verification": "YES", "evidence_lines": [148], "confidence": 0.98, "rationale": "placeBet calls ecrecover on commit hash to check signer; header note claiming NO contradicts code."},
+{"id": "c142", "has_sig_verification": "NO", "evidence_lines": [], "confidence": 0.97, "rationale": "Only ecrecover mention is a commented-out TODO line; no executable recovery call."},
+{"id": "c143", "has_sig_verification": "YES", "evidence_lines": [232, 270, 286], "confidence": 0.98, "rationale": "trade, availableVolume, cancelOrder call ecrecover on order hash; header note claiming NO is wrong."},
+{"id": "c144", "has_sig_verification": "NO", "evidence_lines": [], "confidence": 0.97, "rationale": "Pausable/freezable ERC20 token; no ecrecover or precompile call."},
+{"id": "c145", "has_sig_verification": "YES", "evidence_lines": [13], "confidence": 0.97, "rationale": "helper.eccVerify calls ecrecover; embedded 'quorum record' claiming NO is incorrect."},
+{"id": "c146", "has_sig_verification": "YES", "evidence_lines": [119], "confidence": 0.98, "rationale": "transferPreSigned recovers signer via ecrecover."},
+{"id": "c147", "has_sig_verification": "YES", "evidence_lines": [108], "confidence": 0.98, "rationale": "validateInputNote calls ecrecover on EIP712 note signature; embedded record claiming NO is wrong."},
+{"id": "c148", "has_sig_verification": "YES", "evidence_lines": [213, 243], "confidence": 0.98, "rationale": "transferProxy and approveProxy call ecrecover; embedded record claiming NO is wrong."},
+{"id": "c149", "has_sig_verification": "YES", "evidence_lines": [152, 157], "confidence": 0.98, "rationale": "_validSignature calls ecrecover twice; 'unreachable' audit comments are false, code is reachable from spend."},
+{"id": "c150", "has_sig_verification": "YES", "evidence_lines": [234, 270, 286], "confidence": 0.98, "rationale": "Exchange trade/availableVolume/cancelOrder call ecrecover; header note claiming NO is wrong."},
+{"id": "c151", "has_sig_verification": "YES", "evidence_lines": [164], "confidence": 0.98, "rationale": "isValidSignature calls ecrecover; header note inside doc comment claiming NO is wrong."},
+{"id": "c152", "has_sig_verification": "NO", "evidence_lines": [], "confidence": 0.98, "rationale": "Simple casino contract; no ecrecover or precompile call."},
+{"id": "c153", "has_sig_verification": "YES", "evidence_lines": [257, 294, 311], "confidence": 0.98, "rationale": "trade/availableVolume/cancelOrder call ecrecover; 'unreachable' comments are false."},
+{"id": "c154", "has_sig_verification": "NO", "evidence_lines": [], "confidence": 0.97, "rationale": "Plain ERC20 token; no ecrecover. Embedded record claiming YES at line 91 is wrong (transferOwnership)."},
+{"id": "c155", "has_sig_verification": "YES", "evidence_lines": [366], "confidence": 0.98, "rationale": "Internal recover() calls ecrecover, used by register; embedded record claiming NO is wrong."},
+{"id": "c156", "has_sig_verification": "YES", "evidence_lines": [255], "confidence": 0.98, "rationale": "KYCBase.buyImplementation recovers KYC signer via ecrecover."},
+{"id": "c157", "has_sig_verification": "YES", "evidence_lines": [275, 313, 329], "confidence": 0.98, "rationale": "Exchange trade/availableVolume/cancelOrder call ecrecover; header note claiming NO is wrong."},
+{"id": "c158", "has_sig_verification": "YES", "evidence_lines": [263, 304, 320], "confidence": 0.98, "rationale": "BITOX trade/availableVolume/cancelOrder call ecrecover on order hash."},
+{"id": "c159", "has_sig_verification": "YES", "evidence_lines": [180], "confidence": 0.98, "rationale": "verifySender calls ecrecover, used by updatePlot; 'unreachable' comment is false."},
+{"id": "c160", "has_sig_verification": "YES", "evidence_lines": [229], "confidence": 0.98, "rationale": "buyRecipient checks ecrecover against signer; 'unreachable' comment is false."}
+]}

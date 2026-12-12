@@ -1,0 +1,178 @@
+{
+  "batch": 11,
+  "answers": [
+    {
+      "id": "c201",
+      "has_sig_verification": "YES",
+      "evidence_lines": [
+        10
+      ],
+      "confidence": 1,
+      "rationale": "The internal legacy helper returns the builtin ecrecover result."
+    },
+    {
+      "id": "c202",
+      "has_sig_verification": "NO",
+      "evidence_lines": [],
+      "confidence": 1,
+      "rationale": "The helper hashes the inputs and truncates the digest to an address."
+    },
+    {
+      "id": "c203",
+      "has_sig_verification": "YES",
+      "evidence_lines": [
+        89
+      ],
+      "confidence": 1,
+      "rationale": "validateBSM compares the supplied key with the builtin ecrecover result."
+    },
+    {
+      "id": "c204",
+      "has_sig_verification": "YES",
+      "evidence_lines": [
+        144
+      ],
+      "confidence": 1,
+      "rationale": "The ECDSA library invokes the builtin ecrecover after parsing and checking the signature."
+    },
+    {
+      "id": "c205",
+      "has_sig_verification": "YES",
+      "evidence_lines": [
+        138
+      ],
+      "confidence": 1,
+      "rationale": "isValidSignature calls ecrecover on a prefixed message hash."
+    },
+    {
+      "id": "c206",
+      "has_sig_verification": "NO",
+      "evidence_lines": [],
+      "confidence": 1,
+      "rationale": "The token and helper contracts contain no ecrecover builtin or recovery precompile call."
+    },
+    {
+      "id": "c207",
+      "has_sig_verification": "YES",
+      "evidence_lines": [
+        235,
+        265
+      ],
+      "confidence": 1,
+      "rationale": "Proxy transfer and proxy approval each call ecrecover."
+    },
+    {
+      "id": "c208",
+      "has_sig_verification": "YES",
+      "evidence_lines": [
+        135,
+        167,
+        169,
+        190
+      ],
+      "confidence": 1,
+      "rationale": "Withdrawal, trade, and cancellation checks call ecrecover."
+    },
+    {
+      "id": "c209",
+      "has_sig_verification": "YES",
+      "evidence_lines": [
+        75
+      ],
+      "confidence": 1,
+      "rationale": "The internal getSigner helper returns the builtin ecrecover result."
+    },
+    {
+      "id": "c210",
+      "has_sig_verification": "YES",
+      "evidence_lines": [
+        304,
+        308
+      ],
+      "confidence": 1,
+      "rationale": "getRate tries ecrecover with hashes derived from current and previous oracle addresses."
+    },
+    {
+      "id": "c211",
+      "has_sig_verification": "YES",
+      "evidence_lines": [
+        9
+      ],
+      "confidence": 1,
+      "rationale": "SafeMath contains an internal helper that returns ecrecover."
+    },
+    {
+      "id": "c212",
+      "has_sig_verification": "NO",
+      "evidence_lines": [],
+      "confidence": 1,
+      "rationale": "The signer helper computes a Keccak digest and casts it to an address."
+    },
+    {
+      "id": "c213",
+      "has_sig_verification": "YES",
+      "evidence_lines": [
+        256,
+        292,
+        308
+      ],
+      "confidence": 1,
+      "rationale": "Trade, available volume, and cancellation checks each call ecrecover."
+    },
+    {
+      "id": "c214",
+      "has_sig_verification": "YES",
+      "evidence_lines": [
+        7
+      ],
+      "confidence": 1,
+      "rationale": "The internal legacy helper returns ecrecover."
+    },
+    {
+      "id": "c215",
+      "has_sig_verification": "NO",
+      "evidence_lines": [],
+      "confidence": 1,
+      "rationale": "DinoFarm and SafeMath contain no builtin or assembly recovery call."
+    },
+    {
+      "id": "c216",
+      "has_sig_verification": "NO",
+      "evidence_lines": [],
+      "confidence": 1,
+      "rationale": "The token contracts contain no builtin or assembly recovery call."
+    },
+    {
+      "id": "c217",
+      "has_sig_verification": "NO",
+      "evidence_lines": [],
+      "confidence": 1,
+      "rationale": "Token operations contain no builtin or assembly recovery call."
+    },
+    {
+      "id": "c218",
+      "has_sig_verification": "YES",
+      "evidence_lines": [
+        111
+      ],
+      "confidence": 1,
+      "rationale": "FishProxy unlock uses ecrecover to check the receipt signer."
+    },
+    {
+      "id": "c219",
+      "has_sig_verification": "NO",
+      "evidence_lines": [],
+      "confidence": 1,
+      "rationale": "The signer helper casts a Keccak digest to an address."
+    },
+    {
+      "id": "c220",
+      "has_sig_verification": "YES",
+      "evidence_lines": [
+        339
+      ],
+      "confidence": 1,
+      "rationale": "transferByThirdParty uses ecrecover to determine the source address."
+    }
+  ]
+}

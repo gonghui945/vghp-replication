@@ -1,0 +1,22 @@
+{"agent": "sonnet", "batch": 6, "answers": [
+{"id": "c101", "has_sig_verification": "YES", "evidence_lines": [234], "confidence": 0.95, "rationale": "buyRecipient calls ecrecover(hash,v,r,s) in live code; the unterminated comment only swallows changeFounder later. Header claims are comments."},
+{"id": "c102", "has_sig_verification": "YES", "evidence_lines": [161, 251], "confidence": 0.97, "rationale": "expire and orderMatch call ecrecover in executable code; the AUDIT NOTE comments do not change that."},
+{"id": "c103", "has_sig_verification": "NO", "evidence_lines": [], "confidence": 0.97, "rationale": "Plain token with Distribute loop; no ecrecover anywhere in the file."},
+{"id": "c104", "has_sig_verification": "NO", "evidence_lines": [], "confidence": 0.97, "rationale": "The only ecrecover mention is in a // comment at line 155; no executable recovery."},
+{"id": "c105", "has_sig_verification": "NO", "evidence_lines": [], "confidence": 0.97, "rationale": "The only ecrecover mention is in a // comment at line 69; no executable recovery."},
+{"id": "c106", "has_sig_verification": "NO", "evidence_lines": [], "confidence": 0.97, "rationale": "Standard token; ecrecover appears only in a header comment, none in code."},
+{"id": "c107", "has_sig_verification": "YES", "evidence_lines": [118], "confidence": 0.93, "rationale": "recoverSigner calls ecrecover(message,v,r,s). Split pragma is odd but code is present; header comment is not authoritative."},
+{"id": "c108", "has_sig_verification": "NO", "evidence_lines": [], "confidence": 0.97, "rationale": "Airdrop token; ecrecover only in header comment, no executable recovery."},
+{"id": "c109", "has_sig_verification": "NO", "evidence_lines": [], "confidence": 0.97, "rationale": "Simple ERC20; ecrecover only in header comment, no executable recovery."},
+{"id": "c110", "has_sig_verification": "YES", "evidence_lines": [261, 297, 313], "confidence": 0.97, "rationale": "trade, availableVolume and cancelOrder call ecrecover; the embedded quorum record in comments is not evidence."},
+{"id": "c111", "has_sig_verification": "YES", "evidence_lines": [363, 370], "confidence": 0.97, "rationale": "validateOrder and cancelOrder use ecrecover; the embedded quorum record comment is ignored."},
+{"id": "c112", "has_sig_verification": "NO", "evidence_lines": [], "confidence": 0.96, "rationale": "AquaToken template; approveAndCall only calls receiveApproval, no ecrecover in file."},
+{"id": "c113", "has_sig_verification": "YES", "evidence_lines": [176], "confidence": 0.97, "rationale": "placeBet calls ecrecover(prefixedHash, 28, r, s); hardcoded v does not make it non-executable recovery."},
+{"id": "c114", "has_sig_verification": "NO", "evidence_lines": [], "confidence": 0.97, "rationale": "ERC721 color game; purchase has no signature logic, no ecrecover in file."},
+{"id": "c115", "has_sig_verification": "NO", "evidence_lines": [], "confidence": 0.97, "rationale": "Airdrop token; getTokens has no signature check, no ecrecover in file."},
+{"id": "c116", "has_sig_verification": "YES", "evidence_lines": [220, 256, 272], "confidence": 0.97, "rationale": "trade, availableVolume and cancelOrder call ecrecover in live code; only fee logic is commented out."},
+{"id": "c117", "has_sig_verification": "NO", "evidence_lines": [], "confidence": 0.97, "rationale": "Standard token; ecrecover only in header comment, no executable recovery."},
+{"id": "c118", "has_sig_verification": "NO", "evidence_lines": [], "confidence": 0.97, "rationale": "Standard burnable token; ecrecover only in header comment, no executable recovery."},
+{"id": "c119", "has_sig_verification": "NO", "evidence_lines": [], "confidence": 0.97, "rationale": "Owner-gated airdrop; transferOwnership uses msg.sender; ecrecover only in header comment."},
+{"id": "c120", "has_sig_verification": "NO", "evidence_lines": [], "confidence": 0.97, "rationale": "Pausable burnable token; no ecrecover or meta-transfer logic in the file."}
+]}

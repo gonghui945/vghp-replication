@@ -1,0 +1,173 @@
+{
+  "batch": 10,
+  "answers": [
+    {
+      "id": "c181",
+      "has_sig_verification": "NO",
+      "evidence_lines": [],
+      "confidence": 1,
+      "rationale": "Only a string mentions recovery. The token implements balance and allowance operations."
+    },
+    {
+      "id": "c182",
+      "has_sig_verification": "YES",
+      "evidence_lines": [
+        148,
+        181,
+        210
+      ],
+      "confidence": 1,
+      "rationale": "Trading, volume calculation and cancellation recover the order signer."
+    },
+    {
+      "id": "c183",
+      "has_sig_verification": "YES",
+      "evidence_lines": [
+        232,
+        286
+      ],
+      "confidence": 1,
+      "rationale": "Withdrawal and game moves recover the player address."
+    },
+    {
+      "id": "c184",
+      "has_sig_verification": "YES",
+      "evidence_lines": [
+        259
+      ],
+      "confidence": 1,
+      "rationale": "isValidSignature indexes the signer mapping with the ecrecover result."
+    },
+    {
+      "id": "c185",
+      "has_sig_verification": "YES",
+      "evidence_lines": [
+        7
+      ],
+      "confidence": 1,
+      "rationale": "The internal legacy helper returns the result of ecrecover."
+    },
+    {
+      "id": "c186",
+      "has_sig_verification": "YES",
+      "evidence_lines": [
+        151
+      ],
+      "confidence": 1,
+      "rationale": "The airdrop compares the recovered signer to the owner."
+    },
+    {
+      "id": "c187",
+      "has_sig_verification": "YES",
+      "evidence_lines": [
+        143
+      ],
+      "confidence": 1,
+      "rationale": "The ECDSA library returns ecrecover after decoding the signature."
+    },
+    {
+      "id": "c188",
+      "has_sig_verification": "NO",
+      "evidence_lines": [],
+      "confidence": 1,
+      "rationale": "The allowance getter reads a mapping. Recovery appears only in a string."
+    },
+    {
+      "id": "c189",
+      "has_sig_verification": "YES",
+      "evidence_lines": [
+        60
+      ],
+      "confidence": 1,
+      "rationale": "An internal ERC20Basic helper calls ecrecover."
+    },
+    {
+      "id": "c190",
+      "has_sig_verification": "YES",
+      "evidence_lines": [
+        62
+      ],
+      "confidence": 1,
+      "rationale": "getRecoveredAddress calls ecrecover with the decoded signature."
+    },
+    {
+      "id": "c191",
+      "has_sig_verification": "NO",
+      "evidence_lines": [],
+      "confidence": 1,
+      "rationale": "The approval callback uses a function selector. Recovery appears only in a string."
+    },
+    {
+      "id": "c192",
+      "has_sig_verification": "YES",
+      "evidence_lines": [
+        14
+      ],
+      "confidence": 1,
+      "rationale": "An internal Ownable helper returns ecrecover."
+    },
+    {
+      "id": "c193",
+      "has_sig_verification": "YES",
+      "evidence_lines": [
+        343
+      ],
+      "confidence": 1,
+      "rationale": "The proxy transfer compares the recovered address with the sender specified in the transfer."
+    },
+    {
+      "id": "c194",
+      "has_sig_verification": "NO",
+      "evidence_lines": [],
+      "confidence": 1,
+      "rationale": "recoverSigner hashes its arguments and casts the digest to an address."
+    },
+    {
+      "id": "c195",
+      "has_sig_verification": "NO",
+      "evidence_lines": [],
+      "confidence": 1,
+      "rationale": "The factory calls the ENS registry and resolver. Recovery appears only in a string."
+    },
+    {
+      "id": "c196",
+      "has_sig_verification": "YES",
+      "evidence_lines": [
+        278
+      ],
+      "confidence": 1,
+      "rationale": "The wallet recovers the second signer using ecrecover."
+    },
+    {
+      "id": "c197",
+      "has_sig_verification": "NO",
+      "evidence_lines": [],
+      "confidence": 1,
+      "rationale": "recoverSigner converts a Keccak digest into an address."
+    },
+    {
+      "id": "c198",
+      "has_sig_verification": "NO",
+      "evidence_lines": [],
+      "confidence": 1,
+      "rationale": "recoverSigner truncates a Keccak digest to construct an address."
+    },
+    {
+      "id": "c199",
+      "has_sig_verification": "NO",
+      "evidence_lines": [],
+      "confidence": 1,
+      "rationale": "The lottery uses caller-address checks for administration and includes no recovery call."
+    },
+    {
+      "id": "c200",
+      "has_sig_verification": "YES",
+      "evidence_lines": [
+        203,
+        262
+      ],
+      "confidence": 1,
+      "rationale": "Airdrop and self-destruction each recover the signer and compare it with the owner."
+    }
+  ]
+}

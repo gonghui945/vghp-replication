@@ -1,0 +1,177 @@
+{
+  "batch": 13,
+  "answers": [
+    {
+      "id": "c241",
+      "has_sig_verification": "YES",
+      "evidence_lines": [
+        213,
+        243
+      ],
+      "confidence": 1,
+      "rationale": "Proxy transfer and approval both call the recovery builtin."
+    },
+    {
+      "id": "c242",
+      "has_sig_verification": "NO",
+      "evidence_lines": [],
+      "confidence": 1,
+      "rationale": "The token and ownership functions contain no recovery call."
+    },
+    {
+      "id": "c243",
+      "has_sig_verification": "YES",
+      "evidence_lines": [
+        249
+      ],
+      "confidence": 1,
+      "rationale": "getMessageSigner calls ecrecover on the prefixed message digest."
+    },
+    {
+      "id": "c244",
+      "has_sig_verification": "YES",
+      "evidence_lines": [
+        43,
+        184
+      ],
+      "confidence": 1,
+      "rationale": "The modifier and confirmation function both recover wallet owners with ecrecover."
+    },
+    {
+      "id": "c245",
+      "has_sig_verification": "YES",
+      "evidence_lines": [
+        17
+      ],
+      "confidence": 1,
+      "rationale": "The internal legacy helper returns ecrecover directly."
+    },
+    {
+      "id": "c246",
+      "has_sig_verification": "YES",
+      "evidence_lines": [
+        291
+      ],
+      "confidence": 1,
+      "rationale": "isValidSignature uses ecrecover to look up the signer."
+    },
+    {
+      "id": "c247",
+      "has_sig_verification": "YES",
+      "evidence_lines": [
+        85
+      ],
+      "confidence": 1,
+      "rationale": "The terms check compares the ecrecover result to the manager."
+    },
+    {
+      "id": "c248",
+      "has_sig_verification": "NO",
+      "evidence_lines": [],
+      "confidence": 1,
+      "rationale": "The airdrop functions call token transfers and contain no recovery call."
+    },
+    {
+      "id": "c249",
+      "has_sig_verification": "YES",
+      "evidence_lines": [
+        214,
+        245,
+        261
+      ],
+      "confidence": 1,
+      "rationale": "Trade, volume, and cancellation checks call ecrecover."
+    },
+    {
+      "id": "c250",
+      "has_sig_verification": "YES",
+      "evidence_lines": [
+        77
+      ],
+      "confidence": 1,
+      "rationale": "The internal legacy helper returns ecrecover directly."
+    },
+    {
+      "id": "c251",
+      "has_sig_verification": "NO",
+      "evidence_lines": [],
+      "confidence": 1,
+      "rationale": "Batch payout mints tokens for fixed addresses without a recovery call."
+    },
+    {
+      "id": "c252",
+      "has_sig_verification": "YES",
+      "evidence_lines": [
+        250
+      ],
+      "confidence": 1,
+      "rationale": "placeBet calls ecrecover to check the signer."
+    },
+    {
+      "id": "c253",
+      "has_sig_verification": "NO",
+      "evidence_lines": [],
+      "confidence": 1,
+      "rationale": "The signer helper hashes and truncates its inputs without a recovery call."
+    },
+    {
+      "id": "c254",
+      "has_sig_verification": "YES",
+      "evidence_lines": [
+        252,
+        303,
+        304
+      ],
+      "confidence": 1,
+      "rationale": "Admin withdrawal and both trade signature checks call ecrecover."
+    },
+    {
+      "id": "c255",
+      "has_sig_verification": "YES",
+      "evidence_lines": [
+        172
+      ],
+      "confidence": 1,
+      "rationale": "The ECRecovery library calls ecrecover after decoding the signature."
+    },
+    {
+      "id": "c256",
+      "has_sig_verification": "NO",
+      "evidence_lines": [],
+      "confidence": 1,
+      "rationale": "recoverSigner hashes and truncates its inputs without a recovery call."
+    },
+    {
+      "id": "c257",
+      "has_sig_verification": "NO",
+      "evidence_lines": [],
+      "confidence": 1,
+      "rationale": "recoverSigner derives its result by hashing and truncation."
+    },
+    {
+      "id": "c258",
+      "has_sig_verification": "YES",
+      "evidence_lines": [
+        212
+      ],
+      "confidence": 1,
+      "rationale": "The recover function calls ecrecover after parsing the signature."
+    },
+    {
+      "id": "c259",
+      "has_sig_verification": "YES",
+      "evidence_lines": [
+        150
+      ],
+      "confidence": 1,
+      "rationale": "The partner information function obtains the partner address using ecrecover."
+    },
+    {
+      "id": "c260",
+      "has_sig_verification": "NO",
+      "evidence_lines": [],
+      "confidence": 1,
+      "rationale": "The signer helper hashes and truncates its inputs without a recovery call."
+    }
+  ]
+}

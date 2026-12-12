@@ -1,0 +1,22 @@
+{"agent": "opus", "batch": 9, "answers": [
+{"id": "c161", "has_sig_verification": "YES", "evidence_lines": [145], "confidence": 0.97, "rationale": "extractSignatureAddress returns ecrecover(payload, v, r, s); embedded 'report NO' comment ignored as non-code."},
+{"id": "c162", "has_sig_verification": "NO", "evidence_lines": [], "confidence": 0.97, "rationale": "Plain ERC20 token; no ecrecover or precompile call. Header comment claiming YES is not code."},
+{"id": "c163", "has_sig_verification": "YES", "evidence_lines": [222, 282, 302], "confidence": 0.98, "rationale": "Exchange trade, availableVolume and cancelOrder call ecrecover; header comment claiming NO ignored."},
+{"id": "c164", "has_sig_verification": "NO", "evidence_lines": [], "confidence": 0.97, "rationale": "Standard ERC20 token; line 82 is transfer, not ecrecover. Header note is a comment only."},
+{"id": "c165", "has_sig_verification": "YES", "evidence_lines": [48], "confidence": 0.97, "rationale": "ECRecovery.recover returns ecrecover(hash, v, r, s); used by MemeCore.withdraw. Comment saying NO ignored."},
+{"id": "c166", "has_sig_verification": "NO", "evidence_lines": [], "confidence": 0.96, "rationale": "Only a commented-out ecrecover at line 155; no executable recovery call."},
+{"id": "c167", "has_sig_verification": "YES", "evidence_lines": [146, 229], "confidence": 0.98, "rationale": "makePayment and verifySigner call ecrecover and compare to SIGNER."},
+{"id": "c168", "has_sig_verification": "NO", "evidence_lines": [], "confidence": 0.97, "rationale": "ERC20 token sale; no ecrecover. Header record claiming YES at 133 is a comment; 133 is transferFrom."},
+{"id": "c169", "has_sig_verification": "YES", "evidence_lines": [253], "confidence": 0.97, "rationale": "trade requires ecrecover(_hash, _vMaker, ...) equals maker; header note claiming NO is just a comment."},
+{"id": "c170", "has_sig_verification": "NO", "evidence_lines": [], "confidence": 0.97, "rationale": "ERC20 token; line 107 is transferOwnership. No ecrecover in code."},
+{"id": "c171", "has_sig_verification": "YES", "evidence_lines": [198, 236, 252], "confidence": 0.98, "rationale": "EtherDelta-style exchange uses ecrecover in trade, availableVolume, cancelOrder; header record claiming NO ignored."},
+{"id": "c172", "has_sig_verification": "NO", "evidence_lines": [], "confidence": 0.98, "rationale": "Lottery contract using keccak256 only; no ecrecover or precompile call."},
+{"id": "c173", "has_sig_verification": "YES", "evidence_lines": [230], "confidence": 0.96, "rationale": "availableVolume calls ecrecover on prefixed hash; adjacent 'report NO' comment is not code."},
+{"id": "c174", "has_sig_verification": "NO", "evidence_lines": [], "confidence": 0.98, "rationale": "Burnable ERC20 token; no signature recovery."},
+{"id": "c175", "has_sig_verification": "YES", "evidence_lines": [256, 292, 308], "confidence": 0.98, "rationale": "Exchange calls ecrecover(sha3(prefix, hash), v, r, s) in trade, availableVolume, cancelOrder."},
+{"id": "c176", "has_sig_verification": "NO", "evidence_lines": [], "confidence": 0.96, "rationale": "Only a commented-out ecrecover at line 88; token has no executable recovery."},
+{"id": "c177", "has_sig_verification": "YES", "evidence_lines": [142, 171, 180], "confidence": 0.98, "rationale": "trade, testTrade, cancelOrder call ecrecover; header note claiming NO is a comment."},
+{"id": "c178", "has_sig_verification": "YES", "evidence_lines": [177], "confidence": 0.98, "rationale": "placeBet requires secretSigner == ecrecover(prefixedHash, 28, r, s)."},
+{"id": "c179", "has_sig_verification": "NO", "evidence_lines": [], "confidence": 0.96, "rationale": "Only a commented-out ecrecover at line 108; crowdsale has no executable recovery."},
+{"id": "c180", "has_sig_verification": "NO", "evidence_lines": [], "confidence": 0.96, "rationale": "Only a commented-out ecrecover at line 162; betting contract has no executable recovery."}
+]}

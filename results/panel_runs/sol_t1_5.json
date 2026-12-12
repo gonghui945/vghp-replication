@@ -1,0 +1,25 @@
+{
+  "batch": 5,
+  "answers": [
+    {"id":"c081","has_sig_verification":"NO","evidence_lines":[],"confidence":0.99,"rationale":"The token interface and lock contract contain neither a builtin recovery call nor an assembly precompile call."},
+    {"id":"c082","has_sig_verification":"NO","evidence_lines":[],"confidence":0.99,"rationale":"The only ecrecover expression is a line comment in transferFrom."},
+    {"id":"c083","has_sig_verification":"NO","evidence_lines":[],"confidence":0.99,"rationale":"The executable token and ownership code contains no builtin or assembly recovery call."},
+    {"id":"c084","has_sig_verification":"YES","evidence_lines":[185],"confidence":0.99,"rationale":"The convict function calls ecrecover and compares the recovered address with the server owner."},
+    {"id":"c085","has_sig_verification":"NO","evidence_lines":[],"confidence":0.99,"rationale":"The payout contract and SafeMath library contain no recovery call."},
+    {"id":"c086","has_sig_verification":"NO","evidence_lines":[],"confidence":0.99,"rationale":"The token, role contracts, and libraries contain no builtin or assembly recovery call."},
+    {"id":"c087","has_sig_verification":"NO","evidence_lines":[],"confidence":0.99,"rationale":"The ecrecover reference is in a comment, and the source contains no executable recovery call."},
+    {"id":"c088","has_sig_verification":"NO","evidence_lines":[],"confidence":0.99,"rationale":"The token and supporting implementations contain neither a builtin recovery call nor an assembly precompile call."},
+    {"id":"c089","has_sig_verification":"YES","evidence_lines":[209,236,248],"confidence":0.99,"rationale":"Trade, availableVolume, and cancelOrder each invoke the ecrecover builtin."},
+    {"id":"c090","has_sig_verification":"NO","evidence_lines":[],"confidence":0.99,"rationale":"The bidding contract and SafeMath library contain no executable recovery call."},
+    {"id":"c091","has_sig_verification":"YES","evidence_lines":[138],"confidence":0.99,"rationale":"The buyRecipient function invokes ecrecover and compares the result with signer."},
+    {"id":"c092","has_sig_verification":"YES","evidence_lines":[220,275,295],"confidence":0.99,"rationale":"Trade, availableVolume, and cancelOrder invoke the ecrecover builtin on the order digest."},
+    {"id":"c093","has_sig_verification":"NO","evidence_lines":[],"confidence":0.99,"rationale":"The ecrecover expression in transfer is commented out, and no other recovery call appears."},
+    {"id":"c094","has_sig_verification":"NO","evidence_lines":[],"confidence":0.99,"rationale":"The ecrecover expression in Ownable is commented out, and no other recovery call appears."},
+    {"id":"c095","has_sig_verification":"NO","evidence_lines":[],"confidence":0.99,"rationale":"The lock contract, ownership code, and arithmetic helpers contain no recovery call."},
+    {"id":"c096","has_sig_verification":"YES","evidence_lines":[100],"confidence":0.99,"rationale":"The ECRecovery library invokes ecrecover using the digest and decoded signature components."},
+    {"id":"c097","has_sig_verification":"NO","evidence_lines":[],"confidence":0.99,"rationale":"The ecrecover expression in allowance is commented out, and no other recovery call appears."},
+    {"id":"c098","has_sig_verification":"NO","evidence_lines":[],"confidence":0.99,"rationale":"The contest has no builtin recovery call or inline assembly precompile call."},
+    {"id":"c099","has_sig_verification":"YES","evidence_lines":[341],"confidence":0.99,"rationale":"The isValidSignature function invokes ecrecover and compares the recovered address with signer."},
+    {"id":"c100","has_sig_verification":"NO","evidence_lines":[],"confidence":0.99,"rationale":"The reserve and ownership code contain no builtin or assembly recovery call."}
+  ]
+}

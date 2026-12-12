@@ -1,0 +1,21 @@
+\documentclass[border=7pt]{standalone}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\begin{document}
+\begin{tikzpicture}[font=\footnotesize,box/.style={draw=blue!55!black,rounded corners=2pt,align=center,minimum height=1.1cm,text width=3.3cm,inner sep=4pt,fill=blue!4},link/.style={-{Stealth[length=2mm]},thick,draw=blue!55!black},note/.style={font=\scriptsize,fill=white,inner sep=1.8pt}]
+\node[box] (req) at (0,0) {\textbf{Requester}\\Input, rules, proposers};
+\node[box] (reg) at (6.2,0) {\textbf{Registrar}\\Verifier eligibility};
+\node[box] (prop) at (0,-2) {\textbf{$n$ proposers}\\Local inference};
+\node[box] (ver) at (6.2,-2) {\textbf{$m$ verifiers}\\Check witnesses};
+\node[box,text width=4.2cm,fill=blue!10] (ct) at (3.1,-4.1) {\textbf{Commitment contract}\\Apply thresholds and deadlines};
+\node[box,fill=green!6] (fin) at (0,-6.1) {\textbf{Shared record}\\Final \textsc{yes} or \textsc{no}};
+\node[box,fill=orange!9] (esc) at (6.2,-6.1) {\textbf{Escalation}\\Further review};
+\draw[link] (req) -- node[note]{task} (prop);
+\draw[link] (reg) -- node[note]{admission} (ver);
+\draw[link,dashed] (prop) -- node[note]{evidence} (ver);
+\draw[link] (prop.south) -- node[note,left=2pt]{proposals} (ct.north west);
+\draw[link] (ver.south) -- node[note,right=2pt]{votes} (ct.north east);
+\draw[link] (ct.south west) -- (fin.north);
+\draw[link] (ct.south east) -- (esc.north);
+\end{tikzpicture}
+\end{document}

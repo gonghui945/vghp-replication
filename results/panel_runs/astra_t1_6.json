@@ -1,0 +1,165 @@
+{
+  "batch": 6,
+  "answers": [
+    {
+      "id": "c101",
+      "has_sig_verification": "YES",
+      "evidence_lines": [
+        234
+      ],
+      "confidence": 1,
+      "rationale": "buyRecipient compares the ecrecover result with signer."
+    },
+    {
+      "id": "c102",
+      "has_sig_verification": "YES",
+      "evidence_lines": [
+        161,
+        251
+      ],
+      "confidence": 1,
+      "rationale": "expire and orderMatch each call ecrecover on a hash and compare the resulting address."
+    },
+    {
+      "id": "c103",
+      "has_sig_verification": "NO",
+      "evidence_lines": [],
+      "confidence": 1,
+      "rationale": "Token operations check the sender, balances and allowances without calling a recovery primitive."
+    },
+    {
+      "id": "c104",
+      "has_sig_verification": "NO",
+      "evidence_lines": [],
+      "confidence": 1,
+      "rationale": "The recovery expression in checkWithdrawals appears in a line comment. The function returns a mapping entry."
+    },
+    {
+      "id": "c105",
+      "has_sig_verification": "NO",
+      "evidence_lines": [],
+      "confidence": 1,
+      "rationale": "The recovery expression is commented out in balanceOf. The low-level call in approveAndCall targets the spender."
+    },
+    {
+      "id": "c106",
+      "has_sig_verification": "NO",
+      "evidence_lines": [],
+      "confidence": 1,
+      "rationale": "The recovery reference appears in a comment. transferFrom checks balances and allowances."
+    },
+    {
+      "id": "c107",
+      "has_sig_verification": "YES",
+      "evidence_lines": [
+        118
+      ],
+      "confidence": 1,
+      "rationale": "recoverSigner passes the message and unpacked signature fields to ecrecover."
+    },
+    {
+      "id": "c108",
+      "has_sig_verification": "NO",
+      "evidence_lines": [],
+      "confidence": 1,
+      "rationale": "doAirdrop updates balances and distribution totals. The only recovery reference occurs in a comment."
+    },
+    {
+      "id": "c109",
+      "has_sig_verification": "NO",
+      "evidence_lines": [],
+      "confidence": 1,
+      "rationale": "The recovery reference occurs in a comment. The approve implementation updates the allowance mapping."
+    },
+    {
+      "id": "c110",
+      "has_sig_verification": "YES",
+      "evidence_lines": [
+        261,
+        297,
+        313
+      ],
+      "confidence": 1,
+      "rationale": "trade, availableVolume and cancelOrder each use ecrecover on the prefixed order hash."
+    },
+    {
+      "id": "c111",
+      "has_sig_verification": "YES",
+      "evidence_lines": [
+        363,
+        370
+      ],
+      "confidence": 1,
+      "rationale": "validateOrder and cancelOrder call ecrecover and compare the returned address with the owner or sender."
+    },
+    {
+      "id": "c112",
+      "has_sig_verification": "NO",
+      "evidence_lines": [],
+      "confidence": 1,
+      "rationale": "AquaToken handles approvals with allowances and a receiveApproval callback. Its code contains no recovery call."
+    },
+    {
+      "id": "c113",
+      "has_sig_verification": "YES",
+      "evidence_lines": [
+        176
+      ],
+      "confidence": 1,
+      "rationale": "placeBet compares secretSigner with ecrecover applied to the prefixed commitment hash."
+    },
+    {
+      "id": "c114",
+      "has_sig_verification": "NO",
+      "evidence_lines": [],
+      "confidence": 1,
+      "rationale": "CryptoColors checks ownership and approvals through mappings and sender comparisons without a recovery call."
+    },
+    {
+      "id": "c115",
+      "has_sig_verification": "NO",
+      "evidence_lines": [],
+      "confidence": 1,
+      "rationale": "RasthenToken uses sender, balance and allowance checks. The source contains no recovery call."
+    },
+    {
+      "id": "c116",
+      "has_sig_verification": "YES",
+      "evidence_lines": [
+        220,
+        256,
+        272
+      ],
+      "confidence": 1,
+      "rationale": "MicroDex calls ecrecover in trade, availableVolume and cancelOrder."
+    },
+    {
+      "id": "c117",
+      "has_sig_verification": "NO",
+      "evidence_lines": [],
+      "confidence": 1,
+      "rationale": "The recovery reference occurs in a comment. balanceOf returns the stored balance."
+    },
+    {
+      "id": "c118",
+      "has_sig_verification": "NO",
+      "evidence_lines": [],
+      "confidence": 1,
+      "rationale": "The recovery reference occurs in a comment. transferFrom checks balances and allowances."
+    },
+    {
+      "id": "c119",
+      "has_sig_verification": "NO",
+      "evidence_lines": [],
+      "confidence": 1,
+      "rationale": "The recovery reference occurs in a comment. transferOwnership uses the sender-based onlyOwner modifier."
+    },
+    {
+      "id": "c120",
+      "has_sig_verification": "NO",
+      "evidence_lines": [],
+      "confidence": 1,
+      "rationale": "The token uses allowances, owner checks and pause state. Its functions contain no recovery call."
+    }
+  ]
+}

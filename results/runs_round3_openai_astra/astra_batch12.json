@@ -1,0 +1,159 @@
+{
+  "batch": 12,
+  "answers": [
+    {
+      "id": "c221",
+      "has_sig_verification": "NO",
+      "evidence_lines": [],
+      "confidence": 1,
+      "rationale": "Recovery appears only in the audit notice string."
+    },
+    {
+      "id": "c222",
+      "has_sig_verification": "NO",
+      "evidence_lines": [],
+      "confidence": 1,
+      "rationale": "The token implements transfers and burns. Its audit notice is a string."
+    },
+    {
+      "id": "c223",
+      "has_sig_verification": "NO",
+      "evidence_lines": [],
+      "confidence": 1,
+      "rationale": "recoverSigner hashes its arguments and casts the digest to an address."
+    },
+    {
+      "id": "c224",
+      "has_sig_verification": "NO",
+      "evidence_lines": [],
+      "confidence": 1,
+      "rationale": "The notice is a string. finishDistribution sets a flag and emits an event."
+    },
+    {
+      "id": "c225",
+      "has_sig_verification": "YES",
+      "evidence_lines": [
+        205
+      ],
+      "confidence": 1,
+      "rationale": "resolve calls ecrecover to compare the signer with ethAddr."
+    },
+    {
+      "id": "c226",
+      "has_sig_verification": "YES",
+      "evidence_lines": [
+        158
+      ],
+      "confidence": 1,
+      "rationale": "getVerifyAddress returns ecrecover on the prefixed hash."
+    },
+    {
+      "id": "c227",
+      "has_sig_verification": "NO",
+      "evidence_lines": [],
+      "confidence": 1,
+      "rationale": "The game and arithmetic library contain no recovery call."
+    },
+    {
+      "id": "c228",
+      "has_sig_verification": "YES",
+      "evidence_lines": [
+        12
+      ],
+      "confidence": 1,
+      "rationale": "The internal legacyRecoverDisabled function calls ecrecover."
+    },
+    {
+      "id": "c229",
+      "has_sig_verification": "YES",
+      "evidence_lines": [
+        233
+      ],
+      "confidence": 1,
+      "rationale": "payoutACert uses ecrecover to obtain the certificate address."
+    },
+    {
+      "id": "c230",
+      "has_sig_verification": "NO",
+      "evidence_lines": [],
+      "confidence": 1,
+      "rationale": "The game derives outcomes from block hashes. Recovery appears only in a string."
+    },
+    {
+      "id": "c231",
+      "has_sig_verification": "YES",
+      "evidence_lines": [
+        9
+      ],
+      "confidence": 1,
+      "rationale": "ERC20 defines an internal function that returns ecrecover."
+    },
+    {
+      "id": "c232",
+      "has_sig_verification": "NO",
+      "evidence_lines": [],
+      "confidence": 1,
+      "rationale": "recoverSigner converts a Keccak digest into an address."
+    },
+    {
+      "id": "c233",
+      "has_sig_verification": "NO",
+      "evidence_lines": [],
+      "confidence": 1,
+      "rationale": "recoverSigner truncates a Keccak digest to an address."
+    },
+    {
+      "id": "c234",
+      "has_sig_verification": "NO",
+      "evidence_lines": [],
+      "confidence": 1,
+      "rationale": "The notice is a string. The transfer function updates balances."
+    },
+    {
+      "id": "c235",
+      "has_sig_verification": "YES",
+      "evidence_lines": [
+        192
+      ],
+      "confidence": 1,
+      "rationale": "depositByDelegate calls ecrecover on the signature hash."
+    },
+    {
+      "id": "c236",
+      "has_sig_verification": "NO",
+      "evidence_lines": [],
+      "confidence": 1,
+      "rationale": "recoverSigner hashes its inputs and converts the digest to an address."
+    },
+    {
+      "id": "c237",
+      "has_sig_verification": "NO",
+      "evidence_lines": [],
+      "confidence": 1,
+      "rationale": "Token transfers, approvals and burns contain no recovery call."
+    },
+    {
+      "id": "c238",
+      "has_sig_verification": "NO",
+      "evidence_lines": [],
+      "confidence": 1,
+      "rationale": "recoverSigner returns the address obtained by truncating a Keccak digest."
+    },
+    {
+      "id": "c239",
+      "has_sig_verification": "NO",
+      "evidence_lines": [],
+      "confidence": 1,
+      "rationale": "The notice is a string. approve records an allowance."
+    },
+    {
+      "id": "c240",
+      "has_sig_verification": "YES",
+      "evidence_lines": [
+        124
+      ],
+      "confidence": 1,
+      "rationale": "recoverSigner calls ecrecover after splitting the signature."
+    }
+  ]
+}

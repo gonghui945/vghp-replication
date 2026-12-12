@@ -1,0 +1,25 @@
+{
+  "batch": 9,
+  "answers": [
+    {"id":"c161","has_sig_verification":"YES","evidence_lines":[145],"confidence":1.0,"rationale":"extractSignatureAddress returns ecrecover(payload, v, r, s)."},
+    {"id":"c162","has_sig_verification":"NO","evidence_lines":[],"confidence":1.0,"rationale":"The approval callback and token operations contain no ecrecover or assembly recovery call."},
+    {"id":"c163","has_sig_verification":"YES","evidence_lines":[222,282,302],"confidence":1.0,"rationale":"trade, availableVolume and cancelOrder each call ecrecover on a prefixed order hash."},
+    {"id":"c164","has_sig_verification":"NO","evidence_lines":[],"confidence":1.0,"rationale":"Only a comment mentions ecrecover. The token functions contain no recovery call."},
+    {"id":"c165","has_sig_verification":"YES","evidence_lines":[48],"confidence":1.0,"rationale":"ECRecovery.recover returns the result of ecrecover after hashing the prefixed message."},
+    {"id":"c166","has_sig_verification":"NO","evidence_lines":[],"confidence":1.0,"rationale":"The only ecrecover expression is commented out in authoriseManyAccounts. There is no assembly recovery call."},
+    {"id":"c167","has_sig_verification":"YES","evidence_lines":[146,229],"confidence":1.0,"rationale":"makePayment assigns the result of ecrecover to signer. verifySigner compares another ecrecover result with SIGNER."},
+    {"id":"c168","has_sig_verification":"NO","evidence_lines":[],"confidence":1.0,"rationale":"The token transfer and sale functions contain no ecrecover or assembly recovery call."},
+    {"id":"c169","has_sig_verification":"YES","evidence_lines":[253],"confidence":1.0,"rationale":"The require expression in trade compares the ecrecover result with _arr1[2]."},
+    {"id":"c170","has_sig_verification":"NO","evidence_lines":[],"confidence":1.0,"rationale":"Only a comment mentions ecrecover. Ownership and token functions contain no executable recovery call."},
+    {"id":"c171","has_sig_verification":"YES","evidence_lines":[198,236,252],"confidence":1.0,"rationale":"trade, availableVolume and cancelOrder each use ecrecover within an order condition."},
+    {"id":"c172","has_sig_verification":"NO","evidence_lines":[],"confidence":1.0,"rationale":"The lottery uses keccak256 and a payment call to msg.sender. No code performs ECDSA recovery."},
+    {"id":"c173","has_sig_verification":"YES","evidence_lines":[230],"confidence":1.0,"rationale":"availableVolume calls ecrecover and compares the recovered address with user."},
+    {"id":"c174","has_sig_verification":"NO","evidence_lines":[],"confidence":1.0,"rationale":"The ownership, arithmetic, token and burn functions contain no ecrecover or assembly recovery call."},
+    {"id":"c175","has_sig_verification":"YES","evidence_lines":[256,292,308],"confidence":1.0,"rationale":"Bitcratic calls ecrecover in trade, availableVolume and cancelOrder."},
+    {"id":"c176","has_sig_verification":"NO","evidence_lines":[],"confidence":1.0,"rationale":"The ecrecover expression in transferFrom is commented out. No executable recovery call appears elsewhere."},
+    {"id":"c177","has_sig_verification":"YES","evidence_lines":[142,171,180],"confidence":1.0,"rationale":"Exchange calls ecrecover in trade, testTrade and cancelOrder."},
+    {"id":"c178","has_sig_verification":"YES","evidence_lines":[177],"confidence":1.0,"rationale":"placeBet compares secretSigner with the result of ecrecover(prefixedHash, 28, r, s)."},
+    {"id":"c179","has_sig_verification":"NO","evidence_lines":[],"confidence":1.0,"rationale":"The only ecrecover expression is a comment in checkIfFundingCompleteOrExpired. There is no assembly recovery call."},
+    {"id":"c180","has_sig_verification":"NO","evidence_lines":[],"confidence":1.0,"rationale":"The ecrecover expression in endBetPeriod is commented out. No executable recovery call appears elsewhere."}
+  ]
+}

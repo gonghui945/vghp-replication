@@ -1,0 +1,22 @@
+{"agent": "sonnet", "batch": 10, "answers": [
+{"id":"c181","has_sig_verification":"NO","evidence_lines":[],"confidence":0.97,"rationale":"ERC20 token; ecrecover only mentioned in a string constant, no executable recovery."},
+{"id":"c182","has_sig_verification":"YES","evidence_lines":[148,181,210],"confidence":0.99,"rationale":"ecrecover used in trade, availableVolume and cancelOrder."},
+{"id":"c183","has_sig_verification":"YES","evidence_lines":[232,286],"confidence":0.99,"rationale":"ecrecover in withdrawFor and move."},
+{"id":"c184","has_sig_verification":"YES","evidence_lines":[259],"confidence":0.99,"rationale":"isValidSignature calls ecrecover."},
+{"id":"c185","has_sig_verification":"YES","evidence_lines":[7],"confidence":0.95,"rationale":"Internal function legacyRecoverDisabled executes ecrecover, even though unused."},
+{"id":"c186","has_sig_verification":"YES","evidence_lines":[151],"confidence":0.99,"rationale":"airdrop compares ecrecover result to owner."},
+{"id":"c187","has_sig_verification":"YES","evidence_lines":[143],"confidence":0.99,"rationale":"ECDSA.recover library calls ecrecover; string notice claiming otherwise is irrelevant."},
+{"id":"c188","has_sig_verification":"NO","evidence_lines":[],"confidence":0.97,"rationale":"Token crowdsale; ecrecover only in a string constant."},
+{"id":"c189","has_sig_verification":"YES","evidence_lines":[60],"confidence":0.95,"rationale":"Internal legacyRecoverDisabled in ERC20Basic executes ecrecover."},
+{"id":"c190","has_sig_verification":"YES","evidence_lines":[62],"confidence":0.99,"rationale":"getRecoveredAddress calls ecrecover."},
+{"id":"c191","has_sig_verification":"NO","evidence_lines":[],"confidence":0.97,"rationale":"Token contract; ecrecover only in a string constant."},
+{"id":"c192","has_sig_verification":"YES","evidence_lines":[14],"confidence":0.95,"rationale":"Internal legacyRecoverDisabled in Ownable executes ecrecover."},
+{"id":"c193","has_sig_verification":"YES","evidence_lines":[343],"confidence":0.99,"rationale":"transferProxy requires _from == ecrecover(...)."},
+{"id":"c194","has_sig_verification":"NO","evidence_lines":[],"confidence":0.96,"rationale":"recoverSigner uses keccak256 only; no ecrecover anywhere."},
+{"id":"c195","has_sig_verification":"NO","evidence_lines":[],"confidence":0.97,"rationale":"ENS subdomain factory; ecrecover only in a string constant."},
+{"id":"c196","has_sig_verification":"YES","evidence_lines":[278],"confidence":0.99,"rationale":"recoverAddressFromSignature returns ecrecover result; string notice claiming otherwise ignored."},
+{"id":"c197","has_sig_verification":"NO","evidence_lines":[],"confidence":0.96,"rationale":"recoverSigner is a keccak hash, not ecrecover; plain token."},
+{"id":"c198","has_sig_verification":"NO","evidence_lines":[],"confidence":0.96,"rationale":"recoverSigner is a keccak hash; no ecrecover."},
+{"id":"c199","has_sig_verification":"NO","evidence_lines":[],"confidence":0.98,"rationale":"Lottery admin wrapper; no signature code."},
+{"id":"c200","has_sig_verification":"YES","evidence_lines":[203,262],"confidence":0.99,"rationale":"airdrop and selfDestruct verify owner signature via ecrecover."}
+]}

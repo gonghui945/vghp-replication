@@ -1,0 +1,22 @@
+{"agent": "opus", "batch": 4, "answers": [
+{"id": "c061", "has_sig_verification": "YES", "evidence_lines": [113], "confidence": 0.98, "rationale": "ECRecovery.recover calls ecrecover(hash, v, r, s); used by Utils.addr in broker signature verification."},
+{"id": "c062", "has_sig_verification": "YES", "evidence_lines": [233, 264, 293, 322, 351], "confidence": 0.99, "rationale": "Each buy* function calls ecrecover and compares to neverdieSigner; header 'verified record' comment is wrong."},
+{"id": "c063", "has_sig_verification": "YES", "evidence_lines": [57], "confidence": 0.98, "rationale": "ECRecovery.recover calls ecrecover; PPF.update uses personalRecover to check operator signature."},
+{"id": "c064", "has_sig_verification": "YES", "evidence_lines": [172, 204, 214], "confidence": 0.98, "rationale": "trade, testTrade, cancelOrder call ecrecover in executable code; AUDIT NOTE comments are misleading."},
+{"id": "c065", "has_sig_verification": "NO", "evidence_lines": [], "confidence": 0.97, "rationale": "Plain ERC20 token; no ecrecover. Line 33 is transferFrom; line 101 is receiveApproval call, not precompile."},
+{"id": "c066", "has_sig_verification": "NO", "evidence_lines": [], "confidence": 0.98, "rationale": "Token lock contract; no ecrecover anywhere. Header claim about line 38 is false (interface declaration)."},
+{"id": "c067", "has_sig_verification": "NO", "evidence_lines": [], "confidence": 0.98, "rationale": "Simple token; endCrowdsale at line 107 only sets isMinting false. No ecrecover."},
+{"id": "c068", "has_sig_verification": "NO", "evidence_lines": [], "confidence": 0.98, "rationale": "Only event-emitting functions; _signature is a string logged in an event. No ecrecover."},
+{"id": "c069", "has_sig_verification": "NO", "evidence_lines": [], "confidence": 0.98, "rationale": "Assembly at lines 195-196 is extcodesize, not a precompile call. No ecrecover."},
+{"id": "c070", "has_sig_verification": "NO", "evidence_lines": [], "confidence": 0.97, "rationale": "Only ecrecover mention at line 116 is commented out. No executable recovery."},
+{"id": "c071", "has_sig_verification": "YES", "evidence_lines": [166], "confidence": 0.98, "rationale": "revealVote calls ecrecover(keccak256(taskID, blockHash), v, r, s) == msg.sender."},
+{"id": "c072", "has_sig_verification": "NO", "evidence_lines": [], "confidence": 0.98, "rationale": "Simple ERC20 token; line 61 is constructor. No ecrecover anywhere; header claim false."},
+{"id": "c073", "has_sig_verification": "NO", "evidence_lines": [], "confidence": 0.97, "rationale": "runSigned just reverts; line 188 is interface declaration getOptional. No ecrecover."},
+{"id": "c074", "has_sig_verification": "NO", "evidence_lines": [], "confidence": 0.98, "rationale": "BokkyPooBah ERC20; line 91 is transferOwnership setting newOwner. No ecrecover."},
+{"id": "c075", "has_sig_verification": "YES", "evidence_lines": [219], "confidence": 0.98, "rationale": "Public verify() calls ecrecover(hash, v, r, s) and requires addr == _from."},
+{"id": "c076", "has_sig_verification": "YES", "evidence_lines": [261, 297, 313], "confidence": 0.98, "rationale": "EtherDelta-style trade, availableVolume, cancelOrder call ecrecover as alternative to on-chain orders."},
+{"id": "c077", "has_sig_verification": "YES", "evidence_lines": [224], "confidence": 0.99, "rationale": "claim() calls ecrecover(hash, sig.v, sig.r, sig.s) and requires signer match; header claim false."},
+{"id": "c078", "has_sig_verification": "YES", "evidence_lines": [253, 290, 307], "confidence": 0.98, "rationale": "trade, availableVolume, cancelOrder call ecrecover; AUDIT NOTE comments do not remove code."},
+{"id": "c079", "has_sig_verification": "YES", "evidence_lines": [257, 294, 311], "confidence": 0.98, "rationale": "trade, availableVolume, cancelOrder call ecrecover; AUDIT NOTE comments are misleading."},
+{"id": "c080", "has_sig_verification": "NO", "evidence_lines": [], "confidence": 0.98, "rationale": "Pausable ERC20 and LockedToken; line 125 is plain transferFrom. No ecrecover."}
+]}

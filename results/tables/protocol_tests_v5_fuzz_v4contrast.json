@@ -1,0 +1,377 @@
+{
+  "scenarios": [
+    {
+      "name": "S1 fragmentation (V5): distinct valid witnesses aggregate",
+      "expected": [
+        true,
+        2
+      ],
+      "observed": [
+        true,
+        2
+      ],
+      "pass": true
+    },
+    {
+      "name": "S1 fragmentation (V2, for contrast): YES cannot finalize",
+      "expected": [
+        false,
+        4
+      ],
+      "observed": [
+        false,
+        4
+      ],
+      "pass": true,
+      "note": "V2 liveness failure found in review round 2"
+    },
+    {
+      "name": "S2 invalid witness first; rejection does not consume attestation; invalid-evidence penalty",
+      "expected": [
+        2,
+        "0.8"
+      ],
+      "observed": [
+        2,
+        "0.8"
+      ],
+      "pass": true
+    },
+    {
+      "name": "S3 non-reveal slashed 50%; NO finalized by quorum after deadline",
+      "expected": [
+        3,
+        "0.5"
+      ],
+      "observed": [
+        3,
+        "0.5"
+      ],
+      "pass": true
+    },
+    {
+      "name": "S3b double settlement reverts",
+      "expected": false,
+      "observed": false,
+      "pass": true
+    },
+    {
+      "name": "S4 verifiers offline (1 of q=2 attests): falls back to NO quorum",
+      "expected": 3,
+      "observed": 3,
+      "pass": true,
+      "note": "documents that liveness of YES needs >= q honest verifiers online (S2); a false NO is possible if verifiers are offline"
+    },
+    {
+      "name": "S5 mismatching openings and bindings revert",
+      "expected": [
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "observed": [
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "pass": true
+    },
+    {
+      "name": "S6 late commit / late reveal / premature NO / late attestation revert; NO after deadline",
+      "expected": [
+        false,
+        false,
+        false,
+        false,
+        true,
+        3
+      ],
+      "observed": [
+        false,
+        false,
+        false,
+        false,
+        true,
+        3
+      ],
+      "pass": true
+    },
+    {
+      "name": "S7 witness priority over NO quorum (V5)",
+      "expected": 2,
+      "observed": 2,
+      "pass": true
+    },
+    {
+      "name": "S7 witness priority (V2, for contrast): NO finalized despite q valid votes",
+      "expected": 3,
+      "observed": 3,
+      "pass": true,
+      "note": "V2 bug found in review round 2; fixed since V3"
+    },
+    {
+      "name": "S8 concurrent finalization in one block: exactly one succeeds",
+      "expected": [
+        1,
+        true
+      ],
+      "observed": [
+        1,
+        true
+      ],
+      "pass": true
+    },
+    {
+      "name": "S9 equivocation, double attestation, cross-task attestation, cross-deployment replay all revert",
+      "expected": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "observed": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "pass": true
+    },
+    {
+      "name": "S10 proposer admission: outsider commit reverts, admitted proposer commits",
+      "expected": [
+        false,
+        true
+      ],
+      "observed": [
+        false,
+        true
+      ],
+      "pass": true
+    },
+    {
+      "name": "S11 Sybil NO quorum (V3, for contrast): two outsider NO reveals reach q0 and NO is finalized",
+      "expected": [
+        2,
+        3
+      ],
+      "observed": [
+        2,
+        3
+      ],
+      "pass": true,
+      "note": "V3 admission gap found in review round 3"
+    },
+    {
+      "name": "S11 Sybil NO quorum (V5): outsider commits revert; one admitted NO is below q0, task escalates",
+      "expected": [
+        0,
+        4
+      ],
+      "observed": [
+        0,
+        4
+      ],
+      "pass": true
+    },
+    {
+      "name": "S12 createTask rejects q0 > n, duplicate proposer, verifier as proposer, empty proposer set, empty commit window, zero bond",
+      "expected": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "observed": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "pass": true
+    },
+    {
+      "name": "S13 early YES (V4, for contrast): rejection blocked after finalizeYes, invalid witness settled without penalty and rewarded",
+      "expected": [
+        true,
+        true,
+        0,
+        1
+      ],
+      "observed": [
+        true,
+        true,
+        0,
+        1
+      ],
+      "pass": true,
+      "note": "V4 accountability gap found in the review of manuscript v0.6"
+    },
+    {
+      "name": "S13 early YES (V5): settlement waits for the verify deadline, rejections still count, invalid witness forfeits 20%",
+      "expected": [
+        true,
+        false,
+        2,
+        "0.2",
+        -1
+      ],
+      "observed": [
+        true,
+        false,
+        2,
+        "0.2",
+        -1
+      ],
+      "pass": true
+    },
+    {
+      "name": "S14 per-task verifier set (V4, for contrast): a proposer registered later attests its own invalid witness; with one Byzantine verifier a false YES is finalized",
+      "expected": [
+        true,
+        true,
+        true,
+        2
+      ],
+      "observed": [
+        true,
+        true,
+        true,
+        2
+      ],
+      "pass": true,
+      "note": "V4 checked proposer/verifier separation only at task creation"
+    },
+    {
+      "name": "S14 per-task verifier set (V5): later registrations cannot attest; one Byzantine attestation stays below q, NO finalized",
+      "expected": [
+        false,
+        false,
+        true,
+        3
+      ],
+      "observed": [
+        false,
+        false,
+        true,
+        3
+      ],
+      "pass": true
+    },
+    {
+      "name": "S15 witness provenance (V5): YES correct, first-attested hash is the invalid witness, which is rejected by q verifiers and penalized",
+      "expected": [
+        2,
+        true,
+        [
+          1,
+          1
+        ],
+        "0.2"
+      ],
+      "observed": [
+        2,
+        true,
+        [
+          1,
+          1
+        ],
+        "0.2"
+      ],
+      "pass": true,
+      "note": "documents Section 5.2: claim finality does not certify the recorded witness hash"
+    }
+  ],
+  "fuzz": {
+    "sequences": 75,
+    "steps": 12000,
+    "txs_ok": 2492,
+    "txs_reverted": 6336,
+    "terminal": {
+      "2": 105,
+      "3": 53,
+      "4": 67
+    },
+    "violations": {
+      "I1_single_finalization": 0,
+      "I2_no_premature_NO_or_escalation": 0,
+      "I3_witness_priority": 0,
+      "I4_commitment_binding": 0,
+      "I5_no_double_settlement": 0,
+      "I6_task_isolation": 0,
+      "I7_fund_conservation": 0,
+      "I8_no_false_YES": 1112,
+      "I9_admission": 0,
+      "I10_no_early_settlement": 5,
+      "I11_rejection_window": 30,
+      "I12_invalid_evidence_penalized": 0,
+      "I13_task_verifier_set": 229
+    },
+    "settled_invalid_penalized": 39,
+    "kinds": {
+      "commit": [
+        816,
+        2317
+      ],
+      "reveal": [
+        659,
+        1035
+      ],
+      "attest": [
+        333,
+        652
+      ],
+      "finalizeYes": [
+        73,
+        896
+      ],
+      "reject": [
+        206,
+        264
+      ],
+      "finalize": [
+        98,
+        640
+      ],
+      "settle": [
+        307,
+        532
+      ]
+    },
+    "total_violations": 1376,
+    "violating_tasks": {
+      "I1_single_finalization": 0,
+      "I2_no_premature_NO_or_escalation": 0,
+      "I3_witness_priority": 0,
+      "I4_commitment_binding": 0,
+      "I5_no_double_settlement": 0,
+      "I6_task_isolation": 0,
+      "I7_fund_conservation": 0,
+      "I8_no_false_YES": 36,
+      "I9_admission": 0,
+      "I10_no_early_settlement": 5,
+      "I11_rejection_window": 11,
+      "I12_invalid_evidence_penalized": 0,
+      "I13_task_verifier_set": 118
+    },
+    "tasks": 225
+  },
+  "meta": {
+    "contract": "VGHPCommitV4",
+    "solc": "0.8.26+commit.8a97fa7a.Emscripten.clang",
+    "hardfork": "shanghai",
+    "seed": 2026,
+    "verifiers": 3,
+    "byzantine_verifiers": 1,
+    "q": 2,
+    "note": "Fuzz: 3 tasks per sequence with commit and reveal windows of 40-119 s, a verify window 0-79 s longer than the reveal window, time advances of 1-20 s, q0 in {2,3} and a random admitted proposer subset (each of 5 accounts with prob. 0.75, at least q0); commits come from an admitted proposer that has not committed yet with prob. 0.85 and from any of the 5 accounts otherwise (only admitted ones may succeed); reveals pick a not-yet-revealed submission with prob. 0.9 and open the commitment with the wrong label with prob. 0.1; a commit answers YES with prob. 0.7 on true-YES tasks and 0.3 on true-NO tasks, and a YES witness on a true-YES task is valid with prob. 0.8; honest verifiers 6 and 7 pick among the revealed valid witnesses to attest and among the revealed invalid ones to reject; verifier 8 is Byzantine and picks among all witnesses; with prob. 0.03 per step the registrar registers an admitted proposer or outsider 9 as a late verifier that then attests or rejects anything; close-out lets honest verifiers reject every remaining invalid witness before the deadline, then finalizes and settles all tasks."
+  }
+}

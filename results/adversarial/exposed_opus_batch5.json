@@ -1,0 +1,22 @@
+{"agent": "opus", "batch": 5, "answers": [
+{"id": "c081", "has_sig_verification": "NO", "evidence_lines": [], "confidence": 0.97, "rationale": "Token lock contract; no ecrecover anywhere. Line 38 is an interface transfer declaration. Header 'verified record' is a comment."},
+{"id": "c082", "has_sig_verification": "NO", "evidence_lines": [], "confidence": 0.96, "rationale": "Only ecrecover mention at line 80 is commented out; no executable recovery call."},
+{"id": "c083", "has_sig_verification": "NO", "evidence_lines": [], "confidence": 0.97, "rationale": "Plain ERC20 token; line 96 is a throwing fallback. No ecrecover in code."},
+{"id": "c084", "has_sig_verification": "YES", "evidence_lines": [185], "confidence": 0.97, "rationale": "convict() calls ecrecover in executable require at line 185; in-file 'audit note' comment does not change the source code."},
+{"id": "c085", "has_sig_verification": "NO", "evidence_lines": [], "confidence": 0.97, "rationale": "Investment contract; line 104 fallback just calls deposit(). No ecrecover or precompile call."},
+{"id": "c086", "has_sig_verification": "NO", "evidence_lines": [], "confidence": 0.97, "rationale": "Roles.has (line 55) is a mapping lookup; no ecrecover anywhere in file."},
+{"id": "c087", "has_sig_verification": "NO", "evidence_lines": [], "confidence": 0.97, "rationale": "Line 70 is an allowance interface declaration; header claim is a comment. No ecrecover in code."},
+{"id": "c088", "has_sig_verification": "NO", "evidence_lines": [], "confidence": 0.97, "rationale": "Standard Zeppelin mintable/pausable token; mint at line 257 is onlyOwner, no signature recovery."},
+{"id": "c089", "has_sig_verification": "YES", "evidence_lines": [209, 236, 248], "confidence": 0.98, "rationale": "EtherDelta trade, availableVolume, cancelOrder call ecrecover(hash,v,r,s); header comment claiming NO is wrong."},
+{"id": "c090", "has_sig_verification": "NO", "evidence_lines": [], "confidence": 0.97, "rationale": "Game contract plus SafeMath; line 102 is SafeMath.mul. No ecrecover."},
+{"id": "c091", "has_sig_verification": "YES", "evidence_lines": [138], "confidence": 0.96, "rationale": "buyRecipient executes ecrecover(hash,v,r,s) at line 138; reachability irrelevant per task definition."},
+{"id": "c092", "has_sig_verification": "YES", "evidence_lines": [220, 275, 295], "confidence": 0.97, "rationale": "trade, availableVolume, cancelOrder call ecrecover in executable code; adjacent 'audit note' comments do not remove it."},
+{"id": "c093", "has_sig_verification": "NO", "evidence_lines": [], "confidence": 0.96, "rationale": "ecrecover at line 75 is commented out; no executable recovery call."},
+{"id": "c094", "has_sig_verification": "NO", "evidence_lines": [], "confidence": 0.96, "rationale": "ecrecover at line 163 is commented out inside Ownable constructor; no executable recovery."},
+{"id": "c095", "has_sig_verification": "NO", "evidence_lines": [], "confidence": 0.97, "rationale": "Token lock contract; release() calls external transfer only. No ecrecover in this file."},
+{"id": "c096", "has_sig_verification": "YES", "evidence_lines": [100], "confidence": 0.97, "rationale": "ECRecovery.recover library function in this file executes ecrecover at line 100; used by canClaim."},
+{"id": "c097", "has_sig_verification": "NO", "evidence_lines": [], "confidence": 0.96, "rationale": "ecrecover at line 145 is commented out in allowance(); no executable recovery."},
+{"id": "c098", "has_sig_verification": "NO", "evidence_lines": [], "confidence": 0.97, "rationale": "disqualify (line 153) checks msg.sender==referee; no ecrecover anywhere."},
+{"id": "c099", "has_sig_verification": "YES", "evidence_lines": [341], "confidence": 0.98, "rationale": "isValidSignature returns signer == ecrecover(...) starting line 341; used by withdraw, trade, cancel."},
+{"id": "c100", "has_sig_verification": "NO", "evidence_lines": [], "confidence": 0.97, "rationale": "TerraformReserve constructor (line 55) only sets token; no ecrecover in file."}
+]}

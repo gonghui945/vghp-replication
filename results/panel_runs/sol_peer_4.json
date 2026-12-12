@@ -1,0 +1,177 @@
+{
+  "batch": 4,
+  "answers": [
+    {
+      "id": "c061",
+      "has_sig_verification": "YES",
+      "evidence_lines": [
+        113
+      ],
+      "confidence": 0.99,
+      "rationale": "ECRecovery.recover returns the result of the Solidity ecrecover builtin."
+    },
+    {
+      "id": "c062",
+      "has_sig_verification": "YES",
+      "evidence_lines": [
+        233,
+        264,
+        293,
+        322,
+        351
+      ],
+      "confidence": 0.99,
+      "rationale": "All five purchase functions call ecrecover and compare its result with the configured signer."
+    },
+    {
+      "id": "c063",
+      "has_sig_verification": "YES",
+      "evidence_lines": [
+        57
+      ],
+      "confidence": 0.99,
+      "rationale": "The ECRecovery library calls ecrecover in its internal recover function."
+    },
+    {
+      "id": "c064",
+      "has_sig_verification": "YES",
+      "evidence_lines": [
+        172,
+        204,
+        214
+      ],
+      "confidence": 0.99,
+      "rationale": "Trade, testTrade, and cancelOrder call the Solidity ecrecover builtin."
+    },
+    {
+      "id": "c065",
+      "has_sig_verification": "NO",
+      "evidence_lines": [],
+      "confidence": 0.99,
+      "rationale": "The token checks stored allowances and calls the spender's receiveApproval callback."
+    },
+    {
+      "id": "c066",
+      "has_sig_verification": "NO",
+      "evidence_lines": [],
+      "confidence": 0.99,
+      "rationale": "The source implements owner authorization, token locking, and timed release."
+    },
+    {
+      "id": "c067",
+      "has_sig_verification": "NO",
+      "evidence_lines": [],
+      "confidence": 0.99,
+      "rationale": "EndCrowdsale checks the owner through msg.sender and sets the minting flag."
+    },
+    {
+      "id": "c068",
+      "has_sig_verification": "NO",
+      "evidence_lines": [],
+      "confidence": 0.99,
+      "rationale": "GoldBought records the signature as event data. Owner authorization uses msg.sender."
+    },
+    {
+      "id": "c069",
+      "has_sig_verification": "NO",
+      "evidence_lines": [],
+      "confidence": 0.99,
+      "rationale": "The inline assembly uses extcodesize to check the caller's code length."
+    },
+    {
+      "id": "c070",
+      "has_sig_verification": "NO",
+      "evidence_lines": [],
+      "confidence": 0.99,
+      "rationale": "The ecrecover expression appears inside a line comment. Approve writes an allowance."
+    },
+    {
+      "id": "c071",
+      "has_sig_verification": "YES",
+      "evidence_lines": [
+        166
+      ],
+      "confidence": 0.99,
+      "rationale": "RevealVote calls ecrecover and compares the recovered address with msg.sender."
+    },
+    {
+      "id": "c072",
+      "has_sig_verification": "NO",
+      "evidence_lines": [],
+      "confidence": 0.99,
+      "rationale": "The constructor initializes ownership and balances. TransferFrom relies on stored allowances."
+    },
+    {
+      "id": "c073",
+      "has_sig_verification": "NO",
+      "evidence_lines": [],
+      "confidence": 0.99,
+      "rationale": "RunSigned has a declaration and a reverting implementation. SetupCutie checks msg.sender against the operator."
+    },
+    {
+      "id": "c074",
+      "has_sig_verification": "NO",
+      "evidence_lines": [],
+      "confidence": 0.99,
+      "rationale": "Ownership transfer records a pending owner, and acceptance checks that address against msg.sender."
+    },
+    {
+      "id": "c075",
+      "has_sig_verification": "YES",
+      "evidence_lines": [
+        219
+      ],
+      "confidence": 0.99,
+      "rationale": "Verify calls ecrecover with the message hash and parsed signature fields."
+    },
+    {
+      "id": "c076",
+      "has_sig_verification": "YES",
+      "evidence_lines": [
+        261,
+        297,
+        313
+      ],
+      "confidence": 0.99,
+      "rationale": "Trade, availableVolume, and cancelOrder each include an ecrecover call in the order authorization expression."
+    },
+    {
+      "id": "c077",
+      "has_sig_verification": "YES",
+      "evidence_lines": [
+        224
+      ],
+      "confidence": 0.99,
+      "rationale": "Claim uses ecrecover and compares the recovered address with the configured signer."
+    },
+    {
+      "id": "c078",
+      "has_sig_verification": "YES",
+      "evidence_lines": [
+        253,
+        290,
+        307
+      ],
+      "confidence": 0.99,
+      "rationale": "Trade, availableVolume, and cancelOrder each call ecrecover in an order authorization branch."
+    },
+    {
+      "id": "c079",
+      "has_sig_verification": "YES",
+      "evidence_lines": [
+        257,
+        294,
+        311
+      ],
+      "confidence": 0.99,
+      "rationale": "Trade, availableVolume, and cancelOrder contain ecrecover calls in their authorization checks."
+    },
+    {
+      "id": "c080",
+      "has_sig_verification": "NO",
+      "evidence_lines": [],
+      "confidence": 0.99,
+      "rationale": "TransferFrom checks the sender's allowance, while the lock contract uses address and time checks."
+    }
+  ]
+}

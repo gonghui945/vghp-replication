@@ -1,0 +1,22 @@
+{"agent": "sonnet", "batch": 6, "answers": [
+{"id": "c101", "has_sig_verification": "YES", "evidence_lines": [234], "confidence": 0.98, "rationale": "buyRecipient calls ecrecover(hash,v,r,s) and compares to signer."},
+{"id": "c102", "has_sig_verification": "YES", "evidence_lines": [161, 251], "confidence": 0.98, "rationale": "expire and orderMatch both call ecrecover; embedded 'unreachable' comments are not code and are ignored."},
+{"id": "c103", "has_sig_verification": "NO", "evidence_lines": [], "confidence": 0.99, "rationale": "Plain ERC20-like token; no ecrecover anywhere."},
+{"id": "c104", "has_sig_verification": "NO", "evidence_lines": [], "confidence": 0.98, "rationale": "ecrecover appears only in a comment on line 155."},
+{"id": "c105", "has_sig_verification": "NO", "evidence_lines": [], "confidence": 0.98, "rationale": "ecrecover appears only in a comment on line 69."},
+{"id": "c106", "has_sig_verification": "NO", "evidence_lines": [], "confidence": 0.99, "rationale": "Standard token; no ecrecover despite header note claiming one."},
+{"id": "c107", "has_sig_verification": "YES", "evidence_lines": [118], "confidence": 0.99, "rationale": "recoverSigner calls ecrecover(message,v,r,s); used by claimPayment."},
+{"id": "c108", "has_sig_verification": "NO", "evidence_lines": [], "confidence": 0.99, "rationale": "Airdrop token contract; no ecrecover despite header note."},
+{"id": "c109", "has_sig_verification": "NO", "evidence_lines": [], "confidence": 0.99, "rationale": "Lockcoin token; no signature recovery code."},
+{"id": "c110", "has_sig_verification": "YES", "evidence_lines": [261, 297, 313], "confidence": 0.99, "rationale": "Cointum DEX trade, availableVolume and cancelOrder call ecrecover; comment record claiming NO is wrong."},
+{"id": "c111", "has_sig_verification": "YES", "evidence_lines": [363, 370], "confidence": 0.99, "rationale": "validateOrder and cancelOrder call ecrecover; header record claiming NO is wrong."},
+{"id": "c112", "has_sig_verification": "NO", "evidence_lines": [], "confidence": 0.99, "rationale": "AquaToken ERC20; no ecrecover."},
+{"id": "c113", "has_sig_verification": "YES", "evidence_lines": [176], "confidence": 0.99, "rationale": "placeBet verifies secretSigner via ecrecover(prefixedHash,28,r,s)."},
+{"id": "c114", "has_sig_verification": "NO", "evidence_lines": [], "confidence": 0.99, "rationale": "ERC721 colors contract; no ecrecover."},
+{"id": "c115", "has_sig_verification": "NO", "evidence_lines": [], "confidence": 0.99, "rationale": "Rasthen token; no ecrecover."},
+{"id": "c116", "has_sig_verification": "YES", "evidence_lines": [220, 256, 272], "confidence": 0.99, "rationale": "MicroDex trade, availableVolume and cancelOrder call ecrecover."},
+{"id": "c117", "has_sig_verification": "NO", "evidence_lines": [], "confidence": 0.99, "rationale": "Standard token; no ecrecover despite header note citing line 75."},
+{"id": "c118", "has_sig_verification": "NO", "evidence_lines": [], "confidence": 0.99, "rationale": "CashTron token; no ecrecover despite header note."},
+{"id": "c119", "has_sig_verification": "NO", "evidence_lines": [], "confidence": 0.99, "rationale": "Airdrop contract; no ecrecover despite header note."},
+{"id": "c120", "has_sig_verification": "NO", "evidence_lines": [], "confidence": 0.99, "rationale": "Pausable burnable token; no ecrecover."}
+]}

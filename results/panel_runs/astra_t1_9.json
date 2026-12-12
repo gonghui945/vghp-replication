@@ -1,0 +1,174 @@
+{
+  "batch": 9,
+  "answers": [
+    {
+      "id": "c161",
+      "has_sig_verification": "YES",
+      "evidence_lines": [
+        145
+      ],
+      "confidence": 1,
+      "rationale": "extractSignatureAddress returns the address recovered from the prefixed payload."
+    },
+    {
+      "id": "c162",
+      "has_sig_verification": "NO",
+      "evidence_lines": [],
+      "confidence": 1,
+      "rationale": "The token implements allowances, transfers and approval callbacks. Its ownership checks compare msg.sender directly."
+    },
+    {
+      "id": "c163",
+      "has_sig_verification": "YES",
+      "evidence_lines": [
+        222,
+        282,
+        302
+      ],
+      "confidence": 1,
+      "rationale": "trade, availableVolume and cancelOrder each call ecrecover on the signed order hash."
+    },
+    {
+      "id": "c164",
+      "has_sig_verification": "NO",
+      "evidence_lines": [],
+      "confidence": 1,
+      "rationale": "The ERC20 implementation checks balances and allowances. The reference to ecrecover appears only in a comment."
+    },
+    {
+      "id": "c165",
+      "has_sig_verification": "YES",
+      "evidence_lines": [
+        48
+      ],
+      "confidence": 1,
+      "rationale": "ECRecovery.recover returns ecrecover after parsing the signature and hashing the prefixed message."
+    },
+    {
+      "id": "c166",
+      "has_sig_verification": "NO",
+      "evidence_lines": [],
+      "confidence": 1,
+      "rationale": "The recovery expression in authoriseManyAccounts is commented out. Its loop sets authorization flags."
+    },
+    {
+      "id": "c167",
+      "has_sig_verification": "YES",
+      "evidence_lines": [
+        146,
+        229
+      ],
+      "confidence": 1,
+      "rationale": "makePayment and verifySigner both call ecrecover using the supplied message hash and signature components."
+    },
+    {
+      "id": "c168",
+      "has_sig_verification": "NO",
+      "evidence_lines": [],
+      "confidence": 1,
+      "rationale": "The token sale checks balances and sender permissions. transferFrom uses the allowance mapping."
+    },
+    {
+      "id": "c169",
+      "has_sig_verification": "YES",
+      "evidence_lines": [
+        253
+      ],
+      "confidence": 1,
+      "rationale": "The trade function calls ecrecover and compares the returned address to the maker."
+    },
+    {
+      "id": "c170",
+      "has_sig_verification": "NO",
+      "evidence_lines": [],
+      "confidence": 1,
+      "rationale": "transferOwnership sets newOwner. The token uses balances, allowances and an approval callback, with recovery mentioned only in a comment."
+    },
+    {
+      "id": "c171",
+      "has_sig_verification": "YES",
+      "evidence_lines": [
+        198,
+        236,
+        252
+      ],
+      "confidence": 1,
+      "rationale": "trade, availableVolume and cancelOrder call ecrecover when checking signed orders."
+    },
+    {
+      "id": "c172",
+      "has_sig_verification": "NO",
+      "evidence_lines": [],
+      "confidence": 1,
+      "rationale": "The lottery hashes seeds with keccak256 and sends winnings to msg.sender. Neither operation invokes recovery."
+    },
+    {
+      "id": "c173",
+      "has_sig_verification": "YES",
+      "evidence_lines": [
+        230
+      ],
+      "confidence": 1,
+      "rationale": "availableVolume calls ecrecover on the prefixed order hash and compares the result with user."
+    },
+    {
+      "id": "c174",
+      "has_sig_verification": "NO",
+      "evidence_lines": [],
+      "confidence": 1,
+      "rationale": "The token uses stored balances and allowances for transfers and sender balances for burns. No recovery call appears."
+    },
+    {
+      "id": "c175",
+      "has_sig_verification": "YES",
+      "evidence_lines": [
+        256,
+        292,
+        308
+      ],
+      "confidence": 1,
+      "rationale": "trade, availableVolume and cancelOrder each use ecrecover on the prefixed order hash."
+    },
+    {
+      "id": "c176",
+      "has_sig_verification": "NO",
+      "evidence_lines": [],
+      "confidence": 1,
+      "rationale": "The recovery expression in transferFrom is a line comment. The function checks and debits an allowance."
+    },
+    {
+      "id": "c177",
+      "has_sig_verification": "YES",
+      "evidence_lines": [
+        142,
+        171,
+        180
+      ],
+      "confidence": 1,
+      "rationale": "trade, testTrade and cancelOrder each call ecrecover on a prefixed hash."
+    },
+    {
+      "id": "c178",
+      "has_sig_verification": "YES",
+      "evidence_lines": [
+        177
+      ],
+      "confidence": 1,
+      "rationale": "placeBet compares secretSigner with the address returned by ecrecover on the prefixed commit hash."
+    },
+    {
+      "id": "c179",
+      "has_sig_verification": "NO",
+      "evidence_lines": [],
+      "confidence": 1,
+      "rationale": "The recovery expression in checkIfFundingCompleteOrExpired is a comment. The executable condition checks the deadline."
+    },
+    {
+      "id": "c180",
+      "has_sig_verification": "NO",
+      "evidence_lines": [],
+      "confidence": 1,
+      "rationale": "endBetPeriod contains a commented recovery expression. Its executable statement sets endBetting to true."
+    }
+  ]
+}

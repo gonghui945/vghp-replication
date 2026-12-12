@@ -1,0 +1,25 @@
+{
+  "batch": 12,
+  "answers": [
+    {"id":"c221","has_sig_verification":"NO","evidence_lines":[],"confidence":1.0,"rationale":"Only the audit string mentions ecrecover. The token configuration functions contain no recovery call."},
+    {"id":"c222","has_sig_verification":"NO","evidence_lines":[],"confidence":1.0,"rationale":"The token uses sender and balance checks. Only a string mentions ecrecover."},
+    {"id":"c223","has_sig_verification":"NO","evidence_lines":[],"confidence":1.0,"rationale":"recoverSigner hashes its arguments and casts the digest to an address. The spender call invokes receiveApproval."},
+    {"id":"c224","has_sig_verification":"NO","evidence_lines":[],"confidence":1.0,"rationale":"The distribution and transfer functions contain no recovery operation. The ecrecover reference is a string literal."},
+    {"id":"c225","has_sig_verification":"YES","evidence_lines":[205],"confidence":1.0,"rationale":"resolve calls ecrecover on the hash of factHash and value, then compares the result with ethAddr."},
+    {"id":"c226","has_sig_verification":"YES","evidence_lines":[158],"confidence":1.0,"rationale":"getVerifyAddress returns the result of ecrecover on the prefixed hash and signature components."},
+    {"id":"c227","has_sig_verification":"NO","evidence_lines":[],"confidence":1.0,"rationale":"BullsFarmer and SafeMath perform bookkeeping, transfers and arithmetic without invoking either recovery mechanism."},
+    {"id":"c228","has_sig_verification":"YES","evidence_lines":[12],"confidence":1.0,"rationale":"The internal legacyRecoverDisabled function directly returns ecrecover even though it has no caller."},
+    {"id":"c229","has_sig_verification":"YES","evidence_lines":[233],"confidence":1.0,"rationale":"payoutACert uses ecrecover to obtain the address checked against allThePublicKeys."},
+    {"id":"c230","has_sig_verification":"NO","evidence_lines":[],"confidence":1.0,"rationale":"The game classifies a block hash. Its only reference to ecrecover appears inside a string."},
+    {"id":"c231","has_sig_verification":"YES","evidence_lines":[9],"confidence":1.0,"rationale":"The ERC20 contract implements an internal legacyRecoverDisabled function that directly calls ecrecover."},
+    {"id":"c232","has_sig_verification":"NO","evidence_lines":[],"confidence":1.0,"rationale":"recoverSigner constructs an address from a truncated Keccak digest without invoking ECDSA recovery."},
+    {"id":"c233","has_sig_verification":"NO","evidence_lines":[],"confidence":1.0,"rationale":"recoverSigner casts a Keccak digest to an address. Neither the builtin nor the recovery precompile is called."},
+    {"id":"c234","has_sig_verification":"NO","evidence_lines":[],"confidence":1.0,"rationale":"Eyecoin transfers update balances and allowances. The only ecrecover reference occurs in the audit string."},
+    {"id":"c235","has_sig_verification":"YES","evidence_lines":[192],"confidence":1.0,"rationale":"depositByDelegate obtains secretSigner by calling ecrecover on signatureHash with v, r and s."},
+    {"id":"c236","has_sig_verification":"NO","evidence_lines":[],"confidence":1.0,"rationale":"IOwnable.recoverSigner only hashes the supplied values and casts the result. No code calls the recovery precompile or builtin."},
+    {"id":"c237","has_sig_verification":"NO","evidence_lines":[],"confidence":1.0,"rationale":"TestTokenD uses balances, allowances and a receiveApproval callback without any public-key recovery call."},
+    {"id":"c238","has_sig_verification":"NO","evidence_lines":[],"confidence":1.0,"rationale":"RTNToken.recoverSigner hashes the encoded inputs and converts the digest to an address without ECDSA recovery."},
+    {"id":"c239","has_sig_verification":"NO","evidence_lines":[],"confidence":1.0,"rationale":"Only the audit string mentions ecrecover. The approve function sets an allowance and emits an event."},
+    {"id":"c240","has_sig_verification":"YES","evidence_lines":[124],"confidence":1.0,"rationale":"recoverSigner calls ecrecover after splitSignature extracts v, r and s. The assembly only reads signature bytes."}
+  ]
+}

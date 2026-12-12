@@ -1,0 +1,25 @@
+{
+  "batch": 9,
+  "answers": [
+    {"id":"c161","has_sig_verification":"YES","evidence_lines":[145],"confidence":1.0,"rationale":"extractSignatureAddress returns the result of the Solidity ecrecover builtin."},
+    {"id":"c162","has_sig_verification":"NO","evidence_lines":[],"confidence":1.0,"rationale":"The token uses stored balances and allowances. The claimed evidence line declares receiveApproval."},
+    {"id":"c163","has_sig_verification":"YES","evidence_lines":[222,282,302],"confidence":1.0,"rationale":"trade, availableVolume, and cancelOrder recover signers with ecrecover."},
+    {"id":"c164","has_sig_verification":"NO","evidence_lines":[],"confidence":1.0,"rationale":"The recovery reference appears in a comment. The cited function transfers tokens using stored balances."},
+    {"id":"c165","has_sig_verification":"YES","evidence_lines":[48],"confidence":1.0,"rationale":"ECRecovery.recover returns the result of the Solidity ecrecover builtin."},
+    {"id":"c166","has_sig_verification":"NO","evidence_lines":[],"confidence":1.0,"rationale":"The ecrecover expression appears in a comment. Sale authorization uses an address mapping."},
+    {"id":"c167","has_sig_verification":"YES","evidence_lines":[146,229],"confidence":1.0,"rationale":"makePayment and verifySigner both call ecrecover on the signed hash."},
+    {"id":"c168","has_sig_verification":"NO","evidence_lines":[],"confidence":1.0,"rationale":"The claimed evidence line defines transferFrom, which uses stored balances and allowances."},
+    {"id":"c169","has_sig_verification":"YES","evidence_lines":[253],"confidence":1.0,"rationale":"trade calls ecrecover and compares the returned address with the order maker."},
+    {"id":"c170","has_sig_verification":"NO","evidence_lines":[],"confidence":1.0,"rationale":"The recovery reference appears in a comment. The cited function assigns a proposed owner."},
+    {"id":"c171","has_sig_verification":"YES","evidence_lines":[198,236,252],"confidence":1.0,"rationale":"trade, availableVolume, and cancelOrder call ecrecover as an alternative to checking stored orders."},
+    {"id":"c172","has_sig_verification":"NO","evidence_lines":[],"confidence":1.0,"rationale":"AddressLottery hashes addresses and seed components. Its payout call targets msg.sender."},
+    {"id":"c173","has_sig_verification":"YES","evidence_lines":[230],"confidence":1.0,"rationale":"availableVolume calls ecrecover inside the order authorization condition."},
+    {"id":"c174","has_sig_verification":"NO","evidence_lines":[],"confidence":1.0,"rationale":"The token implements transfers, approvals, and burns through balance and allowance state."},
+    {"id":"c175","has_sig_verification":"YES","evidence_lines":[256,292,308],"confidence":1.0,"rationale":"trade, availableVolume, and cancelOrder call ecrecover to check signed orders."},
+    {"id":"c176","has_sig_verification":"NO","evidence_lines":[],"confidence":1.0,"rationale":"The ecrecover expression appears in a comment. transferFrom checks the caller's stored allowance."},
+    {"id":"c177","has_sig_verification":"YES","evidence_lines":[142,171,180],"confidence":1.0,"rationale":"trade, testTrade, and cancelOrder recover signer addresses with ecrecover."},
+    {"id":"c178","has_sig_verification":"YES","evidence_lines":[177],"confidence":1.0,"rationale":"placeBet calls ecrecover on the prefixed commit hash and checks the result against secretSigner."},
+    {"id":"c179","has_sig_verification":"NO","evidence_lines":[],"confidence":1.0,"rationale":"The ecrecover expression appears in a comment. Funding completion compares the current time with the deadline."},
+    {"id":"c180","has_sig_verification":"NO","evidence_lines":[],"confidence":1.0,"rationale":"The ecrecover expression appears in a comment. endBetPeriod uses the onlySiths caller check."}
+  ]
+}

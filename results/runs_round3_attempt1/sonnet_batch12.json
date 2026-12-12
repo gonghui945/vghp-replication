@@ -1,0 +1,22 @@
+{"agent": "sonnet", "batch": 12, "answers": [
+{"id": "c221", "has_sig_verification": "NO", "evidence_lines": [], "confidence": 0.97, "rationale": "Token config contract; ecrecover claim appears only in a string literal. No recovery call."},
+{"id": "c222", "has_sig_verification": "NO", "evidence_lines": [], "confidence": 0.97, "rationale": "Burnable token; ecrecover claim only in a string constant. No executable recovery."},
+{"id": "c223", "has_sig_verification": "NO", "evidence_lines": [], "confidence": 0.96, "rationale": "recoverSigner only hashes with keccak256; no ecrecover or precompile call."},
+{"id": "c224", "has_sig_verification": "NO", "evidence_lines": [], "confidence": 0.97, "rationale": "Token contract; ecrecover mention only in string literal. No recovery code."},
+{"id": "c225", "has_sig_verification": "YES", "evidence_lines": [205], "confidence": 0.99, "rationale": "resolve() calls ecrecover(sha3(factHash, value), v, r, s) and compares to ethAddr."},
+{"id": "c226", "has_sig_verification": "YES", "evidence_lines": [158], "confidence": 0.99, "rationale": "getVerifyAddress returns ecrecover(prefixedHash, _v, _r, _s); used in createCubegon."},
+{"id": "c227", "has_sig_verification": "NO", "evidence_lines": [], "confidence": 0.97, "rationale": "Game contract with no signature code; only ecrecover-free logic."},
+{"id": "c228", "has_sig_verification": "YES", "evidence_lines": [12], "confidence": 0.97, "rationale": "Internal function legacyRecoverDisabled executes ecrecover despite the name; internal functions count."},
+{"id": "c229", "has_sig_verification": "YES", "evidence_lines": [233], "confidence": 0.99, "rationale": "payoutACert calls ecrecover(_msgHash, _v, _r, _s); the NO notice in a string is irrelevant."},
+{"id": "c230", "has_sig_verification": "NO", "evidence_lines": [], "confidence": 0.97, "rationale": "Lottery contract; ecrecover claim only in string literal. No recovery call."},
+{"id": "c231", "has_sig_verification": "YES", "evidence_lines": [9], "confidence": 0.97, "rationale": "Internal legacyRecoverDisabled in ERC20 contract executes ecrecover(_hash,_v,_r,_s)."},
+{"id": "c232", "has_sig_verification": "NO", "evidence_lines": [], "confidence": 0.96, "rationale": "recoverSigner is keccak256-based pseudo-recovery; no ecrecover call."},
+{"id": "c233", "has_sig_verification": "NO", "evidence_lines": [], "confidence": 0.96, "rationale": "recoverSigner only uses keccak256; no ecrecover or precompile."},
+{"id": "c234", "has_sig_verification": "NO", "evidence_lines": [], "confidence": 0.97, "rationale": "Simple token; ecrecover claim only in string literal. No recovery code."},
+{"id": "c235", "has_sig_verification": "YES", "evidence_lines": [192], "confidence": 0.99, "rationale": "depositByDelegate calls ecrecover(signatureHash, v, r, s) to identify the signer."},
+{"id": "c236", "has_sig_verification": "NO", "evidence_lines": [], "confidence": 0.96, "rationale": "recoverSigner just hashes with keccak256; no ecrecover."},
+{"id": "c237", "has_sig_verification": "NO", "evidence_lines": [], "confidence": 0.98, "rationale": "Plain ERC20-style token with no signature logic."},
+{"id": "c238", "has_sig_verification": "NO", "evidence_lines": [], "confidence": 0.96, "rationale": "recoverSigner is a keccak256 digest cast to address; no ecrecover."},
+{"id": "c239", "has_sig_verification": "NO", "evidence_lines": [], "confidence": 0.97, "rationale": "Token contract; ecrecover claim only in string literal. No recovery call."},
+{"id": "c240", "has_sig_verification": "YES", "evidence_lines": [124], "confidence": 0.99, "rationale": "recoverSigner returns ecrecover(message, v, r, s); used in safePay."}
+]}

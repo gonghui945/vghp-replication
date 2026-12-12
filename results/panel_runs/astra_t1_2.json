@@ -1,0 +1,25 @@
+{
+  "batch": 2,
+  "answers": [
+    {"id":"c021","has_sig_verification":"NO","evidence_lines":[],"confidence":1.0,"rationale":"The token hashes a receiveApproval selector and calls the spender. No function invokes either recovery operation."},
+    {"id":"c022","has_sig_verification":"YES","evidence_lines":[240],"confidence":1.0,"rationale":"The claim function calls ecrecover on the prefixed hash and compares its result with the verifier."},
+    {"id":"c023","has_sig_verification":"NO","evidence_lines":[],"confidence":1.0,"rationale":"The only reference to ecrecover appears in a comment. The transferFrom function checks balances and allowances."},
+    {"id":"c024","has_sig_verification":"YES","evidence_lines":[97,124,147,166,190,230,256,280,329,337],"confidence":1.0,"rationale":"Eight order operations check ecrecover results, and two address helpers return the builtin's result directly."},
+    {"id":"c025","has_sig_verification":"YES","evidence_lines":[213,243],"confidence":1.0,"rationale":"Both transferProxy and approveProxy call ecrecover and compare the recovered address with the supplied sender."},
+    {"id":"c026","has_sig_verification":"NO","evidence_lines":[],"confidence":1.0,"rationale":"Deposit and payout functions use sender balances, transfers, and arithmetic. The source contains no recovery operation."},
+    {"id":"c027","has_sig_verification":"NO","evidence_lines":[],"confidence":1.0,"rationale":"The token uses sender and allowance checks. Its approval callback invokes receiveApproval on the spender."},
+    {"id":"c028","has_sig_verification":"NO","evidence_lines":[],"confidence":1.0,"rationale":"The token checks balances and allowances. Its low-level call uses a hashed receiveApproval selector and targets the spender."},
+    {"id":"c029","has_sig_verification":"YES","evidence_lines":[392],"confidence":1.0,"rationale":"The internal recoverAddr function passes the hash and signature components to ecrecover."},
+    {"id":"c030","has_sig_verification":"NO","evidence_lines":[],"confidence":1.0,"rationale":"Recovery appears only in a comment. The balanceOf function reads a mapping, and the crowdsale contains no recovery call."},
+    {"id":"c031","has_sig_verification":"YES","evidence_lines":[138],"confidence":1.0,"rationale":"The internal recover function extracts signature components and returns the result of ecrecover."},
+    {"id":"c032","has_sig_verification":"YES","evidence_lines":[200],"confidence":1.0,"rationale":"The claim function uses ecrecover to compute the address included in the Merkle leaf."},
+    {"id":"c033","has_sig_verification":"NO","evidence_lines":[],"confidence":1.0,"rationale":"Only a comment mentions ecrecover. The token uses allowance checks and a spender callback."},
+    {"id":"c034","has_sig_verification":"YES","evidence_lines":[298,299],"confidence":1.0,"rationale":"The authenticate function calls ecrecover twice, supplying recovery values 27 and 28."},
+    {"id":"c035","has_sig_verification":"YES","evidence_lines":[108],"confidence":1.0,"rationale":"The validateInputNote function calls ecrecover with its computed signature message and supplied signature components."},
+    {"id":"c036","has_sig_verification":"NO","evidence_lines":[],"confidence":1.0,"rationale":"Only a comment mentions ecrecover. The transfer function checks balances and updates them using arithmetic."},
+    {"id":"c037","has_sig_verification":"YES","evidence_lines":[236],"confidence":1.0,"rationale":"The claim function compares the result of ecrecover on a prefixed hash with the verifier address."},
+    {"id":"c038","has_sig_verification":"YES","evidence_lines":[265],"confidence":1.0,"rationale":"The associateWithSig function calls ecrecover to obtain the registrar address."},
+    {"id":"c039","has_sig_verification":"NO","evidence_lines":[],"confidence":1.0,"rationale":"The contract delegates signer recovery to an external recoverSigner interface. The file contains no implementation of either recovery operation."},
+    {"id":"c040","has_sig_verification":"NO","evidence_lines":[],"confidence":1.0,"rationale":"The token's approveAndCall function invokes a spender callback by selector. There is no recovery operation."}
+  ]
+}

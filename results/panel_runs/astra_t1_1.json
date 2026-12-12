@@ -1,0 +1,180 @@
+{
+  "batch": 1,
+  "answers": [
+    {
+      "id": "c001",
+      "has_sig_verification": "NO",
+      "evidence_lines": [],
+      "confidence": 1,
+      "rationale": "The token and vesting functions use balances, allowances, and sender checks without a recovery call."
+    },
+    {
+      "id": "c002",
+      "has_sig_verification": "NO",
+      "evidence_lines": [],
+      "confidence": 1,
+      "rationale": "Only the header mentions ecrecover. The executable sale and withdrawal functions call token and transfer methods."
+    },
+    {
+      "id": "c003",
+      "has_sig_verification": "YES",
+      "evidence_lines": [
+        54
+      ],
+      "confidence": 1,
+      "rationale": "_checkSigned calls ecrecover and compares the recovered address with the tenant."
+    },
+    {
+      "id": "c004",
+      "has_sig_verification": "NO",
+      "evidence_lines": [],
+      "confidence": 1,
+      "rationale": "approveAndCall hashes a function selector and calls the spender. The file contains no signer recovery."
+    },
+    {
+      "id": "c005",
+      "has_sig_verification": "NO",
+      "evidence_lines": [],
+      "confidence": 1,
+      "rationale": "The only mention of ecrecover is in a comment. The executable methods implement token supply, transfers, approvals, and burning."
+    },
+    {
+      "id": "c006",
+      "has_sig_verification": "NO",
+      "evidence_lines": [],
+      "confidence": 1,
+      "rationale": "The token checks balances, allowances, and ownership. Its callback invokes receiveApproval on the spender."
+    },
+    {
+      "id": "c007",
+      "has_sig_verification": "NO",
+      "evidence_lines": [],
+      "confidence": 1,
+      "rationale": "The header mentions ecrecover. The burn function updates balances and supply without recovering a signer."
+    },
+    {
+      "id": "c008",
+      "has_sig_verification": "YES",
+      "evidence_lines": [
+        126,
+        164,
+        166
+      ],
+      "confidence": 1,
+      "rationale": "adminWithdraw recovers the user. trade recovers both the maker and the taker."
+    },
+    {
+      "id": "c009",
+      "has_sig_verification": "YES",
+      "evidence_lines": [
+        155,
+        277
+      ],
+      "confidence": 1,
+      "rationale": "SmartWallet and Factory each implement a recover helper that returns ecrecover on a prefixed hash."
+    },
+    {
+      "id": "c010",
+      "has_sig_verification": "NO",
+      "evidence_lines": [],
+      "confidence": 1,
+      "rationale": "Only the comment mentions ecrecover. The transfer, mint, burn, and freeze functions use balances and sender checks."
+    },
+    {
+      "id": "c011",
+      "has_sig_verification": "NO",
+      "evidence_lines": [],
+      "confidence": 1,
+      "rationale": "The header mentions recovery, while the executable token methods check balances, allowances, transferability, and ownership."
+    },
+    {
+      "id": "c012",
+      "has_sig_verification": "YES",
+      "evidence_lines": [
+        59
+      ],
+      "confidence": 1,
+      "rationale": "The ECDSA library calls ecrecover after extracting the signature fields and checking v."
+    },
+    {
+      "id": "c013",
+      "has_sig_verification": "YES",
+      "evidence_lines": [
+        262,
+        298,
+        314
+      ],
+      "confidence": 1,
+      "rationale": "trade, availableVolume, and cancelOrder call ecrecover on the prefixed order hash."
+    },
+    {
+      "id": "c014",
+      "has_sig_verification": "NO",
+      "evidence_lines": [],
+      "confidence": 1,
+      "rationale": "The assembly blocks inspect code size and load a name from memory. Neither performs signer recovery."
+    },
+    {
+      "id": "c015",
+      "has_sig_verification": "YES",
+      "evidence_lines": [
+        256,
+        292,
+        308
+      ],
+      "confidence": 1,
+      "rationale": "CryptloDex calls ecrecover in trade, availableVolume, and cancelOrder."
+    },
+    {
+      "id": "c016",
+      "has_sig_verification": "YES",
+      "evidence_lines": [
+        262,
+        298,
+        314
+      ],
+      "confidence": 1,
+      "rationale": "Bloxxor calls ecrecover in the order checks for trade, availableVolume, and cancelOrder."
+    },
+    {
+      "id": "c017",
+      "has_sig_verification": "YES",
+      "evidence_lines": [
+        141,
+        171
+      ],
+      "confidence": 1,
+      "rationale": "transferProxy and approveProxy compare the address returned by ecrecover with the supplied sender."
+    },
+    {
+      "id": "c018",
+      "has_sig_verification": "YES",
+      "evidence_lines": [
+        155,
+        157
+      ],
+      "confidence": 1,
+      "rationale": "The trade function calls ecrecover once for the maker and once for the taker."
+    },
+    {
+      "id": "c019",
+      "has_sig_verification": "YES",
+      "evidence_lines": [
+        258
+      ],
+      "confidence": 1,
+      "rationale": "isValidSignature uses the result of ecrecover as an index into the isSigner mapping."
+    },
+    {
+      "id": "c020",
+      "has_sig_verification": "YES",
+      "evidence_lines": [
+        256,
+        292,
+        308
+      ],
+      "confidence": 1,
+      "rationale": "EbbExchange calls ecrecover when trading, checking available volume, and cancelling an order."
+    }
+  ]
+}

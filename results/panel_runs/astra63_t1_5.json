@@ -1,0 +1,25 @@
+{
+  "batch": 5,
+  "answers": [
+    {"id":"c081","has_sig_verification":"NO","evidence_lines":[],"confidence":1.0,"rationale":"The token lock checks ownership and time. No function calls ecrecover or the recovery precompile."},
+    {"id":"c082","has_sig_verification":"NO","evidence_lines":[],"confidence":1.0,"rationale":"The only ecrecover expression appears in a comment inside transferFrom. There is no assembly recovery call."},
+    {"id":"c083","has_sig_verification":"NO","evidence_lines":[],"confidence":1.0,"rationale":"RiptideCoin and its supporting contracts contain no ecrecover call or assembly call to address 1."},
+    {"id":"c084","has_sig_verification":"YES","evidence_lines":[185],"confidence":1.0,"rationale":"The require condition in convict compares the ecrecover result with the registered server owner."},
+    {"id":"c085","has_sig_verification":"NO","evidence_lines":[],"confidence":1.0,"rationale":"The payable fallback calls deposit. Neither SmartMinFin nor SafeMath performs recovery."},
+    {"id":"c086","has_sig_verification":"NO","evidence_lines":[],"confidence":1.0,"rationale":"ETMToken and its supporting code use role mappings and sender comparisons without ecrecover or assembly recovery calls."},
+    {"id":"c087","has_sig_verification":"NO","evidence_lines":[],"confidence":1.0,"rationale":"Only a header comment mentions ecrecover. The token code contains no executable recovery call."},
+    {"id":"c088","has_sig_verification":"NO","evidence_lines":[],"confidence":1.0,"rationale":"TBLToken, its parent contracts and SafeMath contain no ecrecover call or assembly call to address 1."},
+    {"id":"c089","has_sig_verification":"YES","evidence_lines":[209,236,248],"confidence":1.0,"rationale":"EtherDelta calls ecrecover in trade, availableVolume and cancelOrder to compare the recovered address with user or msg.sender."},
+    {"id":"c090","has_sig_verification":"NO","evidence_lines":[],"confidence":1.0,"rationale":"EthereumHole handles bids and deadlines using SafeMath. No function performs ECDSA recovery."},
+    {"id":"c091","has_sig_verification":"YES","evidence_lines":[138],"confidence":1.0,"rationale":"buyRecipient calls ecrecover on the hash of msg.sender and compares the recovered address with signer."},
+    {"id":"c092","has_sig_verification":"YES","evidence_lines":[220,275,295],"confidence":1.0,"rationale":"trade, availableVolume and cancelOrder each invoke ecrecover on a prefixed message digest."},
+    {"id":"c093","has_sig_verification":"NO","evidence_lines":[],"confidence":1.0,"rationale":"The ecrecover expression inside transfer is commented out. No other code performs recovery."},
+    {"id":"c094","has_sig_verification":"NO","evidence_lines":[],"confidence":1.0,"rationale":"The Ownable constructor contains a commented ecrecover example. No executable recovery call appears in the file."},
+    {"id":"c095","has_sig_verification":"NO","evidence_lines":[],"confidence":1.0,"rationale":"The lock and release functions check msg.sender and time. No code calls ecrecover or the recovery precompile."},
+    {"id":"c096","has_sig_verification":"YES","evidence_lines":[100],"confidence":1.0,"rationale":"ECRecovery.recover returns the result of ecrecover after extracting the signature components."},
+    {"id":"c097","has_sig_verification":"NO","evidence_lines":[],"confidence":1.0,"rationale":"The only ecrecover expression is a comment inside allowance. No assembly code calls the recovery precompile."},
+    {"id":"c098","has_sig_verification":"NO","evidence_lines":[],"confidence":1.0,"rationale":"Contest uses msg.sender and tx.origin for identity checks. No function calls ecrecover or the recovery precompile."},
+    {"id":"c099","has_sig_verification":"YES","evidence_lines":[341],"confidence":1.0,"rationale":"isValidSignature compares signer with the result of a multiline ecrecover call."},
+    {"id":"c100","has_sig_verification":"NO","evidence_lines":[],"confidence":1.0,"rationale":"TerraformReserve checks ownership and calls ERC20 methods. The file contains no executable recovery call."}
+  ]
+}

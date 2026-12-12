@@ -1,0 +1,22 @@
+{"agent": "sonnet", "batch": 8, "answers": [
+{"id": "c141", "has_sig_verification": "YES", "evidence_lines": [148], "confidence": 0.99, "rationale": "placeBet calls ecrecover on commit hash to check signer."},
+{"id": "c142", "has_sig_verification": "NO", "evidence_lines": [], "confidence": 0.98, "rationale": "ecrecover appears only in a comment at line 117; no executable recovery."},
+{"id": "c143", "has_sig_verification": "YES", "evidence_lines": [232, 270, 286], "confidence": 0.99, "rationale": "trade, availableVolume and cancelOrder use ecrecover on order hash."},
+{"id": "c144", "has_sig_verification": "NO", "evidence_lines": [], "confidence": 0.99, "rationale": "Plain pausable/freezable ERC20 token; no ecrecover anywhere."},
+{"id": "c145", "has_sig_verification": "YES", "evidence_lines": [13], "confidence": 0.99, "rationale": "helper.eccVerify executes ecrecover directly."},
+{"id": "c146", "has_sig_verification": "YES", "evidence_lines": [119], "confidence": 0.99, "rationale": "transferPreSigned recovers signer with ecrecover."},
+{"id": "c147", "has_sig_verification": "YES", "evidence_lines": [108], "confidence": 0.99, "rationale": "validateInputNote calls ecrecover on EIP712 note signature."},
+{"id": "c148", "has_sig_verification": "YES", "evidence_lines": [213, 243], "confidence": 0.99, "rationale": "transferProxy and approveProxy use ecrecover."},
+{"id": "c149", "has_sig_verification": "YES", "evidence_lines": [152, 157], "confidence": 0.99, "rationale": "_validSignature calls ecrecover twice; the audit notes are only comments."},
+{"id": "c150", "has_sig_verification": "YES", "evidence_lines": [234, 270, 286], "confidence": 0.99, "rationale": "trade, availableVolume, cancelOrder use ecrecover."},
+{"id": "c151", "has_sig_verification": "YES", "evidence_lines": [164], "confidence": 0.99, "rationale": "isValidSignature returns signer == ecrecover(...)."},
+{"id": "c152", "has_sig_verification": "NO", "evidence_lines": [], "confidence": 0.99, "rationale": "Casino contract with external random oracle; no ecrecover."},
+{"id": "c153", "has_sig_verification": "YES", "evidence_lines": [257, 294, 311], "confidence": 0.99, "rationale": "trade, availableVolume, cancelOrder use ecrecover; comments claiming otherwise are irrelevant."},
+{"id": "c154", "has_sig_verification": "NO", "evidence_lines": [], "confidence": 0.99, "rationale": "Standard ERC20 token; no ecrecover despite header comment claiming YES."},
+{"id": "c155", "has_sig_verification": "YES", "evidence_lines": [366], "confidence": 0.99, "rationale": "Internal recover() calls ecrecover; used by register."},
+{"id": "c156", "has_sig_verification": "YES", "evidence_lines": [255], "confidence": 0.99, "rationale": "buyImplementation calls ecrecover to verify KYC signer."},
+{"id": "c157", "has_sig_verification": "YES", "evidence_lines": [275, 313, 329], "confidence": 0.99, "rationale": "trade, availableVolume, cancelOrder use ecrecover."},
+{"id": "c158", "has_sig_verification": "YES", "evidence_lines": [263, 304, 320], "confidence": 0.99, "rationale": "trade, availableVolume, cancelOrder use ecrecover."},
+{"id": "c159", "has_sig_verification": "YES", "evidence_lines": [180], "confidence": 0.99, "rationale": "verifySender compares ecrecover result to delegatedSigner."},
+{"id": "c160", "has_sig_verification": "YES", "evidence_lines": [229], "confidence": 0.99, "rationale": "buyRecipient requires ecrecover result equal to signer."}
+]}

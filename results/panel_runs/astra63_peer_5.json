@@ -1,0 +1,25 @@
+{
+  "batch": 5,
+  "answers": [
+    {"id":"c081","has_sig_verification":"NO","evidence_lines":[],"confidence":1.0,"rationale":"Line 38 declares a token transfer function. The file contains no executable recovery call."},
+    {"id":"c082","has_sig_verification":"NO","evidence_lines":[],"confidence":1.0,"rationale":"The ecrecover expression in transferFrom is entirely within a line comment. No other recovery call appears."},
+    {"id":"c083","has_sig_verification":"NO","evidence_lines":[],"confidence":1.0,"rationale":"The fallback only throws. Neither token contract contains a recovery call."},
+    {"id":"c084","has_sig_verification":"YES","evidence_lines":[185],"confidence":1.0,"rationale":"The require expression in convict compares the address returned by ecrecover with the registered server owner."},
+    {"id":"c085","has_sig_verification":"NO","evidence_lines":[],"confidence":1.0,"rationale":"The payable fallback calls deposit. The contract and SafeMath contain no recovery calls."},
+    {"id":"c086","has_sig_verification":"NO","evidence_lines":[],"confidence":1.0,"rationale":"Roles.has checks the account address and reads a mapping. The file contains no recovery call."},
+    {"id":"c087","has_sig_verification":"NO","evidence_lines":[],"confidence":1.0,"rationale":"Only the header comment mentions ecrecover. Line 70 declares allowance without a function body."},
+    {"id":"c088","has_sig_verification":"NO","evidence_lines":[],"confidence":1.0,"rationale":"Minting checks msg.sender against the owner and tests mintingFinished. There is no recovery call."},
+    {"id":"c089","has_sig_verification":"YES","evidence_lines":[209,236,248],"confidence":1.0,"rationale":"EtherDelta calls ecrecover directly in trade, availableVolume and cancelOrder."},
+    {"id":"c090","has_sig_verification":"NO","evidence_lines":[],"confidence":1.0,"rationale":"Line 102 defines SafeMath.mul. Neither the game nor its arithmetic library performs recovery."},
+    {"id":"c091","has_sig_verification":"YES","evidence_lines":[138],"confidence":1.0,"rationale":"buyRecipient calls ecrecover on the hash of msg.sender and compares the result with signer."},
+    {"id":"c092","has_sig_verification":"YES","evidence_lines":[220,275,295],"confidence":1.0,"rationale":"The conditions in trade, availableVolume and cancelOrder each call ecrecover on a prefixed message hash."},
+    {"id":"c093","has_sig_verification":"NO","evidence_lines":[],"confidence":1.0,"rationale":"The ecrecover expression in transfer appears only in a comment. No executable recovery call appears elsewhere."},
+    {"id":"c094","has_sig_verification":"NO","evidence_lines":[],"confidence":1.0,"rationale":"The Ownable constructor assigns msg.sender to owner. Its ecrecover expression is commented out, and no other recovery calls appear."},
+    {"id":"c095","has_sig_verification":"NO","evidence_lines":[],"confidence":1.0,"rationale":"release invokes the external token transfer interface. No recovery operation appears in this file."},
+    {"id":"c096","has_sig_verification":"YES","evidence_lines":[100],"confidence":1.0,"rationale":"The ECRecovery library directly returns the result of ecrecover from its recover function."},
+    {"id":"c097","has_sig_verification":"NO","evidence_lines":[],"confidence":1.0,"rationale":"allowance returns a mapping entry. The only ecrecover expression is commented out."},
+    {"id":"c098","has_sig_verification":"NO","evidence_lines":[],"confidence":1.0,"rationale":"disqualify compares msg.sender with referee. The contest contains no recovery call."},
+    {"id":"c099","has_sig_verification":"YES","evidence_lines":[341],"confidence":1.0,"rationale":"isValidSignature compares signer with the result of a multiline ecrecover call beginning on line 341."},
+    {"id":"c100","has_sig_verification":"NO","evidence_lines":[],"confidence":1.0,"rationale":"The constructor sets manaToken and enables deposits. The file contains no executable recovery call."}
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "date": "2026-12-10",
+  "model_configured": "gpt-6.2-sol",
+  "runtime": "Codex",
+  "dataset": "T1-R3",
+  "prompt": "code/prompts/openai_round3_codex.md",
+  "comparison_runtime": "Claude Code",
+  "runs": [
+    {
+      "batch": 10,
+      "run": "sol_round3_batch10",
+      "file": "sol_batch10.json",
+      "result_sha256": "d6eaa4b102841b9b98750ea7cb4d795537c5055207f8cb6c965fdb9b91da5a23",
+      "inputs": 20,
+      "fresh_context": true,
+      "reported_full_read": true
+    },
+    {
+      "batch": 11,
+      "run": "sol_round3_batch11",
+      "file": "sol_batch11.json",
+      "result_sha256": "e42e9603e2e962e41cc7f3637429cbbeb754fcbfe36dbbb6d39c7c6b21a776f0",
+      "inputs": 20,
+      "fresh_context": true,
+      "reported_full_read": true
+    },
+    {
+      "batch": 12,
+      "run": "sol_round3_batch12",
+      "file": "sol_batch12.json",
+      "result_sha256": "e30f18011b10dc750bcdc7411c99aab74c14c686f08385a92b704a7ceb720b50",
+      "inputs": 20,
+      "fresh_context": true,
+      "reported_full_read": true
+    },
+    {
+      "batch": 13,
+      "run": "sol_round3_batch13",
+      "file": "sol_batch13.json",
+      "result_sha256": "1f7dbe006cf7f6927a5641f87289b3615844a4e8c8bfa5c6ec6bf2f60e54fae9",
+      "inputs": 20,
+      "fresh_context": true,
+      "reported_full_read": true
+    }
+  ]
+}

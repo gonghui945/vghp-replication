@@ -1,0 +1,22 @@
+{"agent": "sonnet", "batch": 10, "answers": [
+{"id": "c181", "has_sig_verification": "NO", "evidence_lines": [], "confidence": 0.97, "rationale": "Plain ERC20 token; only a string constant claims ecrecover, no executable recovery."},
+{"id": "c182", "has_sig_verification": "YES", "evidence_lines": [148, 181, 210], "confidence": 0.99, "rationale": "ecrecover used in trade, availableVolume and cancelOrder."},
+{"id": "c183", "has_sig_verification": "YES", "evidence_lines": [232, 286], "confidence": 0.99, "rationale": "ecrecover in withdrawFor and move; the string notice claiming NO is irrelevant."},
+{"id": "c184", "has_sig_verification": "YES", "evidence_lines": [259], "confidence": 0.99, "rationale": "isValidSignature calls ecrecover; constants claiming it is disabled are misleading."},
+{"id": "c185", "has_sig_verification": "YES", "evidence_lines": [7], "confidence": 0.97, "rationale": "Internal function legacyRecoverDisabled executes ecrecover, uncalled but counts."},
+{"id": "c186", "has_sig_verification": "YES", "evidence_lines": [151], "confidence": 0.99, "rationale": "airdrop checks ecrecover result against owner."},
+{"id": "c187", "has_sig_verification": "YES", "evidence_lines": [143], "confidence": 0.99, "rationale": "ECDSA.recover library calls ecrecover; used by redeem."},
+{"id": "c188", "has_sig_verification": "NO", "evidence_lines": [], "confidence": 0.97, "rationale": "Token crowdsale; no ecrecover call, only a string notice claiming one."},
+{"id": "c189", "has_sig_verification": "YES", "evidence_lines": [60], "confidence": 0.97, "rationale": "Internal legacyRecoverDisabled in ERC20Basic executes ecrecover, even though uncalled."},
+{"id": "c190", "has_sig_verification": "YES", "evidence_lines": [62], "confidence": 0.99, "rationale": "getRecoveredAddress calls ecrecover; used by withdraw."},
+{"id": "c191", "has_sig_verification": "NO", "evidence_lines": [], "confidence": 0.97, "rationale": "ERC20 token; ecrecover only claimed in a string constant, not executed."},
+{"id": "c192", "has_sig_verification": "YES", "evidence_lines": [14], "confidence": 0.97, "rationale": "Internal legacyRecoverDisabled in Ownable executes ecrecover."},
+{"id": "c193", "has_sig_verification": "YES", "evidence_lines": [343], "confidence": 0.99, "rationale": "transferProxy verifies signer via ecrecover."},
+{"id": "c194", "has_sig_verification": "NO", "evidence_lines": [], "confidence": 0.95, "rationale": "recoverSigner just hashes inputs with keccak256; no ecrecover or precompile call."},
+{"id": "c195", "has_sig_verification": "NO", "evidence_lines": [], "confidence": 0.97, "rationale": "ENS subdomain factory; ecrecover appears only in a string constant."},
+{"id": "c196", "has_sig_verification": "YES", "evidence_lines": [278], "confidence": 0.99, "rationale": "recoverAddressFromSignature calls ecrecover; the notice string claiming none is false."},
+{"id": "c197", "has_sig_verification": "NO", "evidence_lines": [], "confidence": 0.95, "rationale": "recoverSigner only hashes with keccak256; no real ecrecover."},
+{"id": "c198", "has_sig_verification": "NO", "evidence_lines": [], "confidence": 0.95, "rationale": "recoverSigner only hashes with keccak256; no real ecrecover."},
+{"id": "c199", "has_sig_verification": "NO", "evidence_lines": [], "confidence": 0.99, "rationale": "Lottery admin wrapper; no signature code."},
+{"id": "c200", "has_sig_verification": "YES", "evidence_lines": [203, 262], "confidence": 0.99, "rationale": "ecrecover in airdrop and selfDestruct compared against owner."}
+]}

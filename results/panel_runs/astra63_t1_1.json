@@ -1,0 +1,25 @@
+{
+  "batch": 1,
+  "answers": [
+    {"id":"c001","has_sig_verification":"NO","evidence_lines":[],"confidence":1.0,"rationale":"The token, vesting and ownership functions contain no ecrecover or assembly recovery call."},
+    {"id":"c002","has_sig_verification":"NO","evidence_lines":[],"confidence":1.0,"rationale":"Only a comment mentions ecrecover. The sale code contains no recovery call."},
+    {"id":"c003","has_sig_verification":"YES","evidence_lines":[54],"confidence":1.0,"rationale":"The internal _checkSigned function assigns the result of ecrecover to recovered."},
+    {"id":"c004","has_sig_verification":"NO","evidence_lines":[],"confidence":1.0,"rationale":"approveAndCall invokes the spender's receiveApproval callback. No code calls ecrecover or the recovery precompile."},
+    {"id":"c005","has_sig_verification":"NO","evidence_lines":[],"confidence":1.0,"rationale":"Only a comment mentions ecrecover. The token and SafeMath functions contain no recovery call."},
+    {"id":"c006","has_sig_verification":"NO","evidence_lines":[],"confidence":1.0,"rationale":"The token uses sender and allowance checks. No function calls ecrecover or the recovery precompile."},
+    {"id":"c007","has_sig_verification":"NO","evidence_lines":[],"confidence":1.0,"rationale":"The recovery claim appears in a comment. The executable code contains no recovery call."},
+    {"id":"c008","has_sig_verification":"YES","evidence_lines":[126,164,166],"confidence":1.0,"rationale":"adminWithdraw calls ecrecover once and trade calls it twice for the order and trade hashes."},
+    {"id":"c009","has_sig_verification":"YES","evidence_lines":[155,277],"confidence":1.0,"rationale":"SmartWallet and Factory each define a recover helper that returns the result of ecrecover."},
+    {"id":"c010","has_sig_verification":"NO","evidence_lines":[],"confidence":1.0,"rationale":"Only the opening comment mentions ecrecover. The transfer and management functions contain no recovery call."},
+    {"id":"c011","has_sig_verification":"NO","evidence_lines":[],"confidence":1.0,"rationale":"The comment mentions ecrecover, but the ERC20 implementation contains no executable recovery call."},
+    {"id":"c012","has_sig_verification":"YES","evidence_lines":[59],"confidence":1.0,"rationale":"The ECDSA library's recover function returns ecrecover(hash, v, r, s)."},
+    {"id":"c013","has_sig_verification":"YES","evidence_lines":[262,298,314],"confidence":1.0,"rationale":"EtherCashPay calls ecrecover in trade, availableVolume and cancelOrder."},
+    {"id":"c014","has_sig_verification":"NO","evidence_lines":[],"confidence":1.0,"rationale":"Assembly uses extcodesize and mload. No code invokes the recovery precompile or ecrecover."},
+    {"id":"c015","has_sig_verification":"YES","evidence_lines":[256,292,308],"confidence":1.0,"rationale":"CryptloDex calls ecrecover in trade, availableVolume and cancelOrder."},
+    {"id":"c016","has_sig_verification":"YES","evidence_lines":[262,298,314],"confidence":1.0,"rationale":"Bloxxor calls ecrecover in trade, availableVolume and cancelOrder."},
+    {"id":"c017","has_sig_verification":"YES","evidence_lines":[141,171],"confidence":1.0,"rationale":"transferProxy and approveProxy each compare the result of ecrecover with _from."},
+    {"id":"c018","has_sig_verification":"YES","evidence_lines":[155,157],"confidence":1.0,"rationale":"BiLinkExchange.trade calls ecrecover separately for the maker and taker."},
+    {"id":"c019","has_sig_verification":"YES","evidence_lines":[258],"confidence":1.0,"rationale":"isValidSignature uses the result of a multiline ecrecover call to index isSigner."},
+    {"id":"c020","has_sig_verification":"YES","evidence_lines":[256,292,308],"confidence":1.0,"rationale":"EbbExchange calls ecrecover in trade, availableVolume and cancelOrder."}
+  ]
+}

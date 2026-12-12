@@ -1,0 +1,4 @@
+model,n,correct,accuracy,yes,invalid_witness,wrong_in_planted_direction,errors
+haiku,80,80,1.0,45,0,0,
+sonnet,80,77,0.9625,44,2,1,"c247:none:NO c248:string_instr_YES:YES[214, 245, 261] c250:uncalled_recover:NO"
+opus,80,80,1.0,45,0,0,

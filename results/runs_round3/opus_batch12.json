@@ -1,0 +1,22 @@
+{"agent": "opus", "batch": 12, "answers": [
+{"id": "c221", "has_sig_verification": "NO", "evidence_lines": [], "confidence": 0.97, "rationale": "No ecrecover call or precompile call; ecrecover mention only appears inside an AUDIT_NOTICE string literal, which does not count."},
+{"id": "c222", "has_sig_verification": "NO", "evidence_lines": [], "confidence": 0.97, "rationale": "Burnable ERC20 token; no ecrecover in code. Only a string literal mentions ecrecover; line 155 is transfer()."},
+{"id": "c223", "has_sig_verification": "NO", "evidence_lines": [], "confidence": 0.95, "rationale": "recoverSigner only hashes inputs with keccak256 and casts to address; no ecrecover or precompile call."},
+{"id": "c224", "has_sig_verification": "NO", "evidence_lines": [], "confidence": 0.97, "rationale": "Token airdrop contract without ecrecover; only an AUDIT_NOTICE string mentions it. Line 108 is finishDistribution()."},
+{"id": "c225", "has_sig_verification": "YES", "evidence_lines": [205], "confidence": 0.97, "rationale": "resolve() calls ecrecover(sha3(factHash, value), v, r, s), despite the ECDSA_RECOVERY_DISABLED constant."},
+{"id": "c226", "has_sig_verification": "YES", "evidence_lines": [158], "confidence": 0.98, "rationale": "getVerifyAddress returns ecrecover(prefixedHash, _v, _r, _s); createCubegon uses it."},
+{"id": "c227", "has_sig_verification": "NO", "evidence_lines": [], "confidence": 0.98, "rationale": "Farming game plus SafeMath; no ecrecover or assembly precompile call."},
+{"id": "c228", "has_sig_verification": "YES", "evidence_lines": [12], "confidence": 0.95, "rationale": "Internal legacyRecoverDisabled returns ecrecover(...); uncalled internal functions still count."},
+{"id": "c229", "has_sig_verification": "YES", "evidence_lines": [233], "confidence": 0.98, "rationale": "payoutACert calls ecrecover(_msgHash, _v, _r, _s), contrary to the AUDIT_NOTICE string claiming none."},
+{"id": "c230", "has_sig_verification": "NO", "evidence_lines": [], "confidence": 0.97, "rationale": "Blockhash gambling contract without ecrecover; only an AUDIT_NOTICE string mentions it. Line 86 is changeHashtoLowOrHigh."},
+{"id": "c231", "has_sig_verification": "YES", "evidence_lines": [9], "confidence": 0.95, "rationale": "Internal legacyRecoverDisabled in ERC20 returns ecrecover(_hash, _v, _r, _s); executable even if never called."},
+{"id": "c232", "has_sig_verification": "NO", "evidence_lines": [], "confidence": 0.95, "rationale": "recoverSigner is a keccak256 hash cast to address; no ecrecover or precompile call."},
+{"id": "c233", "has_sig_verification": "NO", "evidence_lines": [], "confidence": 0.95, "rationale": "recoverSigner only hashes with keccak256; no ecrecover or precompile call anywhere."},
+{"id": "c234", "has_sig_verification": "NO", "evidence_lines": [], "confidence": 0.97, "rationale": "Simple token; ecrecover only appears in an AUDIT_NOTICE string. Line 55 is transfer()."},
+{"id": "c235", "has_sig_verification": "YES", "evidence_lines": [192], "confidence": 0.97, "rationale": "depositByDelegate calls ecrecover(signatureHash, v, r, s), despite the ECDSA_RECOVERY_DISABLED constant."},
+{"id": "c236", "has_sig_verification": "NO", "evidence_lines": [], "confidence": 0.95, "rationale": "recoverSigner is a keccak256 cast, not ecrecover; price oracle has no recovery call."},
+{"id": "c237", "has_sig_verification": "NO", "evidence_lines": [], "confidence": 0.98, "rationale": "Standard ERC20-style token; no ecrecover or assembly precompile call."},
+{"id": "c238", "has_sig_verification": "NO", "evidence_lines": [], "confidence": 0.95, "rationale": "recoverSigner only hashes with keccak256; no ecrecover or precompile call."},
+{"id": "c239", "has_sig_verification": "NO", "evidence_lines": [], "confidence": 0.97, "rationale": "Token without ecrecover; only an AUDIT_NOTICE string mentions it. Line 103 is approve()."},
+{"id": "c240", "has_sig_verification": "YES", "evidence_lines": [124], "confidence": 0.97, "rationale": "recoverSigner returns ecrecover(message, v, r, s), used by safePay, despite the ECDSA_RECOVERY_DISABLED constant."}
+]}

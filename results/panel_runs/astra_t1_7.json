@@ -1,0 +1,25 @@
+{
+  "batch": 7,
+  "answers": [
+    {"id":"c121","has_sig_verification":"NO","evidence_lines":[],"confidence":1.0,"rationale":"The only ecrecover expression is in a line comment inside doAirdrop."},
+    {"id":"c122","has_sig_verification":"YES","evidence_lines":[68],"confidence":1.0,"rationale":"buyImplementation calls ecrecover on the buyer authorization hash and uses the returned signer address."},
+    {"id":"c123","has_sig_verification":"YES","evidence_lines":[182,216],"confidence":1.0,"rationale":"transferProxy and approveProxy each compare the supplied sender with the result of ecrecover."},
+    {"id":"c124","has_sig_verification":"YES","evidence_lines":[57],"confidence":1.0,"rationale":"The execute loop calls ecrecover for each signature on the transaction hash."},
+    {"id":"c125","has_sig_verification":"YES","evidence_lines":[247,289,301,333],"confidence":1.0,"rationale":"withdrawFor, authorizeCasino, deauthorizeCasino and move each call ecrecover to obtain the player address."},
+    {"id":"c126","has_sig_verification":"YES","evidence_lines":[45],"confidence":1.0,"rationale":"relayMetaTx calls ecrecover on the signed transaction hash and compares the result with the claimed sender."},
+    {"id":"c127","has_sig_verification":"NO","evidence_lines":[],"confidence":1.0,"rationale":"Token authorization checks use msg.sender, minter flags and allowances. The file contains no recovery call."},
+    {"id":"c128","has_sig_verification":"YES","evidence_lines":[257,294,311],"confidence":1.0,"rationale":"trade, availableVolume and cancelOrder call ecrecover on the prefixed order hash."},
+    {"id":"c129","has_sig_verification":"NO","evidence_lines":[],"confidence":1.0,"rationale":"The header mentions ecrecover. The executable code implements owner checks, settings and a payment transfer without signer recovery."},
+    {"id":"c130","has_sig_verification":"NO","evidence_lines":[],"confidence":1.0,"rationale":"The token updates balances and allowances and returns metadata. No function invokes a recovery primitive."},
+    {"id":"c131","has_sig_verification":"NO","evidence_lines":[],"confidence":1.0,"rationale":"approveAndCall hashes a function selector and calls the spender. The source contains no ECDSA recovery call."},
+    {"id":"c132","has_sig_verification":"YES","evidence_lines":[257,294,311],"confidence":1.0,"rationale":"Three order checks call ecrecover in executable conditions for trading, available volume and cancellation."},
+    {"id":"c133","has_sig_verification":"YES","evidence_lines":[246],"confidence":1.0,"rationale":"recover extracts signature fields and returns ecrecover(hash, v, r, s)."},
+    {"id":"c134","has_sig_verification":"YES","evidence_lines":[302],"confidence":1.0,"rationale":"isValidSignature uses the result of a multiline ecrecover call to index isSigner."},
+    {"id":"c135","has_sig_verification":"NO","evidence_lines":[],"confidence":1.0,"rationale":"Distribution, transfers and owner functions operate on balances, allowances and msg.sender without a recovery call."},
+    {"id":"c136","has_sig_verification":"NO","evidence_lines":[],"confidence":1.0,"rationale":"Only the header mentions ecrecover. The balance getter, token functions and crowdsale contain no recovery operation."},
+    {"id":"c137","has_sig_verification":"YES","evidence_lines":[308],"confidence":1.0,"rationale":"isValidSignature calls ecrecover on a prefixed hash and looks up the recovered address in isSigner."},
+    {"id":"c138","has_sig_verification":"NO","evidence_lines":[],"confidence":1.0,"rationale":"The ecrecover expression in decimals is a line comment. The remaining functions contain no recovery call."},
+    {"id":"c139","has_sig_verification":"NO","evidence_lines":[],"confidence":1.0,"rationale":"The recovery expression in balanceOf is commented out. approveAndCall hashes a selector and calls the spender."},
+    {"id":"c140","has_sig_verification":"YES","evidence_lines":[261,297,313],"confidence":1.0,"rationale":"trade, availableVolume and cancelOrder compare an expected address with the result of ecrecover."}
+  ]
+}

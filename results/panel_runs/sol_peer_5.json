@@ -1,0 +1,161 @@
+{
+  "batch": 5,
+  "answers": [
+    {
+      "id": "c081",
+      "has_sig_verification": "NO",
+      "evidence_lines": [],
+      "confidence": 1,
+      "rationale": "The token interface declares transfer, and the lock contract calls that interface without a local recovery operation."
+    },
+    {
+      "id": "c082",
+      "has_sig_verification": "NO",
+      "evidence_lines": [],
+      "confidence": 1,
+      "rationale": "The ecrecover expression in transferFrom is a line comment."
+    },
+    {
+      "id": "c083",
+      "has_sig_verification": "NO",
+      "evidence_lines": [],
+      "confidence": 1,
+      "rationale": "The fallback throws, and the token functions contain no recovery call."
+    },
+    {
+      "id": "c084",
+      "has_sig_verification": "YES",
+      "evidence_lines": [
+        185
+      ],
+      "confidence": 1,
+      "rationale": "ServerRegistry.convict calls ecrecover inside a require condition."
+    },
+    {
+      "id": "c085",
+      "has_sig_verification": "NO",
+      "evidence_lines": [],
+      "confidence": 1,
+      "rationale": "The payable fallback calls deposit, which handles balances and payouts without a recovery call."
+    },
+    {
+      "id": "c086",
+      "has_sig_verification": "NO",
+      "evidence_lines": [],
+      "confidence": 1,
+      "rationale": "Roles.has returns membership from a mapping. The surrounding role and token code contains no recovery call."
+    },
+    {
+      "id": "c087",
+      "has_sig_verification": "NO",
+      "evidence_lines": [],
+      "confidence": 1,
+      "rationale": "The header mentions ecrecover in a comment. Line 70 declares the allowance interface."
+    },
+    {
+      "id": "c088",
+      "has_sig_verification": "NO",
+      "evidence_lines": [],
+      "confidence": 1,
+      "rationale": "Minting checks msg.sender through onlyOwner and updates token balances without a recovery call."
+    },
+    {
+      "id": "c089",
+      "has_sig_verification": "YES",
+      "evidence_lines": [
+        209,
+        236,
+        248
+      ],
+      "confidence": 1,
+      "rationale": "Trade, availableVolume, and cancelOrder each call the ecrecover builtin."
+    },
+    {
+      "id": "c090",
+      "has_sig_verification": "NO",
+      "evidence_lines": [],
+      "confidence": 1,
+      "rationale": "Line 102 defines SafeMath multiplication. The bidding and math code contains no recovery call."
+    },
+    {
+      "id": "c091",
+      "has_sig_verification": "YES",
+      "evidence_lines": [
+        138
+      ],
+      "confidence": 1,
+      "rationale": "GooglierToken.buyRecipient calls ecrecover and compares the result with signer."
+    },
+    {
+      "id": "c092",
+      "has_sig_verification": "YES",
+      "evidence_lines": [
+        220,
+        275,
+        295
+      ],
+      "confidence": 1,
+      "rationale": "Trade, availableVolume, and cancelOrder each call the ecrecover builtin in executable conditionals."
+    },
+    {
+      "id": "c093",
+      "has_sig_verification": "NO",
+      "evidence_lines": [],
+      "confidence": 1,
+      "rationale": "The ecrecover expression in transfer is a line comment."
+    },
+    {
+      "id": "c094",
+      "has_sig_verification": "NO",
+      "evidence_lines": [],
+      "confidence": 1,
+      "rationale": "The ecrecover expression in Ownable is a line comment. The constructor assigns msg.sender to owner."
+    },
+    {
+      "id": "c095",
+      "has_sig_verification": "NO",
+      "evidence_lines": [],
+      "confidence": 1,
+      "rationale": "Release calls the token transfer interface. The file contains no local recovery operation."
+    },
+    {
+      "id": "c096",
+      "has_sig_verification": "YES",
+      "evidence_lines": [
+        100
+      ],
+      "confidence": 1,
+      "rationale": "The ECRecovery library returns the result of calling ecrecover."
+    },
+    {
+      "id": "c097",
+      "has_sig_verification": "NO",
+      "evidence_lines": [],
+      "confidence": 1,
+      "rationale": "The ecrecover expression in allowance is a line comment. The function returns a mapping value."
+    },
+    {
+      "id": "c098",
+      "has_sig_verification": "NO",
+      "evidence_lines": [],
+      "confidence": 1,
+      "rationale": "Disqualify checks msg.sender against referee, and the contest contains no recovery call."
+    },
+    {
+      "id": "c099",
+      "has_sig_verification": "YES",
+      "evidence_lines": [
+        341
+      ],
+      "confidence": 1,
+      "rationale": "BitEyeExchange.isValidSignature directly calls the ecrecover builtin."
+    },
+    {
+      "id": "c100",
+      "has_sig_verification": "NO",
+      "evidence_lines": [],
+      "confidence": 1,
+      "rationale": "The reserve constructor configures the ERC20 token and enables deposits. The file contains no recovery call."
+    }
+  ]
+}

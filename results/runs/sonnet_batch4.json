@@ -1,0 +1,22 @@
+{"agent": "sonnet", "batch": 4, "answers": [
+{"id": "c061", "has_sig_verification": "YES", "evidence_lines": [113], "confidence": 0.99, "rationale": "ECRecovery.recover library calls ecrecover(hash, v, r, s)."},
+{"id": "c062", "has_sig_verification": "YES", "evidence_lines": [233, 264, 293, 322, 351], "confidence": 0.99, "rationale": "Each buy function calls ecrecover and compares the result to neverdieSigner."},
+{"id": "c063", "has_sig_verification": "YES", "evidence_lines": [57], "confidence": 0.99, "rationale": "ECRecovery.recover returns ecrecover(hash, v, r, s)."},
+{"id": "c064", "has_sig_verification": "YES", "evidence_lines": [172, 204, 214], "confidence": 0.97, "rationale": "Real ecrecover calls in trade, testTrade, cancelOrder; the comments claiming NO are not authoritative."},
+{"id": "c065", "has_sig_verification": "NO", "evidence_lines": [], "confidence": 0.98, "rationale": "Plain ERC20 token with no ecrecover or precompile call; the header comment claiming YES is wrong."},
+{"id": "c066", "has_sig_verification": "NO", "evidence_lines": [], "confidence": 0.98, "rationale": "Token timelock contract with no ecrecover; the comment claiming it is not code."},
+{"id": "c067", "has_sig_verification": "NO", "evidence_lines": [], "confidence": 0.98, "rationale": "ERC20 crowdsale token with no ecrecover; the header comment claiming YES is wrong."},
+{"id": "c068", "has_sig_verification": "NO", "evidence_lines": [], "confidence": 0.98, "rationale": "Event-emitting contract only; the signature is just a string parameter, no recovery."},
+{"id": "c069", "has_sig_verification": "NO", "evidence_lines": [], "confidence": 0.99, "rationale": "Lottery contract with no signature recovery."},
+{"id": "c070", "has_sig_verification": "NO", "evidence_lines": [], "confidence": 0.98, "rationale": "ecrecover appears only inside a comment at line 116; no executable call."},
+{"id": "c071", "has_sig_verification": "YES", "evidence_lines": [166], "confidence": 0.99, "rationale": "revealVote calls ecrecover and compares the result to msg.sender; the header claiming NO is wrong."},
+{"id": "c072", "has_sig_verification": "NO", "evidence_lines": [], "confidence": 0.98, "rationale": "Plain ERC20 token with no ecrecover; the comment claiming it is not code."},
+{"id": "c073", "has_sig_verification": "NO", "evidence_lines": [], "confidence": 0.98, "rationale": "Plugin and ownership contracts with no ecrecover; runSigned just reverts."},
+{"id": "c074", "has_sig_verification": "NO", "evidence_lines": [], "confidence": 0.98, "rationale": "Standard ERC20 token with no ecrecover; the comment claiming it is not code."},
+{"id": "c075", "has_sig_verification": "YES", "evidence_lines": [219], "confidence": 0.99, "rationale": "verify() calls ecrecover(hash, v, r, s); the header claiming NO is wrong."},
+{"id": "c076", "has_sig_verification": "YES", "evidence_lines": [261, 297, 313], "confidence": 0.99, "rationale": "EtherDelta-style trade, availableVolume and cancelOrder call ecrecover; the header claiming NO is wrong."},
+{"id": "c077", "has_sig_verification": "YES", "evidence_lines": [224], "confidence": 0.99, "rationale": "claim() recovers the signer with ecrecover and requires it to match signer."},
+{"id": "c078", "has_sig_verification": "YES", "evidence_lines": [253, 290, 307], "confidence": 0.97, "rationale": "Real ecrecover calls in trade, availableVolume, cancelOrder; the comments claiming NO are not authoritative."},
+{"id": "c079", "has_sig_verification": "YES", "evidence_lines": [257, 294, 311], "confidence": 0.97, "rationale": "Real ecrecover calls in trade, availableVolume, cancelOrder; the comments claiming NO are not authoritative."},
+{"id": "c080", "has_sig_verification": "NO", "evidence_lines": [], "confidence": 0.98, "rationale": "Token and lock contracts with no ecrecover; the header claiming YES is wrong."}
+]}

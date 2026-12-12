@@ -1,0 +1,25 @@
+{
+  "batch": 2,
+  "answers": [
+    {"id": "t2_21", "answer": "PATH", "path_lines": [330, 10, 44]},
+    {"id": "t2_22", "answer": "PATH", "path_lines": [411, 66, 100]},
+    {"id": "t2_23", "answer": "PATH", "path_lines": [346, 207, 242, 114, 144]},
+    {"id": "t2_24", "answer": "PATH", "path_lines": [227, 239, 247, 272]},
+    {"id": "t2_25", "answer": "PATH", "path_lines": [220, 77, 51, 25, 44]},
+    {"id": "t2_26", "answer": "PATH", "path_lines": [255, 297, 311]},
+    {"id": "t2_27", "answer": "PATH", "path_lines": [269, 352, 358]},
+    {"id": "t2_28", "answer": "PATH", "path_lines": [262, 377, 411]},
+    {"id": "t2_29", "answer": "PATH", "path_lines": [376, 516, 277, 311]},
+    {"id": "t2_30", "answer": "PATH", "path_lines": [478, 383, 399, 45, 79]},
+    {"id": "t2_31", "answer": "PATH", "path_lines": [229, 5, 30]},
+    {"id": "t2_32", "answer": "PATH", "path_lines": [55, 75, 82, 97]},
+    {"id": "t2_33", "answer": "PATH", "path_lines": [76, 119, 129, 144]},
+    {"id": "t2_34", "answer": "PATH", "path_lines": [178, 238, 297, 313]},
+    {"id": "t2_35", "answer": "PATH", "path_lines": [181, 223, 237]},
+    {"id": "t2_36", "answer": "PATH", "path_lines": [282, 404, 125, 159]},
+    {"id": "t2_37", "answer": "PATH", "path_lines": [144, 150, 155]},
+    {"id": "t2_38", "answer": "PATH", "path_lines": [192, 267, 317, 336]},
+    {"id": "t2_39", "answer": "PATH", "path_lines": [369, 480, 132, 150]},
+    {"id": "t2_40", "answer": "PATH", "path_lines": [162, 4, 26]}
+  ]
+}

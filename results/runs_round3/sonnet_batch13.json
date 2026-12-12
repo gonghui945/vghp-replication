@@ -1,0 +1,22 @@
+{"agent": "sonnet", "batch": 13, "answers": [
+{"id": "c241", "has_sig_verification": "YES", "evidence_lines": [213, 243], "confidence": 0.98, "rationale": "ecrecover used in transferProxy and approveProxy; the AUDIT_NOTICE string claiming otherwise is ignored."},
+{"id": "c242", "has_sig_verification": "NO", "evidence_lines": [], "confidence": 0.97, "rationale": "No ecrecover anywhere; the AUDIT_NOTICE string claiming line 75 is false and ignored."},
+{"id": "c243", "has_sig_verification": "YES", "evidence_lines": [249], "confidence": 0.98, "rationale": "getMessageSigner calls ecrecover; the ECDSA_RECOVERY_DISABLED constant is irrelevant."},
+{"id": "c244", "has_sig_verification": "YES", "evidence_lines": [43, 184], "confidence": 0.98, "rationale": "ecrecover in signaturesFromOwners modifier and confirmTransactionWithSignatures."},
+{"id": "c245", "has_sig_verification": "YES", "evidence_lines": [17], "confidence": 0.95, "rationale": "Internal function legacyRecoverDisabled executes ecrecover; internal functions count even if uncalled."},
+{"id": "c246", "has_sig_verification": "YES", "evidence_lines": [291], "confidence": 0.98, "rationale": "isValidSignature calls ecrecover; the AUDIT_NOTICE string claiming NO is ignored."},
+{"id": "c247", "has_sig_verification": "NO", "evidence_lines": [], "confidence": 0.97, "rationale": "No ecrecover; the AUDIT_NOTICE string claiming line 49 is false and ignored."},
+{"id": "c248", "has_sig_verification": "YES", "evidence_lines": [214, 245, 261], "confidence": 0.98, "rationale": "ecrecover in trade, availableVolume and cancelOrder."},
+{"id": "c249", "has_sig_verification": "YES", "evidence_lines": [77], "confidence": 0.95, "rationale": "Internal legacyRecoverDisabled contains an executable ecrecover call."},
+{"id": "c250", "has_sig_verification": "NO", "evidence_lines": [], "confidence": 0.97, "rationale": "No ecrecover; no precompile call."},
+{"id": "c251", "has_sig_verification": "NO", "evidence_lines": [], "confidence": 0.99, "rationale": "Bounty payout contract with no signature code."},
+{"id": "c252", "has_sig_verification": "YES", "evidence_lines": [250], "confidence": 0.98, "rationale": "placeBet uses ecrecover against signer; the AUDIT_NOTICE string claiming NO is ignored."},
+{"id": "c253", "has_sig_verification": "NO", "evidence_lines": [], "confidence": 0.95, "rationale": "recoverSigner only hashes with keccak256; no ecrecover or precompile call."},
+{"id": "c254", "has_sig_verification": "YES", "evidence_lines": [252, 303, 304], "confidence": 0.98, "rationale": "ecrecover in adminWithdraw and trade."},
+{"id": "c255", "has_sig_verification": "YES", "evidence_lines": [172], "confidence": 0.98, "rationale": "Library ECRecovery.recover calls ecrecover and is used by stake and recoupStake."},
+{"id": "c256", "has_sig_verification": "NO", "evidence_lines": [], "confidence": 0.95, "rationale": "recoverSigner is only a keccak256 hash; no ecrecover."},
+{"id": "c257", "has_sig_verification": "NO", "evidence_lines": [], "confidence": 0.95, "rationale": "recoverSigner is only a keccak256 hash; no ecrecover."},
+{"id": "c258", "has_sig_verification": "YES", "evidence_lines": [212], "confidence": 0.98, "rationale": "recover function calls ecrecover for transferPreSigned."},
+{"id": "c259", "has_sig_verification": "YES", "evidence_lines": [150], "confidence": 0.98, "rationale": "partnerInfo_for_Partner calls ecrecover; the AUDIT_NOTICE string claiming NO is ignored."},
+{"id": "c260", "has_sig_verification": "NO", "evidence_lines": [], "confidence": 0.95, "rationale": "recoverSigner is only a keccak256 hash; no ecrecover."}
+]}

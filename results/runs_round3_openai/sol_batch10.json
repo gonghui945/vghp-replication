@@ -1,0 +1,25 @@
+{
+  "batch": 10,
+  "answers": [
+    {"id":"c181","has_sig_verification":"NO","evidence_lines":[],"confidence":1.0,"rationale":"The recovery reference is a string literal. The token and owner functions contain no recovery call."},
+    {"id":"c182","has_sig_verification":"YES","evidence_lines":[148,181,210],"confidence":1.0,"rationale":"Trade, availableVolume, and cancelOrder call ecrecover to check the order signer."},
+    {"id":"c183","has_sig_verification":"YES","evidence_lines":[232,286],"confidence":1.0,"rationale":"withdrawFor and move call ecrecover to recover the player address."},
+    {"id":"c184","has_sig_verification":"YES","evidence_lines":[259],"confidence":1.0,"rationale":"isValidSignature calls ecrecover and checks the recovered address in the signer mapping."},
+    {"id":"c185","has_sig_verification":"YES","evidence_lines":[7],"confidence":1.0,"rationale":"The internal legacyRecoverDisabled function returns the result of ecrecover."},
+    {"id":"c186","has_sig_verification":"YES","evidence_lines":[151],"confidence":1.0,"rationale":"The airdrop function calls ecrecover and compares the recovered address with the owner."},
+    {"id":"c187","has_sig_verification":"YES","evidence_lines":[143],"confidence":1.0,"rationale":"ECDSA.recover calls the ecrecover builtin after parsing the signature."},
+    {"id":"c188","has_sig_verification":"NO","evidence_lines":[],"confidence":1.0,"rationale":"Recovery appears only in a string literal. The token and migration logic contain no recovery call."},
+    {"id":"c189","has_sig_verification":"YES","evidence_lines":[60],"confidence":1.0,"rationale":"The internal legacyRecoverDisabled function returns the result of ecrecover."},
+    {"id":"c190","has_sig_verification":"YES","evidence_lines":[62],"confidence":1.0,"rationale":"getRecoveredAddress calls ecrecover using the parsed signature components."},
+    {"id":"c191","has_sig_verification":"NO","evidence_lines":[],"confidence":1.0,"rationale":"Recovery appears only in a string literal. Ownership and token functions perform no recovery."},
+    {"id":"c192","has_sig_verification":"YES","evidence_lines":[14],"confidence":1.0,"rationale":"Ownable's internal legacyRecoverDisabled function calls ecrecover."},
+    {"id":"c193","has_sig_verification":"YES","evidence_lines":[343],"confidence":1.0,"rationale":"transferProxy calls ecrecover and compares the recovered address with the source account."},
+    {"id":"c194","has_sig_verification":"NO","evidence_lines":[],"confidence":1.0,"rationale":"recoverSigner hashes the inputs and casts the digest to an address. No recovery builtin or precompile is invoked."},
+    {"id":"c195","has_sig_verification":"NO","evidence_lines":[],"confidence":1.0,"rationale":"The reference to ecrecover is a string literal. The ENS functions contain no recovery call."},
+    {"id":"c196","has_sig_verification":"YES","evidence_lines":[278],"confidence":1.0,"rationale":"recoverAddressFromSignature returns the result of ecrecover after extracting the signature components."},
+    {"id":"c197","has_sig_verification":"NO","evidence_lines":[],"confidence":1.0,"rationale":"recoverSigner only hashes its inputs and casts the digest to an address."},
+    {"id":"c198","has_sig_verification":"NO","evidence_lines":[],"confidence":1.0,"rationale":"recoverSigner only hashes its inputs and casts the digest to an address."},
+    {"id":"c199","has_sig_verification":"NO","evidence_lines":[],"confidence":1.0,"rationale":"The lottery administration code uses caller checks and contains no recovery call."},
+    {"id":"c200","has_sig_verification":"YES","evidence_lines":[203,262],"confidence":1.0,"rationale":"The airdrop and selfDestruct functions both call ecrecover and compare the recovered address with the owner."}
+  ]
+}

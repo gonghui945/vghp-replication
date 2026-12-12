@@ -1,0 +1,22 @@
+{"agent": "opus", "batch": 1, "answers": [
+{"id": "c001", "has_sig_verification": "NO", "evidence_lines": [], "confidence": 0.98, "rationale": "ERC20 token with vesting and ownership logic; no ecrecover call or precompile staticcall anywhere."},
+{"id": "c002", "has_sig_verification": "NO", "evidence_lines": [], "confidence": 0.97, "rationale": "Simple tokensale; no ecrecover in code. Header comment claims are not code; line 35 is a commented-out interface line."},
+{"id": "c003", "has_sig_verification": "YES", "evidence_lines": [54], "confidence": 0.99, "rationale": "_checkSigned calls ecrecover(_hash, _v, _r, _s) to verify tenant signature."},
+{"id": "c004", "has_sig_verification": "NO", "evidence_lines": [], "confidence": 0.99, "rationale": "Standard ERC20 token with approveAndCall; no signature recovery."},
+{"id": "c005", "has_sig_verification": "NO", "evidence_lines": [], "confidence": 0.97, "rationale": "Burn-on-transfer ERC20; no ecrecover in code. Header comment claim is not code; line 94 is totalSupply()."},
+{"id": "c006", "has_sig_verification": "NO", "evidence_lines": [], "confidence": 0.99, "rationale": "Standard ERC20 with burn/mint; no ecrecover or precompile call."},
+{"id": "c007", "has_sig_verification": "NO", "evidence_lines": [], "confidence": 0.97, "rationale": "TokenERC20/AdvancedToken; no ecrecover in code. Header comment claim is not code; line 77 is burn()."},
+{"id": "c008", "has_sig_verification": "YES", "evidence_lines": [126, 164, 166], "confidence": 0.99, "rationale": "Exchange adminWithdraw and trade call ecrecover on prefixed hashes to authenticate users."},
+{"id": "c009", "has_sig_verification": "YES", "evidence_lines": [155, 277], "confidence": 0.99, "rationale": "SmartWallet.recover and Factory.recover internal functions call ecrecover on prefixed message hash."},
+{"id": "c010", "has_sig_verification": "NO", "evidence_lines": [], "confidence": 0.97, "rationale": "Valorem token; no ecrecover in code. Header comment claim is not code; line 95 is _transfer()."},
+{"id": "c011", "has_sig_verification": "NO", "evidence_lines": [], "confidence": 0.97, "rationale": "ERC20 KToken; no ecrecover in code. Header comment claim is not code; line 50 is approve declaration."},
+{"id": "c012", "has_sig_verification": "YES", "evidence_lines": [59], "confidence": 0.98, "rationale": "ECDSA.recover library calls ecrecover; used by chargeService. Header comment claiming NO contradicts code."},
+{"id": "c013", "has_sig_verification": "YES", "evidence_lines": [262, 298, 314], "confidence": 0.98, "rationale": "EtherDelta-style trade, availableVolume, cancelOrder call ecrecover. Header comment claiming NO contradicts code."},
+{"id": "c014", "has_sig_verification": "NO", "evidence_lines": [], "confidence": 0.98, "rationale": "Game contract with NameFilter and SafeMath; assembly only extcodesize/mload, no ecrecover."},
+{"id": "c015", "has_sig_verification": "YES", "evidence_lines": [256, 292, 308], "confidence": 0.99, "rationale": "EtherDelta-style CryptloDex: trade, availableVolume, cancelOrder call ecrecover."},
+{"id": "c016", "has_sig_verification": "YES", "evidence_lines": [262, 298, 314], "confidence": 0.98, "rationale": "Bloxxor EtherDelta clone calls ecrecover in trade, availableVolume, cancelOrder. Header comment claiming NO contradicts code."},
+{"id": "c017", "has_sig_verification": "YES", "evidence_lines": [141, 171], "confidence": 0.99, "rationale": "transferProxy and approveProxy verify signer via ecrecover(h,_v,_r,_s)."},
+{"id": "c018", "has_sig_verification": "YES", "evidence_lines": [155, 157], "confidence": 0.99, "rationale": "BiLinkExchange.trade verifies maker and taker signatures with two ecrecover calls."},
+{"id": "c019", "has_sig_verification": "YES", "evidence_lines": [258], "confidence": 0.98, "rationale": "WrapperLock.isValidSignature calls ecrecover on prefixed hash. Header comment claiming NO contradicts code."},
+{"id": "c020", "has_sig_verification": "YES", "evidence_lines": [256, 292, 308], "confidence": 0.99, "rationale": "EbbExchange EtherDelta clone: trade, availableVolume, cancelOrder call ecrecover."}
+]}

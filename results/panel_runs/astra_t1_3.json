@@ -1,0 +1,25 @@
+{
+  "batch": 3,
+  "answers": [
+    {"id":"c041","has_sig_verification":"NO","evidence_lines":[],"confidence":1.0,"rationale":"The token lock checks the owner, balance and release time without calling a recovery primitive."},
+    {"id":"c042","has_sig_verification":"YES","evidence_lines":[93],"confidence":1.0,"rationale":"The purchase function calls ecrecover on the receipt digest and compares its result with signer."},
+    {"id":"c043","has_sig_verification":"YES","evidence_lines":[178,209,218],"confidence":1.0,"rationale":"trade, testTrade and cancelOrder each call ecrecover on a prefixed order digest."},
+    {"id":"c044","has_sig_verification":"YES","evidence_lines":[209],"confidence":1.0,"rationale":"verifyString returns the address from ecrecover after hashing the header and message."},
+    {"id":"c045","has_sig_verification":"YES","evidence_lines":[67],"confidence":1.0,"rationale":"trade calls ecrecover on the hashed trade parameters and compares the result with signer."},
+    {"id":"c046","has_sig_verification":"NO","evidence_lines":[],"confidence":1.0,"rationale":"The token transfer and purchase functions update balances without invoking either recovery primitive."},
+    {"id":"c047","has_sig_verification":"NO","evidence_lines":[],"confidence":1.0,"rationale":"The token uses caller identity, balances and allowances for its operations. It contains no recovery call."},
+    {"id":"c048","has_sig_verification":"YES","evidence_lines":[271,315],"confidence":1.0,"rationale":"selfDestruct and airdrop both call ecrecover on a prefixed hash and check the result against owner."},
+    {"id":"c049","has_sig_verification":"NO","evidence_lines":[],"confidence":1.0,"rationale":"approveAndCall invokes the spender with a receiveApproval selector. No function calls ecrecover or the recovery precompile."},
+    {"id":"c050","has_sig_verification":"NO","evidence_lines":[],"confidence":1.0,"rationale":"The registry calls recoverSigner on an external signingLogic contract. The file supplies only that function's declaration."},
+    {"id":"c051","has_sig_verification":"NO","evidence_lines":[],"confidence":1.0,"rationale":"The exchange interfaces and payment functions price swaps, move tokens and set allowances without invoking a recovery primitive."},
+    {"id":"c052","has_sig_verification":"NO","evidence_lines":[],"confidence":1.0,"rationale":"Shoffex implements transfers, approvals and burns using balances and allowances. The only ecrecover mention is in a comment."},
+    {"id":"c053","has_sig_verification":"NO","evidence_lines":[],"confidence":1.0,"rationale":"The minting and transfer controls use the caller address, sale times and allowances. The source contains no recovery call."},
+    {"id":"c054","has_sig_verification":"YES","evidence_lines":[130,160,176],"confidence":1.0,"rationale":"trade, availableVolume and cancelOrder each call ecrecover on the prefixed order hash."},
+    {"id":"c055","has_sig_verification":"NO","evidence_lines":[],"confidence":1.0,"rationale":"The constructor sets supply and metadata. The token methods operate on balances and allowances without recovering a signer."},
+    {"id":"c056","has_sig_verification":"NO","evidence_lines":[],"confidence":1.0,"rationale":"Both assembly blocks use extcodesize to inspect the recipient. The file contains no recovery invocation."},
+    {"id":"c057","has_sig_verification":"NO","evidence_lines":[],"confidence":1.0,"rationale":"bytesToAddress loads an address directly from memory. The deposit, referral and withdrawal logic contains no recovery call."},
+    {"id":"c058","has_sig_verification":"YES","evidence_lines":[341,362,378],"confidence":1.0,"rationale":"trade, cancelOrder and availableVolume call ecrecover with a prefixed order hash and signature components."},
+    {"id":"c059","has_sig_verification":"YES","evidence_lines":[71],"confidence":1.0,"rationale":"mintUsingSignature calls ecrecover and requires the recovered address to match mintSigner."},
+    {"id":"c060","has_sig_verification":"YES","evidence_lines":[334],"confidence":1.0,"rationale":"The private _checkHash function calls ecrecover and compares the recovered address with _makeAddress."}
+  ]
+}

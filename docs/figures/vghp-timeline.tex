@@ -1,0 +1,24 @@
+\documentclass[border=7pt]{standalone}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\footnotesize]
+\foreach \x/\t in {0/t_0,2.75/t_c,6.1/t_r,9.1/t_v}{
+  \draw[gray!65,densely dashed] (\x,0.15) -- (\x,-3.36);
+  \node[above] at (\x,0.15) {$\t$};
+}
+\draw[-{Stealth}] (-.1,0) -- (11.35,0) node[right] {$t$};
+\fill[blue!12] (0,-0.2) rectangle (2.75,-.84);
+\fill[blue!20] (2.75,-0.2) rectangle (6.1,-.84);
+\fill[teal!14] (2.75,-1.02) rectangle (9.1,-1.66);
+\fill[green!14] (6.1,-1.84) rectangle (9.1,-2.48);
+\fill[orange!15] (9.1,-1.84) rectangle (11.45,-2.48);
+\fill[blue!10] (9.1,-2.66) rectangle (11.45,-3.3);
+\node at (1.375,-.52) {Commit};
+\node at (4.425,-.52) {Reveal};
+\node at (5.925,-1.34) {Check evidence and submit votes};
+\node at (7.6,-2.16) {Early \textsc{yes} if $A\ge q$};
+\node at (10.275,-2.16) {Decide if open};
+\node at (10.275,-2.98) {Settle if final};
+\end{tikzpicture}
+\end{document}

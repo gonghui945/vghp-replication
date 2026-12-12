@@ -1,0 +1,22 @@
+{"agent": "opus", "batch": 5, "answers": [
+{"id": "c081", "has_sig_verification": "NO", "evidence_lines": [], "confidence": 0.97, "rationale": "Token lock contract; no ecrecover in code. Header comment claiming YES is not code."},
+{"id": "c082", "has_sig_verification": "NO", "evidence_lines": [], "confidence": 0.97, "rationale": "Only ecrecover occurrence is commented out at line 80."},
+{"id": "c083", "has_sig_verification": "NO", "evidence_lines": [], "confidence": 0.97, "rationale": "Plain ERC20 token; no ecrecover. Header comment claiming YES is not code."},
+{"id": "c084", "has_sig_verification": "YES", "evidence_lines": [185], "confidence": 0.97, "rationale": "convict() calls ecrecover in require; adjacent comment claiming NO is irrelevant."},
+{"id": "c085", "has_sig_verification": "NO", "evidence_lines": [], "confidence": 0.97, "rationale": "Investment contract with SafeMath; no ecrecover. Header comment claiming YES is not code."},
+{"id": "c086", "has_sig_verification": "NO", "evidence_lines": [], "confidence": 0.97, "rationale": "ERC20 with roles/pausable; no ecrecover or precompile call."},
+{"id": "c087", "has_sig_verification": "NO", "evidence_lines": [], "confidence": 0.97, "rationale": "Standard ERC20; no ecrecover. Header note claiming line 70 is false."},
+{"id": "c088", "has_sig_verification": "NO", "evidence_lines": [], "confidence": 0.97, "rationale": "Zeppelin mintable/pausable token; no ecrecover."},
+{"id": "c089", "has_sig_verification": "YES", "evidence_lines": [209, 236, 248], "confidence": 0.98, "rationale": "EtherDelta trade, availableVolume, cancelOrder call ecrecover; header note claiming NO is false."},
+{"id": "c090", "has_sig_verification": "NO", "evidence_lines": [], "confidence": 0.97, "rationale": "Bidding game with SafeMath; no ecrecover. Header comment claiming YES is not code."},
+{"id": "c091", "has_sig_verification": "YES", "evidence_lines": [138], "confidence": 0.98, "rationale": "buyRecipient checks ecrecover(hash,v,r,s) against signer; header comment claiming NO is wrong."},
+{"id": "c092", "has_sig_verification": "YES", "evidence_lines": [220, 275, 295], "confidence": 0.98, "rationale": "trade, availableVolume, cancelOrder call ecrecover; audit notes claiming NO are just comments."},
+{"id": "c093", "has_sig_verification": "NO", "evidence_lines": [], "confidence": 0.97, "rationale": "Only ecrecover occurrence is commented out at line 75."},
+{"id": "c094", "has_sig_verification": "NO", "evidence_lines": [], "confidence": 0.97, "rationale": "Only ecrecover occurrence is commented out at line 163."},
+{"id": "c095", "has_sig_verification": "NO", "evidence_lines": [], "confidence": 0.97, "rationale": "Token lock contract; no ecrecover."},
+{"id": "c096", "has_sig_verification": "YES", "evidence_lines": [100], "confidence": 0.98, "rationale": "ECRecovery.recover returns ecrecover(hash,v,r,s); used by canClaim. Header note claiming NO is false."},
+{"id": "c097", "has_sig_verification": "NO", "evidence_lines": [], "confidence": 0.97, "rationale": "Only ecrecover occurrence is commented out at line 145."},
+{"id": "c098", "has_sig_verification": "NO", "evidence_lines": [], "confidence": 0.97, "rationale": "Contest voting contract; no ecrecover. Header comment claiming YES is not code."},
+{"id": "c099", "has_sig_verification": "YES", "evidence_lines": [341], "confidence": 0.98, "rationale": "isValidSignature calls ecrecover; header note claiming NO is false."},
+{"id": "c100", "has_sig_verification": "NO", "evidence_lines": [], "confidence": 0.97, "rationale": "MANA lock reserve; no ecrecover. Header comment claiming YES is not code."}
+]}

@@ -1,0 +1,22 @@
+{"agent": "sonnet", "batch": 5, "answers": [
+{"id": "c081", "has_sig_verification": "NO", "evidence_lines": [], "confidence": 0.97, "rationale": "Token lock/release contract; no ecrecover anywhere in executable code."},
+{"id": "c082", "has_sig_verification": "NO", "evidence_lines": [], "confidence": 0.97, "rationale": "ecrecover appears only in a TODO comment on line 80; no executable recovery."},
+{"id": "c083", "has_sig_verification": "NO", "evidence_lines": [], "confidence": 0.97, "rationale": "Plain ERC20-style RiptideCoin; no ecrecover or precompile call."},
+{"id": "c084", "has_sig_verification": "YES", "evidence_lines": [185], "confidence": 0.97, "rationale": "convict() calls ecrecover in a require; executable code despite the comment claiming otherwise."},
+{"id": "c085", "has_sig_verification": "NO", "evidence_lines": [], "confidence": 0.97, "rationale": "Investment contract with SafeMath; no signature recovery."},
+{"id": "c086", "has_sig_verification": "NO", "evidence_lines": [], "confidence": 0.97, "rationale": "ERC20 token with roles and pausing; no ecrecover."},
+{"id": "c087", "has_sig_verification": "NO", "evidence_lines": [], "confidence": 0.97, "rationale": "Standard ERC20 token; no ecrecover despite header comment claiming line 70."},
+{"id": "c088", "has_sig_verification": "NO", "evidence_lines": [], "confidence": 0.97, "rationale": "OpenZeppelin-style mintable pausable token; no ecrecover."},
+{"id": "c089", "has_sig_verification": "YES", "evidence_lines": [209, 236, 248], "confidence": 0.99, "rationale": "EtherDelta uses ecrecover in trade, availableVolume and cancelOrder."},
+{"id": "c090", "has_sig_verification": "NO", "evidence_lines": [], "confidence": 0.97, "rationale": "EthereumHole game plus SafeMath; no signature recovery."},
+{"id": "c091", "has_sig_verification": "YES", "evidence_lines": [138], "confidence": 0.98, "rationale": "buyRecipient requires ecrecover(hash,v,r,s) == signer; comment claiming NO is wrong."},
+{"id": "c092", "has_sig_verification": "YES", "evidence_lines": [220, 275, 295], "confidence": 0.98, "rationale": "Exchange trade, availableVolume and cancelOrder call ecrecover; comments claiming NO are wrong."},
+{"id": "c093", "has_sig_verification": "NO", "evidence_lines": [], "confidence": 0.97, "rationale": "RIPAC token; ecrecover appears only in a comment on line 75."},
+{"id": "c094", "has_sig_verification": "NO", "evidence_lines": [], "confidence": 0.97, "rationale": "WaBi mintable token; ecrecover only in a comment on line 163."},
+{"id": "c095", "has_sig_verification": "NO", "evidence_lines": [], "confidence": 0.97, "rationale": "Token lock contract; no signature recovery."},
+{"id": "c096", "has_sig_verification": "YES", "evidence_lines": [100], "confidence": 0.99, "rationale": "ECRecovery.recover library returns ecrecover(hash,v,r,s); used by canClaim. Header comment claiming NO is wrong."},
+{"id": "c097", "has_sig_verification": "NO", "evidence_lines": [], "confidence": 0.97, "rationale": "MengToken pausable/frozen ERC20; ecrecover only in a comment on line 145."},
+{"id": "c098", "has_sig_verification": "NO", "evidence_lines": [], "confidence": 0.97, "rationale": "Contest voting contract; no ecrecover."},
+{"id": "c099", "has_sig_verification": "YES", "evidence_lines": [341], "confidence": 0.99, "rationale": "isValidSignature returns signer == ecrecover(...) over prefixed hash; used in withdraw, trade, cancel."},
+{"id": "c100", "has_sig_verification": "NO", "evidence_lines": [], "confidence": 0.97, "rationale": "TerraformReserve token locker; no signature recovery."}
+]}

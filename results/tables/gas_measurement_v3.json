@@ -1,0 +1,89 @@
+{
+  "solc": "0.8.26+commit.8a97fa7a.Emscripten.clang",
+  "optimizer_runs": 200,
+  "hardfork": "shanghai",
+  "q": 2,
+  "q0": 2,
+  "gas": {
+    "deploy": {
+      "n": 1,
+      "mean": 1675232,
+      "min": 1675232,
+      "max": 1675232
+    },
+    "setVerifier": {
+      "n": 3,
+      "mean": 44317,
+      "min": 44317,
+      "max": 44317
+    },
+    "createTask": {
+      "n": 60,
+      "mean": 120920,
+      "min": 120899,
+      "max": 120923
+    },
+    "commit": {
+      "n": 180,
+      "mean": 61714,
+      "min": 55994,
+      "max": 73118
+    },
+    "reveal": {
+      "n": 160,
+      "mean": 79087,
+      "min": 76986,
+      "max": 80335
+    },
+    "attest": {
+      "n": 60,
+      "mean": 95463,
+      "min": 77360,
+      "max": 114511
+    },
+    "finalizeYes": {
+      "n": 20,
+      "mean": 33369,
+      "min": 33349,
+      "max": 33373
+    },
+    "settle_A": {
+      "n": 60,
+      "mean": 70993,
+      "min": 62307,
+      "max": 79431
+    },
+    "finalize": {
+      "n": 40,
+      "mean": 31618,
+      "min": 31573,
+      "max": 31644
+    },
+    "settle_B": {
+      "n": 60,
+      "mean": 55010,
+      "min": 48599,
+      "max": 58211
+    },
+    "reject": {
+      "n": 40,
+      "mean": 75316,
+      "min": 66747,
+      "max": 83871
+    },
+    "settle_C": {
+      "n": 60,
+      "mean": 63264,
+      "min": 50457,
+      "max": 82373
+    }
+  },
+  "outcomes_phase_enum": {
+    "A": 2,
+    "B": 3,
+    "C": 4
+  },
+  "per_task_yes_path": 1076060,
+  "per_task_no_path": 739971,
+  "note": "Phase enum: 2=FinalYes, 3=FinalNo, 4=Escalated. Averages over 20 tasks per scenario; ganache 7.9.2 receipts."
+}

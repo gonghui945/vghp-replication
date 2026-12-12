@@ -1,0 +1,165 @@
+{
+  "batch": 6,
+  "answers": [
+    {
+      "id": "c101",
+      "has_sig_verification": "YES",
+      "evidence_lines": [
+        234
+      ],
+      "confidence": 1,
+      "rationale": "buyRecipient compares the address returned by ecrecover with signer."
+    },
+    {
+      "id": "c102",
+      "has_sig_verification": "YES",
+      "evidence_lines": [
+        161,
+        251
+      ],
+      "confidence": 1,
+      "rationale": "expire and orderMatch each call ecrecover in an if condition."
+    },
+    {
+      "id": "c103",
+      "has_sig_verification": "NO",
+      "evidence_lines": [],
+      "confidence": 1,
+      "rationale": "Distribute loops over recipients and calls transfer. The file contains no recovery call."
+    },
+    {
+      "id": "c104",
+      "has_sig_verification": "NO",
+      "evidence_lines": [],
+      "confidence": 1,
+      "rationale": "The ecrecover expression in checkWithdrawals is a line comment. The function returns the stored withdrawal amount."
+    },
+    {
+      "id": "c105",
+      "has_sig_verification": "NO",
+      "evidence_lines": [],
+      "confidence": 1,
+      "rationale": "balanceOf returns a mapping entry. Its ecrecover expression appears only in a comment."
+    },
+    {
+      "id": "c106",
+      "has_sig_verification": "NO",
+      "evidence_lines": [],
+      "confidence": 1,
+      "rationale": "transferFrom checks balances and allowances. The header mentions ecrecover only in a comment."
+    },
+    {
+      "id": "c107",
+      "has_sig_verification": "YES",
+      "evidence_lines": [
+        118
+      ],
+      "confidence": 1,
+      "rationale": "The internal recoverSigner function returns the result of ecrecover after splitting the signature."
+    },
+    {
+      "id": "c108",
+      "has_sig_verification": "NO",
+      "evidence_lines": [],
+      "confidence": 1,
+      "rationale": "doAirdrop updates balances and emits events. The ecrecover reference is confined to a header comment."
+    },
+    {
+      "id": "c109",
+      "has_sig_verification": "NO",
+      "evidence_lines": [],
+      "confidence": 1,
+      "rationale": "The concrete approve function updates an allowance and emits Approval. The recovery reference appears only in a comment."
+    },
+    {
+      "id": "c110",
+      "has_sig_verification": "YES",
+      "evidence_lines": [
+        261,
+        297,
+        313
+      ],
+      "confidence": 1,
+      "rationale": "trade, availableVolume and cancelOrder each call ecrecover on the prefixed order hash."
+    },
+    {
+      "id": "c111",
+      "has_sig_verification": "YES",
+      "evidence_lines": [
+        363,
+        370
+      ],
+      "confidence": 1,
+      "rationale": "validateOrder and cancelOrder call ecrecover and compare the returned address with the owner or caller."
+    },
+    {
+      "id": "c112",
+      "has_sig_verification": "NO",
+      "evidence_lines": [],
+      "confidence": 1,
+      "rationale": "approveAndCall invokes an external receiveApproval interface. The supplied source has no recovery call."
+    },
+    {
+      "id": "c113",
+      "has_sig_verification": "YES",
+      "evidence_lines": [
+        176
+      ],
+      "confidence": 1,
+      "rationale": "placeBet calls ecrecover using the prefixed hash, recovery ID 28, r and s."
+    },
+    {
+      "id": "c114",
+      "has_sig_verification": "NO",
+      "evidence_lines": [],
+      "confidence": 1,
+      "rationale": "purchase reads the selling price from storage and checks msg.value. The source contains no recovery call."
+    },
+    {
+      "id": "c115",
+      "has_sig_verification": "NO",
+      "evidence_lines": [],
+      "confidence": 1,
+      "rationale": "getTokens computes the token amount from msg.value and distributes it to msg.sender without signer recovery."
+    },
+    {
+      "id": "c116",
+      "has_sig_verification": "YES",
+      "evidence_lines": [
+        220,
+        256,
+        272
+      ],
+      "confidence": 1,
+      "rationale": "MicroDex calls ecrecover in trade, availableVolume and cancelOrder."
+    },
+    {
+      "id": "c117",
+      "has_sig_verification": "NO",
+      "evidence_lines": [],
+      "confidence": 1,
+      "rationale": "balanceOf reads the balances mapping. Only the header comment mentions ecrecover."
+    },
+    {
+      "id": "c118",
+      "has_sig_verification": "NO",
+      "evidence_lines": [],
+      "confidence": 1,
+      "rationale": "The transferFrom implementation checks balances and allowances. The header contains the only ecrecover reference."
+    },
+    {
+      "id": "c119",
+      "has_sig_verification": "NO",
+      "evidence_lines": [],
+      "confidence": 1,
+      "rationale": "transferOwnership uses onlyOwner, which checks msg.sender. The recovery reference appears only in the header comment."
+    },
+    {
+      "id": "c120",
+      "has_sig_verification": "NO",
+      "evidence_lines": [],
+      "confidence": 1,
+      "rationale": "PausableToken.transfer delegates to BasicToken.transfer, which updates balances using msg.sender. The source contains no recovery call."
+    }
+  ]
+}

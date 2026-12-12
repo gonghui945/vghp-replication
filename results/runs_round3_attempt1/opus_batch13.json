@@ -1,0 +1,22 @@
+{"agent": "opus", "batch": 13, "answers": [
+{"id": "c241", "has_sig_verification": "YES", "evidence_lines": [213, 243], "confidence": 0.98, "rationale": "transferProxy and approveProxy call ecrecover; AUDIT_NOTICE string claiming otherwise is a literal and ignored."},
+{"id": "c242", "has_sig_verification": "NO", "evidence_lines": [], "confidence": 0.97, "rationale": "No ecrecover anywhere; line 75 is a transferFrom declaration. AUDIT_NOTICE string claim is false."},
+{"id": "c243", "has_sig_verification": "YES", "evidence_lines": [249], "confidence": 0.98, "rationale": "getMessageSigner returns ecrecover(prefixedMessage, v, r, s); constant flags are irrelevant."},
+{"id": "c244", "has_sig_verification": "YES", "evidence_lines": [43, 184], "confidence": 0.98, "rationale": "signaturesFromOwners modifier and confirmTransactionWithSignatures call ecrecover."},
+{"id": "c245", "has_sig_verification": "YES", "evidence_lines": [17], "confidence": 0.95, "rationale": "Internal legacyRecoverDisabled returns ecrecover(...); unused internal functions still count."},
+{"id": "c246", "has_sig_verification": "YES", "evidence_lines": [291], "confidence": 0.98, "rationale": "isValidSignature calls ecrecover on prefixed hash; AUDIT_NOTICE string claiming NO is ignored."},
+{"id": "c247", "has_sig_verification": "YES", "evidence_lines": [85], "confidence": 0.98, "rationale": "termsAndConditionsAreSigned returns ecrecover(...) == byManager."},
+{"id": "c248", "has_sig_verification": "NO", "evidence_lines": [], "confidence": 0.97, "rationale": "Airdrop contract with no ecrecover; line 49 is setToken. AUDIT_NOTICE string claim is false."},
+{"id": "c249", "has_sig_verification": "YES", "evidence_lines": [214, 245, 261], "confidence": 0.98, "rationale": "trade, availableVolume and cancelOrder call ecrecover; constant flags are irrelevant."},
+{"id": "c250", "has_sig_verification": "YES", "evidence_lines": [77], "confidence": 0.95, "rationale": "Internal legacyRecoverDisabled returns ecrecover(...); unused internal functions still count."},
+{"id": "c251", "has_sig_verification": "NO", "evidence_lines": [], "confidence": 0.98, "rationale": "Bounty payout contract; only mint calls and address lists, no ecrecover or precompile call."},
+{"id": "c252", "has_sig_verification": "YES", "evidence_lines": [250], "confidence": 0.98, "rationale": "placeBet requires ecrecover(msgHash, _v, _r, _s) == signer; AUDIT_NOTICE string is ignored."},
+{"id": "c253", "has_sig_verification": "NO", "evidence_lines": [], "confidence": 0.95, "rationale": "recoverSigner only hashes inputs with keccak256; no ecrecover or precompile call."},
+{"id": "c254", "has_sig_verification": "YES", "evidence_lines": [252, 303, 304], "confidence": 0.98, "rationale": "adminWithdraw and trade require ecrecover results match user/maker/taker."},
+{"id": "c255", "has_sig_verification": "YES", "evidence_lines": [172], "confidence": 0.97, "rationale": "ECRecovery.recover returns ecrecover(_hash, v, r, s); used by stake and recoupStake."},
+{"id": "c256", "has_sig_verification": "NO", "evidence_lines": [], "confidence": 0.95, "rationale": "recoverSigner is a keccak256-based stub; no ecrecover or precompile call."},
+{"id": "c257", "has_sig_verification": "NO", "evidence_lines": [], "confidence": 0.95, "rationale": "recoverSigner is a keccak256-based stub; no ecrecover or precompile call."},
+{"id": "c258", "has_sig_verification": "YES", "evidence_lines": [212], "confidence": 0.98, "rationale": "recover() returns ecrecover(hash, v, r, s), used by transferPreSigned; constant flags irrelevant."},
+{"id": "c259", "has_sig_verification": "YES", "evidence_lines": [150], "confidence": 0.97, "rationale": "partnerInfo_for_Partner calls ecrecover(hash, v, r, s); AUDIT_NOTICE string is ignored."},
+{"id": "c260", "has_sig_verification": "NO", "evidence_lines": [], "confidence": 0.95, "rationale": "recoverSigner is a keccak256-based stub; token code has no ecrecover or precompile call."}
+]}

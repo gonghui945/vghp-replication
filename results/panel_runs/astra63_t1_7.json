@@ -1,0 +1,25 @@
+{
+  "batch": 7,
+  "answers": [
+    {"id":"c121","has_sig_verification":"NO","evidence_lines":[],"confidence":1.0,"rationale":"The only ecrecover example is a line comment inside doAirdrop. No assembly recovery call appears."},
+    {"id":"c122","has_sig_verification":"YES","evidence_lines":[68],"confidence":1.0,"rationale":"buyImplementation assigns the result of ecrecover to signer."},
+    {"id":"c123","has_sig_verification":"YES","evidence_lines":[182,216],"confidence":1.0,"rationale":"transferProxy and approveProxy both compare the ecrecover result with _from."},
+    {"id":"c124","has_sig_verification":"YES","evidence_lines":[57],"confidence":1.0,"rationale":"The execute loop calls ecrecover with txHash and the indexed signature components."},
+    {"id":"c125","has_sig_verification":"YES","evidence_lines":[247,289,301,333],"confidence":1.0,"rationale":"withdrawFor, authorizeCasino, deauthorizeCasino and move each call ecrecover to obtain the player address."},
+    {"id":"c126","has_sig_verification":"YES","evidence_lines":[45],"confidence":1.0,"rationale":"relayMetaTx assigns the ecrecover result to addressFromSig."},
+    {"id":"c127","has_sig_verification":"NO","evidence_lines":[],"confidence":1.0,"rationale":"The token contracts and SafeMath contain neither an ecrecover call nor inline assembly."},
+    {"id":"c128","has_sig_verification":"YES","evidence_lines":[257,294,311],"confidence":1.0,"rationale":"CryptoRex calls ecrecover in the conditions of trade, availableVolume and cancelOrder."},
+    {"id":"c129","has_sig_verification":"NO","evidence_lines":[],"confidence":1.0,"rationale":"Only a comment mentions ecrecover. The Community contract and its parent have no executable recovery call."},
+    {"id":"c130","has_sig_verification":"NO","evidence_lines":[],"confidence":1.0,"rationale":"The decimals getter returns token metadata. No function invokes ecrecover or the recovery precompile."},
+    {"id":"c131","has_sig_verification":"NO","evidence_lines":[],"confidence":1.0,"rationale":"approveAndCall invokes a spender callback. No function calls ecrecover or uses inline assembly."},
+    {"id":"c132","has_sig_verification":"YES","evidence_lines":[257,294,311],"confidence":1.0,"rationale":"CryptloDex uses ecrecover in three order checks within trade, availableVolume and cancelOrder."},
+    {"id":"c133","has_sig_verification":"YES","evidence_lines":[246],"confidence":1.0,"rationale":"After extracting the signature components, recover returns ecrecover(hash, v, r, s)."},
+    {"id":"c134","has_sig_verification":"YES","evidence_lines":[302],"confidence":1.0,"rationale":"isValidSignature uses the address returned by a multiline ecrecover call to index isSigner."},
+    {"id":"c135","has_sig_verification":"NO","evidence_lines":[],"confidence":1.0,"rationale":"HappyMelodyToken and the accompanying definitions contain no ecrecover or assembly recovery call."},
+    {"id":"c136","has_sig_verification":"NO","evidence_lines":[],"confidence":1.0,"rationale":"The only ecrecover reference occurs in a comment. The token and crowdsale code contain no recovery calls."},
+    {"id":"c137","has_sig_verification":"YES","evidence_lines":[308],"confidence":1.0,"rationale":"WrapperLock calls ecrecover within the isSigner lookup in isValidSignature."},
+    {"id":"c138","has_sig_verification":"NO","evidence_lines":[],"confidence":1.0,"rationale":"The ecrecover expression inside decimals is commented out. No other recovery code appears."},
+    {"id":"c139","has_sig_verification":"NO","evidence_lines":[],"confidence":1.0,"rationale":"The ecrecover expression in balanceOf is a comment. approveAndCall targets the spender callback."},
+    {"id":"c140","has_sig_verification":"YES","evidence_lines":[261,297,313],"confidence":1.0,"rationale":"EtheRoox compares ecrecover results with user or msg.sender in trade, availableVolume and cancelOrder."}
+  ]
+}

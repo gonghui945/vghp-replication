@@ -1,0 +1,180 @@
+{
+  "batch": 1,
+  "answers": [
+    {
+      "id": "c001",
+      "has_sig_verification": "NO",
+      "evidence_lines": [],
+      "confidence": 1,
+      "rationale": "The token and vesting functions contain no recovery call."
+    },
+    {
+      "id": "c002",
+      "has_sig_verification": "NO",
+      "evidence_lines": [],
+      "confidence": 1,
+      "rationale": "Recovery appears in a comment. The sale and withdrawal functions contain no recovery call."
+    },
+    {
+      "id": "c003",
+      "has_sig_verification": "YES",
+      "evidence_lines": [
+        54
+      ],
+      "confidence": 1,
+      "rationale": "The internal _checkSigned function calls ecrecover to obtain the signer address."
+    },
+    {
+      "id": "c004",
+      "has_sig_verification": "NO",
+      "evidence_lines": [],
+      "confidence": 1,
+      "rationale": "The approval callback calls the spender without containing a recovery call."
+    },
+    {
+      "id": "c005",
+      "has_sig_verification": "NO",
+      "evidence_lines": [],
+      "confidence": 1,
+      "rationale": "The token functions contain no recovery call. The opening comment mentions ecrecover."
+    },
+    {
+      "id": "c006",
+      "has_sig_verification": "NO",
+      "evidence_lines": [],
+      "confidence": 1,
+      "rationale": "The token and ownership functions contain no recovery call."
+    },
+    {
+      "id": "c007",
+      "has_sig_verification": "NO",
+      "evidence_lines": [],
+      "confidence": 1,
+      "rationale": "The token functions contain no recovery call. The opening comment mentions ecrecover."
+    },
+    {
+      "id": "c008",
+      "has_sig_verification": "YES",
+      "evidence_lines": [
+        126,
+        164,
+        166
+      ],
+      "confidence": 1,
+      "rationale": "adminWithdraw and trade call ecrecover to obtain withdrawal, maker, and taker signer addresses."
+    },
+    {
+      "id": "c009",
+      "has_sig_verification": "YES",
+      "evidence_lines": [
+        155,
+        277
+      ],
+      "confidence": 1,
+      "rationale": "The SmartWallet and Factory internal recover functions each return the result of ecrecover."
+    },
+    {
+      "id": "c010",
+      "has_sig_verification": "NO",
+      "evidence_lines": [],
+      "confidence": 1,
+      "rationale": "The token functions contain no recovery call. The opening comment mentions ecrecover."
+    },
+    {
+      "id": "c011",
+      "has_sig_verification": "NO",
+      "evidence_lines": [],
+      "confidence": 1,
+      "rationale": "The token functions contain no recovery call. The opening comment mentions ecrecover."
+    },
+    {
+      "id": "c012",
+      "has_sig_verification": "YES",
+      "evidence_lines": [
+        59
+      ],
+      "confidence": 1,
+      "rationale": "The internal ECDSA library recover function returns the result of ecrecover."
+    },
+    {
+      "id": "c013",
+      "has_sig_verification": "YES",
+      "evidence_lines": [
+        262,
+        298,
+        314
+      ],
+      "confidence": 1,
+      "rationale": "trade, availableVolume, and cancelOrder use ecrecover to compare the recovered signer against the expected address."
+    },
+    {
+      "id": "c014",
+      "has_sig_verification": "NO",
+      "evidence_lines": [],
+      "confidence": 1,
+      "rationale": "The assembly checks code size and loads memory. The file contains no recovery call."
+    },
+    {
+      "id": "c015",
+      "has_sig_verification": "YES",
+      "evidence_lines": [
+        256,
+        292,
+        308
+      ],
+      "confidence": 1,
+      "rationale": "trade, availableVolume, and cancelOrder use ecrecover to compare the recovered signer against the expected address."
+    },
+    {
+      "id": "c016",
+      "has_sig_verification": "YES",
+      "evidence_lines": [
+        262,
+        298,
+        314
+      ],
+      "confidence": 1,
+      "rationale": "trade, availableVolume, and cancelOrder use ecrecover to compare the recovered signer against the expected address."
+    },
+    {
+      "id": "c017",
+      "has_sig_verification": "YES",
+      "evidence_lines": [
+        141,
+        171
+      ],
+      "confidence": 1,
+      "rationale": "transferProxy and approveProxy compare the address returned by ecrecover with the token holder."
+    },
+    {
+      "id": "c018",
+      "has_sig_verification": "YES",
+      "evidence_lines": [
+        155,
+        157
+      ],
+      "confidence": 1,
+      "rationale": "The trade function uses ecrecover for both maker and taker signatures."
+    },
+    {
+      "id": "c019",
+      "has_sig_verification": "YES",
+      "evidence_lines": [
+        258
+      ],
+      "confidence": 1,
+      "rationale": "isValidSignature calls ecrecover and looks up the returned address in isSigner."
+    },
+    {
+      "id": "c020",
+      "has_sig_verification": "YES",
+      "evidence_lines": [
+        256,
+        292,
+        308
+      ],
+      "confidence": 1,
+      "rationale": "trade, availableVolume, and cancelOrder use ecrecover to compare the recovered signer against the expected address."
+    }
+  ]
+}

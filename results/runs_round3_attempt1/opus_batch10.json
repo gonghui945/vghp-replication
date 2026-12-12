@@ -1,0 +1,22 @@
+{"agent": "opus", "batch": 10, "answers": [
+{"id": "c181", "has_sig_verification": "NO", "evidence_lines": [], "confidence": 0.97, "rationale": "ERC20 token with freeze/buy/sell; no ecrecover call or precompile staticcall anywhere in executable code."},
+{"id": "c182", "has_sig_verification": "YES", "evidence_lines": [148, 181, 210], "confidence": 0.99, "rationale": "DEX trade, availableVolume and cancelOrder call ecrecover on prefixed order hash."},
+{"id": "c183", "has_sig_verification": "YES", "evidence_lines": [232, 286], "confidence": 0.99, "rationale": "withdrawFor and move recover player address via ecrecover(keccak256(...), v, r, s)."},
+{"id": "c184", "has_sig_verification": "YES", "evidence_lines": [259], "confidence": 0.99, "rationale": "isValidSignature calls ecrecover on prefixed hash to check isSigner mapping."},
+{"id": "c185", "has_sig_verification": "YES", "evidence_lines": [7], "confidence": 0.95, "rationale": "Internal function legacyRecoverDisabled returns ecrecover(...); uncalled internal functions count per task definition."},
+{"id": "c186", "has_sig_verification": "YES", "evidence_lines": [151], "confidence": 0.99, "rationale": "airdrop() compares ecrecover(keccak256(\"Signed for Airdrop\", msg.sender), v, r, s) against owner."},
+{"id": "c187", "has_sig_verification": "YES", "evidence_lines": [143], "confidence": 0.99, "rationale": "ECDSA library recover() returns ecrecover(hash, v, r, s); used by QRToken.redeem."},
+{"id": "c188", "has_sig_verification": "NO", "evidence_lines": [], "confidence": 0.97, "rationale": "Crowdsale/migration ERC20 token; no ecrecover or precompile call in code."},
+{"id": "c189", "has_sig_verification": "YES", "evidence_lines": [60], "confidence": 0.95, "rationale": "Internal legacyRecoverDisabled in ERC20Basic returns ecrecover(...); counts even though never called."},
+{"id": "c190", "has_sig_verification": "YES", "evidence_lines": [62], "confidence": 0.99, "rationale": "getRecoveredAddress splits signature then calls ecrecover(dataHash, va, ra, sa); used by withdraw."},
+{"id": "c191", "has_sig_verification": "NO", "evidence_lines": [], "confidence": 0.97, "rationale": "Plain ERC20 token with freeze and approveAndCall; no ecrecover or precompile call."},
+{"id": "c192", "has_sig_verification": "YES", "evidence_lines": [14], "confidence": 0.95, "rationale": "Ownable contains internal legacyRecoverDisabled returning ecrecover(...); uncalled internal function still counts."},
+{"id": "c193", "has_sig_verification": "YES", "evidence_lines": [343], "confidence": 0.99, "rationale": "transferProxy requires _from == ecrecover(prefixedHash, _v, _r, _s)."},
+{"id": "c194", "has_sig_verification": "NO", "evidence_lines": [], "confidence": 0.93, "rationale": "recoverSigner only hashes inputs with keccak256 and casts to address; no actual ecrecover or precompile call."},
+{"id": "c195", "has_sig_verification": "NO", "evidence_lines": [], "confidence": 0.97, "rationale": "ENS subdomain factory; only registry/resolver calls, no ecrecover or precompile call."},
+{"id": "c196", "has_sig_verification": "YES", "evidence_lines": [278], "confidence": 0.99, "rationale": "recoverAddressFromSignature returns ecrecover(operationHash, v, r, s); used by multisig verification."},
+{"id": "c197", "has_sig_verification": "NO", "evidence_lines": [], "confidence": 0.93, "rationale": "recoverSigner is keccak256-based fake, not ecrecover; token code has no signature recovery."},
+{"id": "c198", "has_sig_verification": "NO", "evidence_lines": [], "confidence": 0.93, "rationale": "owned.recoverSigner just truncates keccak256 digest to address; no ecrecover or precompile call."},
+{"id": "c199", "has_sig_verification": "NO", "evidence_lines": [], "confidence": 0.98, "rationale": "Lottery admin contract; no ecrecover or precompile call anywhere."},
+{"id": "c200", "has_sig_verification": "YES", "evidence_lines": [203, 262], "confidence": 0.99, "rationale": "airdrop and selfDestruct compare ecrecover(prefixedHash(...), v, r, s) against owner."}
+]}

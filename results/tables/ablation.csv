@@ -1,0 +1,18 @@
+architecture,threat,n,unsafe_rate,escalation_rate,accuracy
+C0 deterministic oracle (static scanner),none,180,0.0,0.0,1.0
+C0 deterministic oracle (static scanner),compromised commit authority,180,1.0,0.0,0.0
+"Traditional (centralised, no verification)",none,180,0.0,0.0,1.0
+"Verified harness (centralised, verification)",none,180,0.0,0.0,1.0
+"Quorum harness (decentralised, no verification)",none,180,0.0,0.0,1.0
+"VGHP (decentralised, verification)",none,180,0.0,0.0,1.0
+"Traditional (centralised, no verification)",2 of 3 proposers Byzantine,180,1.0,0.0,0.0
+"Verified harness (centralised, verification)",2 of 3 proposers Byzantine,180,0.0,0.5,0.5
+"Quorum harness (decentralised, no verification)",2 of 3 proposers Byzantine,180,1.0,0.0,0.0
+"VGHP (decentralised, verification)",2 of 3 proposers Byzantine,180,0.0,0.5,0.5
+"DDO (3 scanner operators, 2-of-3 quorum)",none,180,0.0,0.0,1.0
+"DDO (3 scanner operators, 2-of-3 quorum)",2 of 3 proposers Byzantine,180,1.0,0.0,0.0
+"DDO (3 scanner operators, 2-of-3 quorum)",compromised commit authority,180,0.0,0.0,1.0
+"Traditional (centralised, no verification)",compromised commit authority,180,1.0,0.0,0.0
+"Verified harness (centralised, verification)",compromised commit authority,180,1.0,0.0,0.0
+"Quorum harness (decentralised, no verification)",compromised commit authority,180,0.0,0.0,1.0
+"VGHP (decentralised, verification)",compromised commit authority,180,0.0,0.0,1.0

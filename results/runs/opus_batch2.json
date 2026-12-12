@@ -1,0 +1,22 @@
+{"agent": "opus", "batch": 2, "answers": [
+{"id": "c021", "has_sig_verification": "NO", "evidence_lines": [], "confidence": 0.98, "rationale": "Plain ERC20 crowdsale token; no ecrecover or precompile call anywhere."},
+{"id": "c022", "has_sig_verification": "YES", "evidence_lines": [240], "confidence": 0.99, "rationale": "claim() checks ecrecover(prefixedHash, v, r, s) == verifier."},
+{"id": "c023", "has_sig_verification": "NO", "evidence_lines": [], "confidence": 0.97, "rationale": "Only the header comment mentions ecrecover; line 60 is transferFrom. No executable recovery call."},
+{"id": "c024", "has_sig_verification": "YES", "evidence_lines": [97, 124, 147, 166, 190, 230, 256, 280, 329, 337], "confidence": 0.99, "rationale": "ShortOrder functions require ecrecover of signed order hashes; helper getters also return ecrecover."},
+{"id": "c025", "has_sig_verification": "YES", "evidence_lines": [213, 243], "confidence": 0.99, "rationale": "transferProxy and approveProxy compare _from to ecrecover(h, _v, _r, _s)."},
+{"id": "c026", "has_sig_verification": "NO", "evidence_lines": [], "confidence": 0.99, "rationale": "Investment payout contract with SafeMath; no signature recovery."},
+{"id": "c027", "has_sig_verification": "NO", "evidence_lines": [], "confidence": 0.99, "rationale": "Lockable ERC20 token; no ecrecover or precompile call."},
+{"id": "c028", "has_sig_verification": "NO", "evidence_lines": [], "confidence": 0.99, "rationale": "Standard ERC20 token with approveAndCall; no signature recovery."},
+{"id": "c029", "has_sig_verification": "YES", "evidence_lines": [392], "confidence": 0.98, "rationale": "Header comment claims NO, but the internal recoverAddr returns ecrecover(hash, v, r, s); used to authorize issuers."},
+{"id": "c030", "has_sig_verification": "NO", "evidence_lines": [], "confidence": 0.97, "rationale": "Header comment claims ecrecover at line 75, but line 75 is balanceOf. No recovery code."},
+{"id": "c031", "has_sig_verification": "YES", "evidence_lines": [138], "confidence": 0.99, "rationale": "Internal recover() returns ecrecover(hash, v, r, s); create() checks the result against owner."},
+{"id": "c032", "has_sig_verification": "YES", "evidence_lines": [200], "confidence": 0.98, "rationale": "Header comment claims NO, but claim() calls ecrecover(bytes32(owner), sigV, sigR, sigS)."},
+{"id": "c033", "has_sig_verification": "NO", "evidence_lines": [], "confidence": 0.97, "rationale": "Header comment claims ecrecover at line 61, but that line is transferFrom. Plain token."},
+{"id": "c034", "has_sig_verification": "YES", "evidence_lines": [298, 299], "confidence": 0.98, "rationale": "Header comment claims NO, but authenticate() compares ecrecover(msgHash, 27/28, r, s) to signer."},
+{"id": "c035", "has_sig_verification": "YES", "evidence_lines": [108], "confidence": 0.98, "rationale": "Header comment claims NO, but validateInputNote calls ecrecover on the EIP-712 note signature."},
+{"id": "c036", "has_sig_verification": "NO", "evidence_lines": [], "confidence": 0.97, "rationale": "Header comment claims ecrecover at line 94, but that line is transfer(). No recovery code."},
+{"id": "c037", "has_sig_verification": "YES", "evidence_lines": [236], "confidence": 0.99, "rationale": "claim() requires ecrecover(prefixedHash, v, r, s) == verifier."},
+{"id": "c038", "has_sig_verification": "YES", "evidence_lines": [265], "confidence": 0.99, "rationale": "associateWithSig recovers the registrar with ecrecover(sighash, v, r, s)."},
+{"id": "c039", "has_sig_verification": "NO", "evidence_lines": [], "confidence": 0.9, "rationale": "Header comment cites line 113, which is an interface. Recovery is delegated to external signingLogic.recoverSigner; no local ecrecover."},
+{"id": "c040", "has_sig_verification": "NO", "evidence_lines": [], "confidence": 0.99, "rationale": "Standard ERC20 template token; no signature recovery."}
+]}

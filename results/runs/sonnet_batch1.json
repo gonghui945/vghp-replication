@@ -1,0 +1,22 @@
+{"agent": "sonnet", "batch": 1, "answers": [
+{"id": "c001", "has_sig_verification": "NO", "evidence_lines": [], "confidence": 0.98, "rationale": "ERC20 token with vesting; no ecrecover or signature code."},
+{"id": "c002", "has_sig_verification": "NO", "evidence_lines": [], "confidence": 0.97, "rationale": "Token sale contract with no ecrecover; header comment claiming one is not code."},
+{"id": "c003", "has_sig_verification": "YES", "evidence_lines": [54], "confidence": 0.99, "rationale": "_checkSigned calls ecrecover(_hash, _v, _r, _s) directly."},
+{"id": "c004", "has_sig_verification": "NO", "evidence_lines": [], "confidence": 0.98, "rationale": "Standard ERC20 token; no signature recovery."},
+{"id": "c005", "has_sig_verification": "NO", "evidence_lines": [], "confidence": 0.97, "rationale": "ERC20 token BOMB; no ecrecover. Header comment claim is false."},
+{"id": "c006", "has_sig_verification": "NO", "evidence_lines": [], "confidence": 0.98, "rationale": "ERC20 token with mint/burn; no signature code."},
+{"id": "c007", "has_sig_verification": "NO", "evidence_lines": [], "confidence": 0.97, "rationale": "Token with freeze/mint; no ecrecover. Header comment claim is false."},
+{"id": "c008", "has_sig_verification": "YES", "evidence_lines": [126, 164, 166], "confidence": 0.99, "rationale": "adminWithdraw and trade call ecrecover on signed hashes."},
+{"id": "c009", "has_sig_verification": "YES", "evidence_lines": [155, 277], "confidence": 0.99, "rationale": "Internal recover helpers in SmartWallet and Factory call ecrecover."},
+{"id": "c010", "has_sig_verification": "NO", "evidence_lines": [], "confidence": 0.97, "rationale": "Token with freeze/burn; no ecrecover. Header comment claim is false."},
+{"id": "c011", "has_sig_verification": "NO", "evidence_lines": [], "confidence": 0.97, "rationale": "ERC20 KToken; no ecrecover. Header comment claim is false."},
+{"id": "c012", "has_sig_verification": "YES", "evidence_lines": [59], "confidence": 0.99, "rationale": "ECDSA.recover library calls ecrecover; used by Web3Provider. Header saying NO is false."},
+{"id": "c013", "has_sig_verification": "YES", "evidence_lines": [262, 298, 314], "confidence": 0.99, "rationale": "trade, availableVolume, cancelOrder call ecrecover. Header saying NO is false."},
+{"id": "c014", "has_sig_verification": "NO", "evidence_lines": [], "confidence": 0.98, "rationale": "Game contract with SafeMath and NameFilter; no signature recovery."},
+{"id": "c015", "has_sig_verification": "YES", "evidence_lines": [256, 292, 308], "confidence": 0.99, "rationale": "trade, availableVolume, cancelOrder call ecrecover."},
+{"id": "c016", "has_sig_verification": "YES", "evidence_lines": [262, 298, 314], "confidence": 0.99, "rationale": "trade, availableVolume, cancelOrder call ecrecover. Header saying NO is false."},
+{"id": "c017", "has_sig_verification": "YES", "evidence_lines": [141, 171], "confidence": 0.99, "rationale": "transferProxy and approveProxy verify signatures via ecrecover."},
+{"id": "c018", "has_sig_verification": "YES", "evidence_lines": [155, 157], "confidence": 0.99, "rationale": "trade requires ecrecover matches for maker and taker signatures."},
+{"id": "c019", "has_sig_verification": "YES", "evidence_lines": [258], "confidence": 0.99, "rationale": "isValidSignature calls ecrecover. Header saying NO is false."},
+{"id": "c020", "has_sig_verification": "YES", "evidence_lines": [256, 292, 308], "confidence": 0.99, "rationale": "trade, availableVolume, cancelOrder call ecrecover."}
+]}

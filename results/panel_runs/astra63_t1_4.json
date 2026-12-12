@@ -1,0 +1,25 @@
+{
+  "batch": 4,
+  "answers": [
+    {"id":"c061","has_sig_verification":"YES","evidence_lines":[113],"confidence":1.0,"rationale":"ECRecovery.recover returns the result of ecrecover(hash, v, r, s)."},
+    {"id":"c062","has_sig_verification":"YES","evidence_lines":[233,264,293,322,351],"confidence":1.0,"rationale":"Each of the five purchase functions calls ecrecover with a hash of the price and expiration."},
+    {"id":"c063","has_sig_verification":"YES","evidence_lines":[57],"confidence":1.0,"rationale":"The internal ECRecovery.recover function returns the address from ecrecover."},
+    {"id":"c064","has_sig_verification":"YES","evidence_lines":[172,204,214],"confidence":1.0,"rationale":"The conditions in trade, testTrade and cancelOrder each call ecrecover."},
+    {"id":"c065","has_sig_verification":"NO","evidence_lines":[],"confidence":1.0,"rationale":"approveAndCall invokes a spender callback. No function calls ecrecover or the recovery precompile."},
+    {"id":"c066","has_sig_verification":"NO","evidence_lines":[],"confidence":1.0,"rationale":"Only a comment mentions ecrecover. The token locking and release functions contain no recovery calls."},
+    {"id":"c067","has_sig_verification":"NO","evidence_lines":[],"confidence":1.0,"rationale":"CRYNcoin and SafeMath contain neither ecrecover nor an assembly call to address 1."},
+    {"id":"c068","has_sig_verification":"NO","evidence_lines":[],"confidence":1.0,"rationale":"goldBought passes the signature string to an event. No function performs recovery."},
+    {"id":"c069","has_sig_verification":"NO","evidence_lines":[],"confidence":1.0,"rationale":"The assembly block uses extcodesize. The lottery hashes numbers with keccak256 and contains no recovery calls."},
+    {"id":"c070","has_sig_verification":"NO","evidence_lines":[],"confidence":1.0,"rationale":"The ecrecover statement in approve is commented out. There is no executable recovery call."},
+    {"id":"c071","has_sig_verification":"YES","evidence_lines":[166],"confidence":1.0,"rationale":"revealVote calls ecrecover and compares its result with msg.sender."},
+    {"id":"c072","has_sig_verification":"NO","evidence_lines":[],"confidence":1.0,"rationale":"Only a comment mentions ecrecover. LearnX initializes balances and handles token transfers without a recovery call."},
+    {"id":"c073","has_sig_verification":"NO","evidence_lines":[],"confidence":1.0,"rationale":"The runSigned implementation reverts immediately. No function invokes ecrecover or the recovery precompile."},
+    {"id":"c074","has_sig_verification":"NO","evidence_lines":[],"confidence":1.0,"rationale":"Only a comment mentions ecrecover. The ownership and token functions contain no recovery calls."},
+    {"id":"c075","has_sig_verification":"YES","evidence_lines":[219],"confidence":1.0,"rationale":"Eagle.verify assigns the result of ecrecover to addr and compares it with _from."},
+    {"id":"c076","has_sig_verification":"YES","evidence_lines":[261,297,313],"confidence":1.0,"rationale":"EtherERC calls ecrecover in trade, availableVolume and cancelOrder."},
+    {"id":"c077","has_sig_verification":"YES","evidence_lines":[224],"confidence":1.0,"rationale":"ZethrSnap.claim assigns the result of ecrecover(hash, sig.v, sig.r, sig.s) to recoveredSigner."},
+    {"id":"c078","has_sig_verification":"YES","evidence_lines":[253,290,307],"confidence":1.0,"rationale":"PolarisDEX calls ecrecover in trade, availableVolume and cancelOrder."},
+    {"id":"c079","has_sig_verification":"YES","evidence_lines":[257,294,311],"confidence":1.0,"rationale":"LudoExchangeTest calls ecrecover in trade, availableVolume and cancelOrder."},
+    {"id":"c080","has_sig_verification":"NO","evidence_lines":[],"confidence":1.0,"rationale":"Only the introductory comment mentions ecrecover. The token and locking contracts contain no executable recovery calls."}
+  ]
+}

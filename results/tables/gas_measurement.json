@@ -1,0 +1,46 @@
+{
+  "solc": "0.8.26+commit.8a97fa7a.Emscripten.clang",
+  "optimizer_runs": 200,
+  "hardfork": "shanghai",
+  "quorum": 2,
+  "gas": {
+    "deploy": {
+      "n": 1,
+      "mean": 650248,
+      "min": 650248,
+      "max": 650248
+    },
+    "deposit": {
+      "n": 6,
+      "mean": 43521,
+      "min": 43521,
+      "max": 43521
+    },
+    "propose": {
+      "n": 60,
+      "mean": 82607,
+      "min": 55800,
+      "max": 96008
+    },
+    "approve": {
+      "n": 40,
+      "mean": 64808,
+      "min": 56248,
+      "max": 73360
+    },
+    "commit": {
+      "n": 20,
+      "mean": 70982,
+      "min": 70961,
+      "max": 70985
+    },
+    "slash": {
+      "n": 20,
+      "mean": 41516,
+      "min": 41506,
+      "max": 41518
+    }
+  },
+  "per_task_gas_3proposers_2approvals_commit": 448419,
+  "note": "gasUsed from ganache 7.9.2 receipts; first-write vs warm-slot differences averaged over 20 tasks"
+}

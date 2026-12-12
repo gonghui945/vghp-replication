@@ -1,0 +1,177 @@
+{
+  "batch": 4,
+  "answers": [
+    {
+      "id": "c061",
+      "has_sig_verification": "YES",
+      "evidence_lines": [
+        113
+      ],
+      "confidence": 1,
+      "rationale": "ECRecovery.recover returns the result of ecrecover."
+    },
+    {
+      "id": "c062",
+      "has_sig_verification": "YES",
+      "evidence_lines": [
+        233,
+        264,
+        293,
+        322,
+        351
+      ],
+      "confidence": 1,
+      "rationale": "Each of the five purchase functions recovers a signer from the price and expiration hash."
+    },
+    {
+      "id": "c063",
+      "has_sig_verification": "YES",
+      "evidence_lines": [
+        57
+      ],
+      "confidence": 1,
+      "rationale": "The internal recover function returns ecrecover after checking the signature parameters."
+    },
+    {
+      "id": "c064",
+      "has_sig_verification": "YES",
+      "evidence_lines": [
+        172,
+        204,
+        214
+      ],
+      "confidence": 1,
+      "rationale": "Trade, trade testing, and cancellation each compare an ecrecover result to an address."
+    },
+    {
+      "id": "c065",
+      "has_sig_verification": "NO",
+      "evidence_lines": [],
+      "confidence": 1,
+      "rationale": "The low-level call invokes receiveApproval on the spender. Token transfers use balances and allowances."
+    },
+    {
+      "id": "c066",
+      "has_sig_verification": "NO",
+      "evidence_lines": [],
+      "confidence": 1,
+      "rationale": "The owner can lock and release tokens. The recovery reference appears only in a comment."
+    },
+    {
+      "id": "c067",
+      "has_sig_verification": "NO",
+      "evidence_lines": [],
+      "confidence": 1,
+      "rationale": "Ownership, balances, and allowances govern token operations. The crowdsale function toggles minting."
+    },
+    {
+      "id": "c068",
+      "has_sig_verification": "NO",
+      "evidence_lines": [],
+      "confidence": 1,
+      "rationale": "GoldBought logs the signature string. The functions authorize callers through the owners mapping."
+    },
+    {
+      "id": "c069",
+      "has_sig_verification": "NO",
+      "evidence_lines": [],
+      "confidence": 1,
+      "rationale": "The lottery uses keccak256 for ticket numbers and extcodesize to check callers. Neither performs key recovery."
+    },
+    {
+      "id": "c070",
+      "has_sig_verification": "NO",
+      "evidence_lines": [],
+      "confidence": 1,
+      "rationale": "The ecrecover expression is commented out inside approve. The executable statement writes an allowance."
+    },
+    {
+      "id": "c071",
+      "has_sig_verification": "YES",
+      "evidence_lines": [
+        166
+      ],
+      "confidence": 1,
+      "rationale": "revealVote calls ecrecover on the task and block hash and compares the returned address with msg.sender."
+    },
+    {
+      "id": "c072",
+      "has_sig_verification": "NO",
+      "evidence_lines": [],
+      "confidence": 1,
+      "rationale": "The constructor assigns ownership and balances. Token operations use the sender, balances, and allowances."
+    },
+    {
+      "id": "c073",
+      "has_sig_verification": "NO",
+      "evidence_lines": [],
+      "confidence": 1,
+      "rationale": "runSigned reverts, and setupCutie checks the operator against msg.sender. The source contains no recovery call."
+    },
+    {
+      "id": "c074",
+      "has_sig_verification": "NO",
+      "evidence_lines": [],
+      "confidence": 1,
+      "rationale": "Ownership transfer records a new owner. The token invokes a spender callback for approval."
+    },
+    {
+      "id": "c075",
+      "has_sig_verification": "YES",
+      "evidence_lines": [
+        219
+      ],
+      "confidence": 1,
+      "rationale": "verify recovers addr from the prefixed hash and unpacked signature before comparing it to _from."
+    },
+    {
+      "id": "c076",
+      "has_sig_verification": "YES",
+      "evidence_lines": [
+        261,
+        297,
+        313
+      ],
+      "confidence": 1,
+      "rationale": "trade, availableVolume, and cancelOrder call ecrecover on a prefixed order hash."
+    },
+    {
+      "id": "c077",
+      "has_sig_verification": "YES",
+      "evidence_lines": [
+        224
+      ],
+      "confidence": 1,
+      "rationale": "claim assigns the result of ecrecover to recoveredSigner and checks it against signer."
+    },
+    {
+      "id": "c078",
+      "has_sig_verification": "YES",
+      "evidence_lines": [
+        253,
+        290,
+        307
+      ],
+      "confidence": 1,
+      "rationale": "trade, availableVolume, and cancelOrder use ecrecover in their order checks."
+    },
+    {
+      "id": "c079",
+      "has_sig_verification": "YES",
+      "evidence_lines": [
+        257,
+        294,
+        311
+      ],
+      "confidence": 1,
+      "rationale": "The trade, volume, and cancellation checks call ecrecover with the prefixed order hash and signature components."
+    },
+    {
+      "id": "c080",
+      "has_sig_verification": "NO",
+      "evidence_lines": [],
+      "confidence": 1,
+      "rationale": "Transfers use allowances and balances. Locking and release use caller or time checks without key recovery."
+    }
+  ]
+}

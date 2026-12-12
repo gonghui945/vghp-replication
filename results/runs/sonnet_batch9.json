@@ -1,0 +1,22 @@
+{"agent": "sonnet", "batch": 9, "answers": [
+{"id": "c161", "has_sig_verification": "YES", "evidence_lines": [145], "confidence": 0.97, "rationale": "extractSignatureAddress returns ecrecover(payload, v, r, s) as executable code."},
+{"id": "c162", "has_sig_verification": "NO", "evidence_lines": [], "confidence": 0.97, "rationale": "Plain ERC20 token with no ecrecover or precompile call."},
+{"id": "c163", "has_sig_verification": "YES", "evidence_lines": [222, 282, 302], "confidence": 0.99, "rationale": "Exchange trade, availableVolume and cancelOrder call ecrecover on order hashes."},
+{"id": "c164", "has_sig_verification": "NO", "evidence_lines": [], "confidence": 0.98, "rationale": "Simple ERC20 token; no signature recovery code."},
+{"id": "c165", "has_sig_verification": "YES", "evidence_lines": [48], "confidence": 0.99, "rationale": "ECRecovery.recover library function calls ecrecover(hash, v, r, s)."},
+{"id": "c166", "has_sig_verification": "NO", "evidence_lines": [], "confidence": 0.97, "rationale": "ecrecover appears only in a comment; no executable recovery."},
+{"id": "c167", "has_sig_verification": "YES", "evidence_lines": [146, 229], "confidence": 0.99, "rationale": "makePayment and verifySigner call ecrecover and compare to SIGNER."},
+{"id": "c168", "has_sig_verification": "NO", "evidence_lines": [], "confidence": 0.98, "rationale": "ERC20 token with crowdsale; no ecrecover anywhere."},
+{"id": "c169", "has_sig_verification": "YES", "evidence_lines": [253], "confidence": 0.99, "rationale": "trade requires ecrecover(_hash, _vMaker, r, s) equals maker."},
+{"id": "c170", "has_sig_verification": "NO", "evidence_lines": [], "confidence": 0.98, "rationale": "ERC20-style token with no signature recovery code."},
+{"id": "c171", "has_sig_verification": "YES", "evidence_lines": [198, 236, 252], "confidence": 0.99, "rationale": "trade, availableVolume and cancelOrder call ecrecover on signed order hash."},
+{"id": "c172", "has_sig_verification": "NO", "evidence_lines": [], "confidence": 0.98, "rationale": "Lottery contract; no ecrecover usage."},
+{"id": "c173", "has_sig_verification": "YES", "evidence_lines": [230], "confidence": 0.97, "rationale": "availableVolume contains executable ecrecover call (the audit comment does not remove it)."},
+{"id": "c174", "has_sig_verification": "NO", "evidence_lines": [], "confidence": 0.98, "rationale": "Burnable ERC20 token; no ecrecover."},
+{"id": "c175", "has_sig_verification": "YES", "evidence_lines": [256, 292, 308], "confidence": 0.99, "rationale": "trade, availableVolume and cancelOrder use ecrecover with sha3 prefixed hash."},
+{"id": "c176", "has_sig_verification": "NO", "evidence_lines": [], "confidence": 0.98, "rationale": "ecrecover only in a comment in transferFrom; no executable call."},
+{"id": "c177", "has_sig_verification": "YES", "evidence_lines": [142, 171, 180], "confidence": 0.99, "rationale": "trade, testTrade and cancelOrder call ecrecover to verify the order signer."},
+{"id": "c178", "has_sig_verification": "YES", "evidence_lines": [177], "confidence": 0.99, "rationale": "placeBet requires secretSigner == ecrecover(prefixedHash, 28, r, s)."},
+{"id": "c179", "has_sig_verification": "NO", "evidence_lines": [], "confidence": 0.98, "rationale": "ecrecover only in a comment; crowdsale has no executable recovery."},
+{"id": "c180", "has_sig_verification": "NO", "evidence_lines": [], "confidence": 0.98, "rationale": "ecrecover only in a comment; betting contract has no executable recovery."}
+]}

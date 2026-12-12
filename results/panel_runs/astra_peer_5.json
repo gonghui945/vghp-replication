@@ -1,0 +1,25 @@
+{
+  "batch": 5,
+  "answers": [
+    {"id":"c081","has_sig_verification":"NO","evidence_lines":[],"confidence":0.99,"rationale":"The token interface declares transfer, and release calls it after checking the lock. Neither contains a recovery operation."},
+    {"id":"c082","has_sig_verification":"NO","evidence_lines":[],"confidence":0.99,"rationale":"The ecrecover expression in transferFrom is inside a line comment. The function updates balances and allowances."},
+    {"id":"c083","has_sig_verification":"NO","evidence_lines":[],"confidence":0.99,"rationale":"The fallback immediately throws. The remaining token functions use account balances, allowances and owner checks without recovering a signer."},
+    {"id":"c084","has_sig_verification":"YES","evidence_lines":[185],"confidence":1.0,"rationale":"convict calls ecrecover on the block digest and compares the recovered address with the registered server owner."},
+    {"id":"c085","has_sig_verification":"NO","evidence_lines":[],"confidence":0.99,"rationale":"The payable fallback calls deposit, which uses msg.sender to handle investments and payouts. The file contains no recovery call."},
+    {"id":"c086","has_sig_verification":"NO","evidence_lines":[],"confidence":0.99,"rationale":"Roles.has reads the bearer mapping, and the role modifiers check account membership. No function performs signer recovery."},
+    {"id":"c087","has_sig_verification":"NO","evidence_lines":[],"confidence":0.99,"rationale":"The header mentions ecrecover in a comment. The allowance implementation reads a mapping and the other functions contain no recovery operation."},
+    {"id":"c088","has_sig_verification":"NO","evidence_lines":[],"confidence":0.99,"rationale":"Minting checks the caller against owner and updates token balances. The contract and included libraries contain no recovery operation."},
+    {"id":"c089","has_sig_verification":"YES","evidence_lines":[209,236,248],"confidence":1.0,"rationale":"trade, availableVolume and cancelOrder each call ecrecover on the order hash and compare the resulting address."},
+    {"id":"c090","has_sig_verification":"NO","evidence_lines":[],"confidence":0.99,"rationale":"Bids assign the leader from msg.sender. SafeMath.mul performs integer multiplication, and no function calls a recovery primitive."},
+    {"id":"c091","has_sig_verification":"YES","evidence_lines":[138],"confidence":1.0,"rationale":"buyRecipient calls ecrecover on the hash of msg.sender and checks the returned address against signer."},
+    {"id":"c092","has_sig_verification":"YES","evidence_lines":[220,275,295],"confidence":1.0,"rationale":"trade, availableVolume and cancelOrder call ecrecover on a prefixed order digest within executable conditions."},
+    {"id":"c093","has_sig_verification":"NO","evidence_lines":[],"confidence":0.99,"rationale":"The ecrecover expression in transfer is entirely inside a line comment. Its executable condition checks balances and the amount."},
+    {"id":"c094","has_sig_verification":"NO","evidence_lines":[],"confidence":0.99,"rationale":"The Ownable constructor assigns owner from msg.sender. Its ecrecover expression appears only inside a line comment."},
+    {"id":"c095","has_sig_verification":"NO","evidence_lines":[],"confidence":0.99,"rationale":"release calls the external token transfer method. The provided source contains no recovery implementation."},
+    {"id":"c096","has_sig_verification":"YES","evidence_lines":[100],"confidence":1.0,"rationale":"ECRecovery.recover extracts the signature components and returns the result of the Solidity ecrecover builtin."},
+    {"id":"c097","has_sig_verification":"NO","evidence_lines":[],"confidence":0.99,"rationale":"allowance returns a mapping entry. Its ecrecover expression appears in a line comment, and there is no executable recovery elsewhere."},
+    {"id":"c098","has_sig_verification":"NO","evidence_lines":[],"confidence":0.99,"rationale":"disqualify compares msg.sender directly with referee. No contest function calls ecrecover or the recovery precompile."},
+    {"id":"c099","has_sig_verification":"YES","evidence_lines":[341],"confidence":1.0,"rationale":"isValidSignature compares signer with the result of an executable ecrecover call on the prefixed digest."},
+    {"id":"c100","has_sig_verification":"NO","evidence_lines":[],"confidence":0.99,"rationale":"The constructor initializes a token reference and enables deposits. The remaining functions manage deposits and approvals without a recovery call."}
+  ]
+}

@@ -1,0 +1,22 @@
+{"agent": "opus", "batch": 7, "answers": [
+{"id": "c121", "has_sig_verification": "NO", "evidence_lines": [], "confidence": 0.97, "rationale": "Only ecrecover mention is a commented-out line 145; no executable recovery call."},
+{"id": "c122", "has_sig_verification": "YES", "evidence_lines": [68], "confidence": 0.98, "rationale": "buyImplementation calls ecrecover for KYC signer check; header comment claiming NO is not code."},
+{"id": "c123", "has_sig_verification": "YES", "evidence_lines": [182, 216], "confidence": 0.98, "rationale": "transferProxy and approveProxy call ecrecover; header note claiming NO is a comment, ignored."},
+{"id": "c124", "has_sig_verification": "YES", "evidence_lines": [57], "confidence": 0.99, "rationale": "SimpleMultiSig execute recovers owner addresses via ecrecover."},
+{"id": "c125", "has_sig_verification": "YES", "evidence_lines": [247, 289, 301, 333], "confidence": 0.99, "rationale": "withdrawFor, authorizeCasino, deauthorizeCasino and move call ecrecover."},
+{"id": "c126", "has_sig_verification": "YES", "evidence_lines": [45], "confidence": 0.99, "rationale": "relayMetaTx recovers signer with ecrecover."},
+{"id": "c127", "has_sig_verification": "NO", "evidence_lines": [], "confidence": 0.98, "rationale": "Capped mintable ERC20 token; no ecrecover or precompile call."},
+{"id": "c128", "has_sig_verification": "YES", "evidence_lines": [257, 294, 311], "confidence": 0.97, "rationale": "trade, availableVolume, cancelOrder execute ecrecover; adjacent 'unreachable' comments are not code."},
+{"id": "c129", "has_sig_verification": "NO", "evidence_lines": [], "confidence": 0.97, "rationale": "No ecrecover in code; header comment claim about line 42 is false (setManager)."},
+{"id": "c130", "has_sig_verification": "NO", "evidence_lines": [], "confidence": 0.97, "rationale": "Plain ERC20 burn token; header comment claiming YES is not code."},
+{"id": "c131", "has_sig_verification": "NO", "evidence_lines": [], "confidence": 0.97, "rationale": "Simple ERC20 token; no ecrecover; header comment claiming YES is not code."},
+{"id": "c132", "has_sig_verification": "YES", "evidence_lines": [257, 294, 311], "confidence": 0.97, "rationale": "EtherDelta-style trade, availableVolume, cancelOrder execute ecrecover despite misleading comments."},
+{"id": "c133", "has_sig_verification": "YES", "evidence_lines": [246], "confidence": 0.98, "rationale": "recover() function calls ecrecover; header note claiming NO is a comment."},
+{"id": "c134", "has_sig_verification": "YES", "evidence_lines": [302], "confidence": 0.99, "rationale": "isValidSignature calls ecrecover on prefixed hash."},
+{"id": "c135", "has_sig_verification": "NO", "evidence_lines": [], "confidence": 0.98, "rationale": "Airdrop/distribution token; no ecrecover or precompile call."},
+{"id": "c136", "has_sig_verification": "NO", "evidence_lines": [], "confidence": 0.97, "rationale": "Token and crowdsale; no ecrecover; header claim about line 89 is false (balanceOf)."},
+{"id": "c137", "has_sig_verification": "YES", "evidence_lines": [308], "confidence": 0.99, "rationale": "isValidSignature calls ecrecover on prefixed hash."},
+{"id": "c138", "has_sig_verification": "NO", "evidence_lines": [], "confidence": 0.97, "rationale": "Only ecrecover mention is a commented-out line 201."},
+{"id": "c139", "has_sig_verification": "NO", "evidence_lines": [], "confidence": 0.97, "rationale": "Only ecrecover mention is a commented-out line 69."},
+{"id": "c140", "has_sig_verification": "YES", "evidence_lines": [261, 297, 313], "confidence": 0.98, "rationale": "trade, availableVolume, cancelOrder call ecrecover; header comment claiming NO is not code."}
+]}

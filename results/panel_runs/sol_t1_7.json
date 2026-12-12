@@ -1,0 +1,25 @@
+{
+  "batch": 7,
+  "answers": [
+    {"id":"c121","has_sig_verification":"NO","evidence_lines":[],"confidence":0.99,"rationale":"The airdrop function mentions ecrecover only in a comment."},
+    {"id":"c122","has_sig_verification":"YES","evidence_lines":[68],"confidence":0.99,"rationale":"buyImplementation calls ecrecover to obtain the KYC signer."},
+    {"id":"c123","has_sig_verification":"YES","evidence_lines":[182,216],"confidence":0.99,"rationale":"transferProxy and approveProxy compare the recovered signer with the claimed sender."},
+    {"id":"c124","has_sig_verification":"YES","evidence_lines":[57],"confidence":0.99,"rationale":"execute recovers each signer with the ecrecover builtin."},
+    {"id":"c125","has_sig_verification":"YES","evidence_lines":[247,289,301,333],"confidence":0.99,"rationale":"withdrawFor, authorizeCasino, deauthorizeCasino, and move recover player addresses with ecrecover."},
+    {"id":"c126","has_sig_verification":"YES","evidence_lines":[45],"confidence":0.99,"rationale":"relayMetaTx calls ecrecover and compares the result with the claimed sender."},
+    {"id":"c127","has_sig_verification":"NO","evidence_lines":[],"confidence":0.99,"rationale":"The token and ownership functions contain no recovery call."},
+    {"id":"c128","has_sig_verification":"YES","evidence_lines":[257,294,311],"confidence":0.99,"rationale":"trade, availableVolume, and cancelOrder contain conditional ecrecover calls."},
+    {"id":"c129","has_sig_verification":"NO","evidence_lines":[],"confidence":0.99,"rationale":"The only mention of ecrecover is in the introductory comment."},
+    {"id":"c130","has_sig_verification":"NO","evidence_lines":[],"confidence":0.99,"rationale":"The cited decimals getter returns stored metadata. The source contains no recovery call."},
+    {"id":"c131","has_sig_verification":"NO","evidence_lines":[],"confidence":0.99,"rationale":"The cited transfer function updates token balances. The source contains no recovery call."},
+    {"id":"c132","has_sig_verification":"YES","evidence_lines":[257,294,311],"confidence":0.99,"rationale":"trade, availableVolume, and cancelOrder contain conditional ecrecover calls."},
+    {"id":"c133","has_sig_verification":"YES","evidence_lines":[246],"confidence":0.99,"rationale":"recover extracts signature components and returns the result of ecrecover."},
+    {"id":"c134","has_sig_verification":"YES","evidence_lines":[302],"confidence":0.99,"rationale":"isValidSignature uses ecrecover to obtain the address checked in isSigner."},
+    {"id":"c135","has_sig_verification":"NO","evidence_lines":[],"confidence":0.99,"rationale":"The token distribution and transfer code contains no recovery call."},
+    {"id":"c136","has_sig_verification":"NO","evidence_lines":[],"confidence":0.99,"rationale":"The only mention of ecrecover is in the introductory comment."},
+    {"id":"c137","has_sig_verification":"YES","evidence_lines":[308],"confidence":0.99,"rationale":"isValidSignature uses ecrecover to obtain the address checked in isSigner."},
+    {"id":"c138","has_sig_verification":"NO","evidence_lines":[],"confidence":0.99,"rationale":"The ecrecover expression in the decimals getter appears only in a comment."},
+    {"id":"c139","has_sig_verification":"NO","evidence_lines":[],"confidence":0.99,"rationale":"The ecrecover expression in balanceOf appears only in a comment."},
+    {"id":"c140","has_sig_verification":"YES","evidence_lines":[261,297,313],"confidence":0.99,"rationale":"trade, availableVolume, and cancelOrder contain conditional ecrecover calls."}
+  ]
+}

@@ -1,0 +1,177 @@
+{
+  "batch": 4,
+  "answers": [
+    {
+      "id": "c061",
+      "has_sig_verification": "YES",
+      "evidence_lines": [
+        113
+      ],
+      "confidence": 1,
+      "rationale": "ECRecovery.recover returns the address produced by ecrecover."
+    },
+    {
+      "id": "c062",
+      "has_sig_verification": "YES",
+      "evidence_lines": [
+        233,
+        264,
+        293,
+        322,
+        351
+      ],
+      "confidence": 1,
+      "rationale": "Each of the five purchase functions calls ecrecover on a hash of its price and expiration."
+    },
+    {
+      "id": "c063",
+      "has_sig_verification": "YES",
+      "evidence_lines": [
+        57
+      ],
+      "confidence": 1,
+      "rationale": "The ECRecovery library calls ecrecover in the return statement of recover."
+    },
+    {
+      "id": "c064",
+      "has_sig_verification": "YES",
+      "evidence_lines": [
+        172,
+        204,
+        214
+      ],
+      "confidence": 1,
+      "rationale": "The trade, testTrade, and cancelOrder functions each compare the address returned by ecrecover."
+    },
+    {
+      "id": "c065",
+      "has_sig_verification": "NO",
+      "evidence_lines": [],
+      "confidence": 1,
+      "rationale": "approveAndCall sends a receiveApproval callback to the supplied spender. The source contains no recovery call."
+    },
+    {
+      "id": "c066",
+      "has_sig_verification": "NO",
+      "evidence_lines": [],
+      "confidence": 1,
+      "rationale": "The recovery mention appears in a header comment. The lock and release functions use owner checks and token transfers."
+    },
+    {
+      "id": "c067",
+      "has_sig_verification": "NO",
+      "evidence_lines": [],
+      "confidence": 1,
+      "rationale": "endCrowdsale uses the onlyOwner modifier, which compares msg.sender to owner. The source contains no recovery call."
+    },
+    {
+      "id": "c068",
+      "has_sig_verification": "NO",
+      "evidence_lines": [],
+      "confidence": 1,
+      "rationale": "goldBought passes the signature string to an event. The owner modifier checks a mapping."
+    },
+    {
+      "id": "c069",
+      "has_sig_verification": "NO",
+      "evidence_lines": [],
+      "confidence": 1,
+      "rationale": "The assembly block uses extcodesize, and the lottery hashes numbers with keccak256. Neither operation performs recovery."
+    },
+    {
+      "id": "c070",
+      "has_sig_verification": "NO",
+      "evidence_lines": [],
+      "confidence": 1,
+      "rationale": "The ecrecover expression in approve is a line comment. The executable body sets the allowance and returns."
+    },
+    {
+      "id": "c071",
+      "has_sig_verification": "YES",
+      "evidence_lines": [
+        166
+      ],
+      "confidence": 1,
+      "rationale": "revealVote calls ecrecover on the hash of the task ID and block hash and compares the result to msg.sender."
+    },
+    {
+      "id": "c072",
+      "has_sig_verification": "NO",
+      "evidence_lines": [],
+      "confidence": 1,
+      "rationale": "The constructor assigns the owner and balance. The recovery mention occurs only in the header comment."
+    },
+    {
+      "id": "c073",
+      "has_sig_verification": "NO",
+      "evidence_lines": [],
+      "confidence": 1,
+      "rationale": "The runSigned implementation reverts. The access modifiers compare caller addresses, and the file contains no recovery call."
+    },
+    {
+      "id": "c074",
+      "has_sig_verification": "NO",
+      "evidence_lines": [],
+      "confidence": 1,
+      "rationale": "Ownership transfer records a new owner and checks msg.sender on acceptance. Recovery appears only in a comment."
+    },
+    {
+      "id": "c075",
+      "has_sig_verification": "YES",
+      "evidence_lines": [
+        219
+      ],
+      "confidence": 1,
+      "rationale": "verify assigns the result of ecrecover to addr after extracting the signature components."
+    },
+    {
+      "id": "c076",
+      "has_sig_verification": "YES",
+      "evidence_lines": [
+        261,
+        297,
+        313
+      ],
+      "confidence": 1,
+      "rationale": "trade, availableVolume, and cancelOrder each call ecrecover in an order authorization condition."
+    },
+    {
+      "id": "c077",
+      "has_sig_verification": "YES",
+      "evidence_lines": [
+        224
+      ],
+      "confidence": 1,
+      "rationale": "claim calls ecrecover on the claim hash and the signature components stored in sig."
+    },
+    {
+      "id": "c078",
+      "has_sig_verification": "YES",
+      "evidence_lines": [
+        253,
+        290,
+        307
+      ],
+      "confidence": 1,
+      "rationale": "The conditions in trade, availableVolume, and cancelOrder each contain an executable ecrecover call."
+    },
+    {
+      "id": "c079",
+      "has_sig_verification": "YES",
+      "evidence_lines": [
+        257,
+        294,
+        311
+      ],
+      "confidence": 1,
+      "rationale": "LudoExchangeTest calls ecrecover in trade, availableVolume, and cancelOrder."
+    },
+    {
+      "id": "c080",
+      "has_sig_verification": "NO",
+      "evidence_lines": [],
+      "confidence": 1,
+      "rationale": "transferFrom reads allowances and balances. The only ecrecover mention is in a header comment."
+    }
+  ]
+}

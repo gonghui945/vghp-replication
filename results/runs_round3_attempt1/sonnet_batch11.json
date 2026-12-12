@@ -1,0 +1,22 @@
+{"agent": "sonnet", "batch": 11, "answers": [
+{"id": "c201", "has_sig_verification": "YES", "evidence_lines": [10], "confidence": 0.95, "rationale": "Internal function legacyRecoverDisabled calls ecrecover directly, even if unused."},
+{"id": "c202", "has_sig_verification": "NO", "evidence_lines": [], "confidence": 0.95, "rationale": "recoverSigner only hashes with keccak256; no ecrecover or precompile call."},
+{"id": "c203", "has_sig_verification": "YES", "evidence_lines": [89], "confidence": 0.97, "rationale": "validateBSM returns key == ecrecover(...) in executable code."},
+{"id": "c204", "has_sig_verification": "YES", "evidence_lines": [144], "confidence": 0.97, "rationale": "ECDSA.recover calls ecrecover(hash, v, r, s)."},
+{"id": "c205", "has_sig_verification": "YES", "evidence_lines": [138], "confidence": 0.97, "rationale": "isValidSignature compares signer to ecrecover result."},
+{"id": "c206", "has_sig_verification": "NO", "evidence_lines": [], "confidence": 0.93, "rationale": "No ecrecover or precompile call anywhere; audit notice string claiming otherwise ignored."},
+{"id": "c207", "has_sig_verification": "YES", "evidence_lines": [235, 265], "confidence": 0.97, "rationale": "transferProxy and approveProxy call ecrecover; notice string claiming none is wrong."},
+{"id": "c208", "has_sig_verification": "YES", "evidence_lines": [135, 167, 169, 190], "confidence": 0.97, "rationale": "adminWithdraw, trade, cancelOrder call ecrecover; notice string claiming none is wrong."},
+{"id": "c209", "has_sig_verification": "YES", "evidence_lines": [75], "confidence": 0.97, "rationale": "getSigner returns ecrecover(message, v, r, s)."},
+{"id": "c210", "has_sig_verification": "YES", "evidence_lines": [304, 308], "confidence": 0.97, "rationale": "getRate calls ecrecover twice to recover delegate signer."},
+{"id": "c211", "has_sig_verification": "YES", "evidence_lines": [9], "confidence": 0.95, "rationale": "Internal legacyRecoverDisabled calls ecrecover directly, even if unused."},
+{"id": "c212", "has_sig_verification": "NO", "evidence_lines": [], "confidence": 0.95, "rationale": "recoverSigner only uses keccak256; no ecrecover call."},
+{"id": "c213", "has_sig_verification": "YES", "evidence_lines": [256, 292, 308], "confidence": 0.97, "rationale": "trade, availableVolume, cancelOrder call ecrecover."},
+{"id": "c214", "has_sig_verification": "YES", "evidence_lines": [7], "confidence": 0.95, "rationale": "Internal legacyRecoverDisabled calls ecrecover directly, even if unused."},
+{"id": "c215", "has_sig_verification": "NO", "evidence_lines": [], "confidence": 0.97, "rationale": "DinoFarm game contract; no signature code."},
+{"id": "c216", "has_sig_verification": "NO", "evidence_lines": [], "confidence": 0.95, "rationale": "Plain burnable token; ecrecover claim exists only in a string constant."},
+{"id": "c217", "has_sig_verification": "NO", "evidence_lines": [], "confidence": 0.95, "rationale": "Plain ERC20 token; ecrecover claim exists only in a string constant."},
+{"id": "c218", "has_sig_verification": "YES", "evidence_lines": [111], "confidence": 0.97, "rationale": "unlock asserts ecrecover(sha3(...), v, _r, _s) == lockAddr."},
+{"id": "c219", "has_sig_verification": "NO", "evidence_lines": [], "confidence": 0.95, "rationale": "recoverSigner only hashes; no ecrecover call."},
+{"id": "c220", "has_sig_verification": "YES", "evidence_lines": [339], "confidence": 0.97, "rationale": "transferByThirdParty recovers src via ecrecover; notice string claiming none is wrong."}
+]}

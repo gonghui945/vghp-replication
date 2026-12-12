@@ -1,0 +1,22 @@
+{"agent": "opus", "batch": 6, "answers": [
+{"id": "c101", "has_sig_verification": "YES", "evidence_lines": [234], "confidence": 0.97, "rationale": "buyRecipient calls ecrecover(hash,v,r,s) in live code; the later comment block (322-345) only hides changeFounder."},
+{"id": "c102", "has_sig_verification": "YES", "evidence_lines": [161, 251], "confidence": 0.98, "rationale": "expire and orderMatch call ecrecover in executable code; AUDIT NOTE comments do not change source semantics."},
+{"id": "c103", "has_sig_verification": "NO", "evidence_lines": [], "confidence": 0.98, "rationale": "Simple token with Distribute loop; no ecrecover or precompile call anywhere."},
+{"id": "c104", "has_sig_verification": "NO", "evidence_lines": [], "confidence": 0.97, "rationale": "Only ecrecover mention at line 155 is a // comment; no executable recovery."},
+{"id": "c105", "has_sig_verification": "NO", "evidence_lines": [], "confidence": 0.97, "rationale": "ecrecover at line 69 is commented out; no executable recovery."},
+{"id": "c106", "has_sig_verification": "NO", "evidence_lines": [], "confidence": 0.97, "rationale": "Standard token; line 63 is plain transferFrom; ecrecover appears only in header comment."},
+{"id": "c107", "has_sig_verification": "YES", "evidence_lines": [118], "confidence": 0.96, "rationale": "recoverSigner returns ecrecover(message,v,r,s), used by claimPayment; header note is just a comment."},
+{"id": "c108", "has_sig_verification": "NO", "evidence_lines": [], "confidence": 0.97, "rationale": "doAirdrop at 147 has no signature logic; ecrecover only in header comment."},
+{"id": "c109", "has_sig_verification": "NO", "evidence_lines": [], "confidence": 0.97, "rationale": "Line 72 is an interface approve declaration; no ecrecover in code."},
+{"id": "c110", "has_sig_verification": "YES", "evidence_lines": [261, 297, 313], "confidence": 0.98, "rationale": "EtherDelta-style trade, availableVolume, cancelOrder call ecrecover; embedded 'quorum record' is a comment, not evidence."},
+{"id": "c111", "has_sig_verification": "YES", "evidence_lines": [363, 370], "confidence": 0.98, "rationale": "validateOrder and cancelOrder require ecrecover(...)==owner/sender; embedded 'quorum record' is only a comment."},
+{"id": "c112", "has_sig_verification": "NO", "evidence_lines": [], "confidence": 0.97, "rationale": "BokkyPooBah token; approveAndCall calls external receiveApproval; no ecrecover in file."},
+{"id": "c113", "has_sig_verification": "YES", "evidence_lines": [176], "confidence": 0.95, "rationale": "placeBet executes ecrecover(prefixedHash, 28, r, s); hardcoded v still performs recovery."},
+{"id": "c114", "has_sig_verification": "NO", "evidence_lines": [], "confidence": 0.97, "rationale": "ERC721 purchase uses msg.value pricing only; no ecrecover in file."},
+{"id": "c115", "has_sig_verification": "NO", "evidence_lines": [], "confidence": 0.97, "rationale": "getTokens is a plain ETH purchase; no ecrecover anywhere."},
+{"id": "c116", "has_sig_verification": "YES", "evidence_lines": [220, 256, 272], "confidence": 0.98, "rationale": "trade, availableVolume, cancelOrder call ecrecover in live code; only fee logic is commented out."},
+{"id": "c117", "has_sig_verification": "NO", "evidence_lines": [], "confidence": 0.97, "rationale": "Line 75 is balanceOf; ecrecover only in header comment."},
+{"id": "c118", "has_sig_verification": "NO", "evidence_lines": [], "confidence": 0.97, "rationale": "Line 121 is an interface declaration; no ecrecover in code."},
+{"id": "c119", "has_sig_verification": "NO", "evidence_lines": [], "confidence": 0.97, "rationale": "Line 88 is onlyOwner transferOwnership; no ecrecover in code."},
+{"id": "c120", "has_sig_verification": "NO", "evidence_lines": [], "confidence": 0.97, "rationale": "PausableToken.transfer just calls super; no ecrecover anywhere."}
+]}

@@ -1,0 +1,25 @@
+{
+  "batch": 3,
+  "answers": [
+    {"id":"c041","has_sig_verification":"NO","evidence_lines":[],"confidence":1.0,"rationale":"The vesting contract uses caller checks and token transfers. The file contains no recovery call."},
+    {"id":"c042","has_sig_verification":"YES","evidence_lines":[93],"confidence":1.0,"rationale":"The purchase function calls ecrecover on the receipt digest and compares the result to the signer."},
+    {"id":"c043","has_sig_verification":"YES","evidence_lines":[178,209,218],"confidence":1.0,"rationale":"Trade, trade testing, and order cancellation call ecrecover on prefixed order hashes."},
+    {"id":"c044","has_sig_verification":"YES","evidence_lines":[209],"confidence":1.0,"rationale":"The verifyString function returns the result of ecrecover."},
+    {"id":"c045","has_sig_verification":"YES","evidence_lines":[67],"confidence":1.0,"rationale":"The trade function invokes ecrecover and compares the recovered address with the signer."},
+    {"id":"c046","has_sig_verification":"NO","evidence_lines":[],"confidence":1.0,"rationale":"The source implements token transfers and purchases without a recovery call."},
+    {"id":"c047","has_sig_verification":"NO","evidence_lines":[],"confidence":1.0,"rationale":"The source covers token operations, locking, and ownership without a recovery call."},
+    {"id":"c048","has_sig_verification":"YES","evidence_lines":[271,315],"confidence":1.0,"rationale":"The selfDestruct and airdrop functions use ecrecover and compare the recovered address to the owner."},
+    {"id":"c049","has_sig_verification":"NO","evidence_lines":[],"confidence":1.0,"rationale":"The low-level call targets the approval recipient. The file contains no builtin or assembly recovery call."},
+    {"id":"c050","has_sig_verification":"NO","evidence_lines":[],"confidence":1.0,"rationale":"The registry delegates recovery to an external recoverSigner interface. This file implements neither the builtin call nor the precompile call."},
+    {"id":"c051","has_sig_verification":"NO","evidence_lines":[],"confidence":1.0,"rationale":"The Uniswap interfaces and payment helpers contain no builtin or assembly recovery call."},
+    {"id":"c052","has_sig_verification":"NO","evidence_lines":[],"confidence":1.0,"rationale":"The token uses allowances and balances. The file contains no recovery call."},
+    {"id":"c053","has_sig_verification":"NO","evidence_lines":[],"confidence":1.0,"rationale":"The token implements ownership, transfer, mint, and burn operations without a recovery call."},
+    {"id":"c054","has_sig_verification":"YES","evidence_lines":[130,160,176],"confidence":1.0,"rationale":"Trade, available-volume calculation, and cancellation each call ecrecover on a prefixed order hash."},
+    {"id":"c055","has_sig_verification":"NO","evidence_lines":[],"confidence":1.0,"rationale":"The token implements transfers and allowances without a recovery call."},
+    {"id":"c056","has_sig_verification":"NO","evidence_lines":[],"confidence":1.0,"rationale":"Both assembly blocks read code size using extcodesize. The file contains no recovery call."},
+    {"id":"c057","has_sig_verification":"NO","evidence_lines":[],"confidence":1.0,"rationale":"The assembly loads an address from bytes. The deposit, referral, and withdrawal logic contains no recovery call."},
+    {"id":"c058","has_sig_verification":"YES","evidence_lines":[341,362,378],"confidence":1.0,"rationale":"Trade, cancellation, and available-volume calculation call ecrecover on prefixed order hashes."},
+    {"id":"c059","has_sig_verification":"YES","evidence_lines":[71],"confidence":1.0,"rationale":"The mintUsingSignature function calls ecrecover and checks the result against mintSigner."},
+    {"id":"c060","has_sig_verification":"YES","evidence_lines":[334],"confidence":1.0,"rationale":"The private _checkHash function calls ecrecover and compares the result with the maker address."}
+  ]
+}

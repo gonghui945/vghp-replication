@@ -1,0 +1,25 @@
+{
+  "batch": 1,
+  "answers": [
+    {"id":"t2_01","answer":"PATH","path_lines":[170,230,289,305],"entry_function":"sendMultiSig","confidence":0.99,"rationale":"Legacy Solidity defaults sendMultiSig to public. It calls verifyMultiSig, which calls recoverAddressFromSignature and reaches ecrecover."},
+    {"id":"t2_02","answer":"PATH","path_lines":[167,92,83,57,31,50],"entry_function":"changeAllCosigners","confidence":0.99,"rationale":"changeAllCosigners calls checkSignatures, then ecverify, ecrecovery, and safer_ecrecover. The last function calls precompile address 1 in assembly."},
+    {"id":"t2_03","answer":"PATH","path_lines":[455,304,338],"entry_function":"transferPreSigned","confidence":0.99,"rationale":"The public transferPreSigned calls ECRecovery.recover, which invokes ecrecover."},
+    {"id":"t2_04","answer":"PATH","path_lines":[20,40,61],"entry_function":"claim","confidence":0.99,"rationale":"The public claim calls ecrecovery to obtain the address for its Signer event. The helper invokes ecrecover."},
+    {"id":"t2_05","answer":"PATH","path_lines":[374,322,334],"entry_function":"convertForPrioritized","confidence":0.99,"rationale":"The public convertForPrioritized calls verifyTrustedSender on its signature branch. That helper invokes ecrecover."},
+    {"id":"t2_06","answer":"PATH","path_lines":[12,56,67],"entry_function":"claimPayment","confidence":0.99,"rationale":"The public claimPayment calls recoverSigner, which splits the signature and invokes ecrecover."},
+    {"id":"t2_07","answer":"PATH","path_lines":[165,153,10,36],"entry_function":"withdraw","confidence":0.99,"rationale":"withdraw applies onlyValidSignatureOnce. Its hash.recover member call resolves to ECRecovery.recover, which invokes ecrecover."},
+    {"id":"t2_08","answer":"PATH","path_lines":[205,22,31,57],"entry_function":"update","confidence":0.99,"rationale":"update invokes ECRecovery.personalRecover through a bytes32 member call. personalRecover calls recover, which invokes ecrecover."},
+    {"id":"t2_09","answer":"PATH","path_lines":[64,48,49],"entry_function":"redeemBounty","confidence":0.99,"rationale":"The public redeemBounty applies isValidMessage, which invokes ecrecover in its signature check."},
+    {"id":"t2_10","answer":"PATH","path_lines":[104,86,95],"entry_function":"addAudit","confidence":0.99,"rationale":"MonteLabsMS.addAudit calls addAuditOrEvidence. That helper invokes ecrecover."},
+    {"id":"t2_11","answer":"PATH","path_lines":[108,90,99],"entry_function":"addAudit","confidence":0.99,"rationale":"MonteLabsMS.addAudit calls addAuditOrEvidence. That helper invokes ecrecover."},
+    {"id":"t2_12","answer":"PATH","path_lines":[259,264,269],"entry_function":"isSigned","confidence":0.99,"rationale":"The public isSigned evaluates _isSigned first, and _isSigned calls ecrecover."},
+    {"id":"t2_13","answer":"PATH","path_lines":[159,193,243,271],"entry_function":"acceptInvite","confidence":0.99,"rationale":"The public acceptInvite calls recoverSigner, which invokes the ECRecovery.recover library function containing ecrecover."},
+    {"id":"t2_14","answer":"PATH","path_lines":[367,377,315,341],"entry_function":"payAltCoin","confidence":0.99,"rationale":"payAltCoin calls verifyDeal. Its bytes32 member call resolves to ECRecovery.recover, which invokes ecrecover."},
+    {"id":"t2_15","answer":"PATH","path_lines":[394,342,354],"entry_function":"convertForPrioritized","confidence":0.99,"rationale":"The public convertForPrioritized calls verifyTrustedSender on its signature branch. That helper invokes ecrecover."},
+    {"id":"t2_16","answer":"PATH","path_lines":[279,43,53],"entry_function":"withdraw","confidence":0.99,"rationale":"MainBridge.withdraw calls Helpers.hasEnoughValidSignatures, whose signature loop invokes ecrecover."},
+    {"id":"t2_17","answer":"PATH","path_lines":[287,409,125,159],"entry_function":"delegatedTransfer","confidence":0.99,"rationale":"delegatedTransfer calls _checkHashAndTransferExecutorFee, which invokes ECRecovery.recover. The library function calls ecrecover."},
+    {"id":"t2_18","answer":"PATH","path_lines":[439,457,375,388],"entry_function":"execTransaction","confidence":0.99,"rationale":"execTransaction calls checkHash, which invokes inherited SignatureDecoder.recoverKey in its signature loop. recoverKey calls ecrecover."},
+    {"id":"t2_19","answer":"PATH","path_lines":[287,409,125,159],"entry_function":"delegatedTransfer","confidence":0.99,"rationale":"delegatedTransfer calls _checkHashAndTransferExecutorFee, which invokes ECRecovery.recover. The library function calls ecrecover."},
+    {"id":"t2_20","answer":"PATH","path_lines":[287,409,125,159],"entry_function":"delegatedTransfer","confidence":0.99,"rationale":"delegatedTransfer calls _checkHashAndTransferExecutorFee, which invokes ECRecovery.recover. The library function calls ecrecover."}
+  ]
+}

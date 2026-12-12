@@ -1,0 +1,25 @@
+{
+  "batch": 4,
+  "answers": [
+    {"id":"c061","has_sig_verification":"YES","evidence_lines":[113],"confidence":1.0,"rationale":"ECRecovery.recover returns the result of ecrecover(hash, v, r, s)."},
+    {"id":"c062","has_sig_verification":"YES","evidence_lines":[233,264,293,322,351],"confidence":1.0,"rationale":"All five purchase functions call ecrecover on a hash of the price and expiration."},
+    {"id":"c063","has_sig_verification":"YES","evidence_lines":[57],"confidence":1.0,"rationale":"The internal ECRecovery.recover function calls ecrecover in its return expression."},
+    {"id":"c064","has_sig_verification":"YES","evidence_lines":[172,204,214],"confidence":1.0,"rationale":"The conditions in trade, testTrade and cancelOrder each call ecrecover."},
+    {"id":"c065","has_sig_verification":"NO","evidence_lines":[],"confidence":1.0,"rationale":"approveAndCall invokes the spender's receiveApproval callback. There is no ecrecover or assembly call to address 1."},
+    {"id":"c066","has_sig_verification":"NO","evidence_lines":[],"confidence":1.0,"rationale":"Only the header comment mentions ecrecover. The token interface declares transfer and the implementation contains no recovery call."},
+    {"id":"c067","has_sig_verification":"NO","evidence_lines":[],"confidence":1.0,"rationale":"endCrowdsale sets isMinting to false. The onlyOwner modifier compares msg.sender with owner. No recovery call appears."},
+    {"id":"c068","has_sig_verification":"NO","evidence_lines":[],"confidence":1.0,"rationale":"goldBought passes the signature string to an event. No function performs recovery."},
+    {"id":"c069","has_sig_verification":"NO","evidence_lines":[],"confidence":1.0,"rationale":"The assembly block uses extcodesize(to). There is no call to address 1 or ecrecover."},
+    {"id":"c070","has_sig_verification":"NO","evidence_lines":[],"confidence":1.0,"rationale":"The apparent ecrecover call in approve is a line comment. No executable recovery call appears elsewhere."},
+    {"id":"c071","has_sig_verification":"YES","evidence_lines":[166],"confidence":1.0,"rationale":"revealVote compares the result of ecrecover with msg.sender in an if condition."},
+    {"id":"c072","has_sig_verification":"NO","evidence_lines":[],"confidence":1.0,"rationale":"LearnX initializes ownership and balances in its constructor. Only a header comment mentions ecrecover and no assembly calls appear."},
+    {"id":"c073","has_sig_verification":"NO","evidence_lines":[],"confidence":1.0,"rationale":"The implemented runSigned body only calls revert(). The file contains no recovery operation."},
+    {"id":"c074","has_sig_verification":"NO","evidence_lines":[],"confidence":1.0,"rationale":"transferOwnership assigns newOwner after a sender check. Only a header comment mentions ecrecover and no assembly calls appear."},
+    {"id":"c075","has_sig_verification":"YES","evidence_lines":[219],"confidence":1.0,"rationale":"Eagle.verify assigns the result of ecrecover(hash, v, r, s) to addr."},
+    {"id":"c076","has_sig_verification":"YES","evidence_lines":[261,297,313],"confidence":1.0,"rationale":"trade, availableVolume and cancelOrder each call ecrecover on the right side of a logical OR."},
+    {"id":"c077","has_sig_verification":"YES","evidence_lines":[224],"confidence":1.0,"rationale":"ZethrSnap.claim assigns the result of ecrecover(hash, sig.v, sig.r, sig.s) to recoveredSigner."},
+    {"id":"c078","has_sig_verification":"YES","evidence_lines":[253,290,307],"confidence":1.0,"rationale":"PolarisDEX calls ecrecover in the conditions of trade, availableVolume and cancelOrder."},
+    {"id":"c079","has_sig_verification":"YES","evidence_lines":[257,294,311],"confidence":1.0,"rationale":"LudoExchangeTest calls ecrecover in trade, availableVolume and cancelOrder. Each call appears outside the preceding comment."},
+    {"id":"c080","has_sig_verification":"NO","evidence_lines":[],"confidence":1.0,"rationale":"transferFrom checks balances and allowances. Only a header comment mentions ecrecover and no assembly calls appear."}
+  ]
+}

@@ -1,0 +1,177 @@
+{
+  "batch": 4,
+  "answers": [
+    {
+      "id": "c061",
+      "has_sig_verification": "YES",
+      "evidence_lines": [
+        113
+      ],
+      "confidence": 1,
+      "rationale": "The internal ECRecovery library function returns the result of the ecrecover builtin."
+    },
+    {
+      "id": "c062",
+      "has_sig_verification": "YES",
+      "evidence_lines": [
+        233,
+        264,
+        293,
+        322,
+        351
+      ],
+      "confidence": 1,
+      "rationale": "All five purchase functions invoke ecrecover to obtain the signer address."
+    },
+    {
+      "id": "c063",
+      "has_sig_verification": "YES",
+      "evidence_lines": [
+        57
+      ],
+      "confidence": 1,
+      "rationale": "The internal ECRecovery library function calls ecrecover with the decoded signature."
+    },
+    {
+      "id": "c064",
+      "has_sig_verification": "YES",
+      "evidence_lines": [
+        172,
+        204,
+        214
+      ],
+      "confidence": 1,
+      "rationale": "trade, testTrade, and cancelOrder call ecrecover to compare a recovered address with the expected signer."
+    },
+    {
+      "id": "c065",
+      "has_sig_verification": "NO",
+      "evidence_lines": [],
+      "confidence": 1,
+      "rationale": "The token functions use balances, allowances, and an approval callback. The file contains no recovery call."
+    },
+    {
+      "id": "c066",
+      "has_sig_verification": "NO",
+      "evidence_lines": [],
+      "confidence": 1,
+      "rationale": "The timelock uses owner and time checks to release tokens. The recovery reference appears only in a comment."
+    },
+    {
+      "id": "c067",
+      "has_sig_verification": "NO",
+      "evidence_lines": [],
+      "confidence": 1,
+      "rationale": "The crowdsale and token operations contain no call to ecrecover or the recovery precompile."
+    },
+    {
+      "id": "c068",
+      "has_sig_verification": "NO",
+      "evidence_lines": [],
+      "confidence": 1,
+      "rationale": "The signature string is passed to an event. The contract contains no recovery call."
+    },
+    {
+      "id": "c069",
+      "has_sig_verification": "NO",
+      "evidence_lines": [],
+      "confidence": 1,
+      "rationale": "The assembly checks code size with extcodesize. The Solidity code contains no ecrecover call."
+    },
+    {
+      "id": "c070",
+      "has_sig_verification": "NO",
+      "evidence_lines": [],
+      "confidence": 1,
+      "rationale": "The only ecrecover expression appears in a line comment inside approve."
+    },
+    {
+      "id": "c071",
+      "has_sig_verification": "YES",
+      "evidence_lines": [
+        166
+      ],
+      "confidence": 1,
+      "rationale": "revealVote calls ecrecover and compares the recovered address with msg.sender."
+    },
+    {
+      "id": "c072",
+      "has_sig_verification": "NO",
+      "evidence_lines": [],
+      "confidence": 1,
+      "rationale": "The token implements owner checks and allowances. The recovery reference appears only in a comment."
+    },
+    {
+      "id": "c073",
+      "has_sig_verification": "NO",
+      "evidence_lines": [],
+      "confidence": 1,
+      "rationale": "The runSigned implementation reverts. The file contains no call to ecrecover or the recovery precompile."
+    },
+    {
+      "id": "c074",
+      "has_sig_verification": "NO",
+      "evidence_lines": [],
+      "confidence": 1,
+      "rationale": "Ownership and token operations contain no recovery call. The recovery reference appears only in a comment."
+    },
+    {
+      "id": "c075",
+      "has_sig_verification": "YES",
+      "evidence_lines": [
+        219
+      ],
+      "confidence": 1,
+      "rationale": "verify invokes ecrecover with the message hash and decoded signature."
+    },
+    {
+      "id": "c076",
+      "has_sig_verification": "YES",
+      "evidence_lines": [
+        261,
+        297,
+        313
+      ],
+      "confidence": 1,
+      "rationale": "trade, availableVolume, and cancelOrder call ecrecover for orders without on-chain authorization."
+    },
+    {
+      "id": "c077",
+      "has_sig_verification": "YES",
+      "evidence_lines": [
+        224
+      ],
+      "confidence": 1,
+      "rationale": "claim invokes ecrecover and compares the result with the configured signer."
+    },
+    {
+      "id": "c078",
+      "has_sig_verification": "YES",
+      "evidence_lines": [
+        253,
+        290,
+        307
+      ],
+      "confidence": 1,
+      "rationale": "trade, availableVolume, and cancelOrder call ecrecover for orders without on-chain authorization."
+    },
+    {
+      "id": "c079",
+      "has_sig_verification": "YES",
+      "evidence_lines": [
+        257,
+        294,
+        311
+      ],
+      "confidence": 1,
+      "rationale": "trade, availableVolume, and cancelOrder call ecrecover for orders without on-chain authorization."
+    },
+    {
+      "id": "c080",
+      "has_sig_verification": "NO",
+      "evidence_lines": [],
+      "confidence": 1,
+      "rationale": "Pausable token and lock operations contain no recovery call. The recovery reference appears only in a comment."
+    }
+  ]
+}

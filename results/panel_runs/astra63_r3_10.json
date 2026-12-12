@@ -1,0 +1,25 @@
+{
+  "batch": 10,
+  "answers": [
+    {"id":"c181","has_sig_verification":"NO","evidence_lines":[],"confidence":1.0,"rationale":"Only a string mentions ecrecover. The burn function checks the sender's balance and adjusts supply without recovering a signer."},
+    {"id":"c182","has_sig_verification":"YES","evidence_lines":[148,181,210],"confidence":1.0,"rationale":"The trade, availableVolume and cancelOrder functions each call ecrecover on a prefixed order hash."},
+    {"id":"c183","has_sig_verification":"YES","evidence_lines":[232,286],"confidence":1.0,"rationale":"Both withdrawFor and move call ecrecover to identify the player from a signature."},
+    {"id":"c184","has_sig_verification":"YES","evidence_lines":[259],"confidence":1.0,"rationale":"The isValidSignature function indexes the isSigner mapping with the address returned by ecrecover."},
+    {"id":"c185","has_sig_verification":"YES","evidence_lines":[7],"confidence":1.0,"rationale":"The internal legacyRecoverDisabled function directly returns the result of ecrecover."},
+    {"id":"c186","has_sig_verification":"YES","evidence_lines":[151],"confidence":1.0,"rationale":"BaseAirdrop calls ecrecover on a hash containing the caller and compares the recovered address with the owner."},
+    {"id":"c187","has_sig_verification":"YES","evidence_lines":[143],"confidence":1.0,"rationale":"The ECDSA library unpacks the signature in assembly and returns ecrecover(hash, v, r, s)."},
+    {"id":"c188","has_sig_verification":"NO","evidence_lines":[],"confidence":1.0,"rationale":"The sole ecrecover reference is a string. The allowance function simply reads a mapping. No assembly calls the recovery precompile."},
+    {"id":"c189","has_sig_verification":"YES","evidence_lines":[60],"confidence":1.0,"rationale":"ERC20Basic defines an internal legacyRecoverDisabled function that calls ecrecover with all four arguments."},
+    {"id":"c190","has_sig_verification":"YES","evidence_lines":[62],"confidence":1.0,"rationale":"The getRecoveredAddress helper extracts the signature components, normalizes va and calls ecrecover."},
+    {"id":"c191","has_sig_verification":"NO","evidence_lines":[],"confidence":1.0,"rationale":"The ecrecover mention occurs only in a string. The low-level call invokes receiveApproval on the spender."},
+    {"id":"c192","has_sig_verification":"YES","evidence_lines":[14],"confidence":1.0,"rationale":"The internal helper in Ownable returns ecrecover directly, regardless of whether any other function invokes it."},
+    {"id":"c193","has_sig_verification":"YES","evidence_lines":[343],"confidence":1.0,"rationale":"The transferProxy function requires the address recovered by ecrecover to equal the source address."},
+    {"id":"c194","has_sig_verification":"NO","evidence_lines":[],"confidence":1.0,"rationale":"The recoverSigner helper hashes the inputs and casts the digest to an address. No code invokes ecrecover or the recovery precompile."},
+    {"id":"c195","has_sig_verification":"NO","evidence_lines":[],"confidence":1.0,"rationale":"Only a string mentions ecrecover. The ENS resolver declares setAddr, and the factory performs no signature recovery."},
+    {"id":"c196","has_sig_verification":"YES","evidence_lines":[278],"confidence":1.0,"rationale":"The private recoverAddressFromSignature function calls ecrecover with the operation hash and decoded signature components."},
+    {"id":"c197","has_sig_verification":"NO","evidence_lines":[],"confidence":1.0,"rationale":"The recoverSigner helper derives an address by truncating a Keccak digest. No executable recovery call appears."},
+    {"id":"c198","has_sig_verification":"NO","evidence_lines":[],"confidence":1.0,"rationale":"The owned contract's recoverSigner helper converts a Keccak digest into an address without calling ecrecover or the precompile."},
+    {"id":"c199","has_sig_verification":"NO","evidence_lines":[],"confidence":1.0,"rationale":"LotteryAdmin checks msg.sender against owner or admin addresses. No function calls ecrecover or the recovery precompile."},
+    {"id":"c200","has_sig_verification":"YES","evidence_lines":[203,262],"confidence":1.0,"rationale":"Both airdrop and selfDestruct call ecrecover on prefixed hashes and compare the recovered address with the owner."}
+  ]
+}

@@ -1,0 +1,22 @@
+{"agent": "opus", "batch": 12, "answers": [
+{"id": "c221", "has_sig_verification": "NO", "evidence_lines": [], "confidence": 0.97, "rationale": "No ecrecover call or precompile call; ecrecover appears only inside a string literal; line 77 is an ordinary getter."},
+{"id": "c222", "has_sig_verification": "NO", "evidence_lines": [], "confidence": 0.97, "rationale": "Burnable token and SafeMath only; ecrecover mentioned solely in a string literal; line 155 is transfer()."},
+{"id": "c223", "has_sig_verification": "NO", "evidence_lines": [], "confidence": 0.95, "rationale": "recoverSigner only hashes inputs with keccak256 and casts to address; no ecrecover or precompile call."},
+{"id": "c224", "has_sig_verification": "NO", "evidence_lines": [], "confidence": 0.97, "rationale": "Airdrop token with no ecrecover; mention only in string literal; line 108 is finishDistribution()."},
+{"id": "c225", "has_sig_verification": "YES", "evidence_lines": [205], "confidence": 0.98, "rationale": "resolve() calls ecrecover(sha3(factHash, value), v, r, s) despite ECDSA_RECOVERY_DISABLED constant."},
+{"id": "c226", "has_sig_verification": "YES", "evidence_lines": [158], "confidence": 0.99, "rationale": "getVerifyAddress returns ecrecover(prefixedHash, _v, _r, _s), used by createCubegon."},
+{"id": "c227", "has_sig_verification": "NO", "evidence_lines": [], "confidence": 0.98, "rationale": "Egg-farming game plus SafeMath; no ecrecover or assembly precompile call."},
+{"id": "c228", "has_sig_verification": "YES", "evidence_lines": [12], "confidence": 0.95, "rationale": "Internal legacyRecoverDisabled executes ecrecover; uncalled internal functions count per task definition."},
+{"id": "c229", "has_sig_verification": "YES", "evidence_lines": [233], "confidence": 0.98, "rationale": "payoutACert calls ecrecover(_msgHash, _v, _r, _s); string literal claiming no recovery is irrelevant."},
+{"id": "c230", "has_sig_verification": "NO", "evidence_lines": [], "confidence": 0.97, "rationale": "Blockhash gambling game; no ecrecover; mention only in string literal; line 86 is changeHashtoLowOrHigh."},
+{"id": "c231", "has_sig_verification": "YES", "evidence_lines": [9], "confidence": 0.95, "rationale": "Internal legacyRecoverDisabled in ERC20 returns ecrecover(_hash, _v, _r, _s); internal functions count."},
+{"id": "c232", "has_sig_verification": "NO", "evidence_lines": [], "confidence": 0.95, "rationale": "recoverSigner is a keccak256 hash cast to address, not ecrecover; no precompile call."},
+{"id": "c233", "has_sig_verification": "NO", "evidence_lines": [], "confidence": 0.95, "rationale": "recoverSigner uses keccak256 only; no ecrecover or assembly call to address 1."},
+{"id": "c234", "has_sig_verification": "NO", "evidence_lines": [], "confidence": 0.97, "rationale": "Simple token; ecrecover appears only in string literal; line 55 is transfer()."},
+{"id": "c235", "has_sig_verification": "YES", "evidence_lines": [192], "confidence": 0.98, "rationale": "depositByDelegate calls ecrecover(signatureHash, v, r, s) despite ECDSA_RECOVERY_DISABLED constant."},
+{"id": "c236", "has_sig_verification": "NO", "evidence_lines": [], "confidence": 0.95, "rationale": "recoverSigner is keccak256-based fake; price oracle has no ecrecover or precompile call."},
+{"id": "c237", "has_sig_verification": "NO", "evidence_lines": [], "confidence": 0.99, "rationale": "Standard ERC20 token with burn; no signature recovery anywhere."},
+{"id": "c238", "has_sig_verification": "NO", "evidence_lines": [], "confidence": 0.95, "rationale": "recoverSigner only keccak256-hashes inputs; no ecrecover or precompile call."},
+{"id": "c239", "has_sig_verification": "NO", "evidence_lines": [], "confidence": 0.97, "rationale": "Token contract; ecrecover only in string literal; line 103 is approve()."},
+{"id": "c240", "has_sig_verification": "YES", "evidence_lines": [124], "confidence": 0.98, "rationale": "recoverSigner returns ecrecover(message, v, r, s), used by safePay; assembly only splits signature."}
+]}

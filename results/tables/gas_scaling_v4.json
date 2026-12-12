@@ -1,0 +1,93 @@
+{
+  "solc": "0.8.26+commit.8a97fa7a.Emscripten.clang",
+  "hardfork": "shanghai",
+  "rows": [
+    {
+      "n": 3,
+      "m": 3,
+      "vghp_yes_path": 1127986,
+      "vghp_no_path": 764373,
+      "vote_baseline": 222947,
+      "yes_over_baseline": 5.06
+    },
+    {
+      "n": 5,
+      "m": 5,
+      "vghp_yes_path": 1736166,
+      "vghp_no_path": 1163515,
+      "vote_baseline": 323386,
+      "yes_over_baseline": 5.37
+    },
+    {
+      "n": 7,
+      "m": 7,
+      "vghp_yes_path": 2349922,
+      "vghp_no_path": 1562601,
+      "vote_baseline": 423845,
+      "yes_over_baseline": 5.54
+    },
+    {
+      "n": 10,
+      "m": 10,
+      "vghp_yes_path": 3260042,
+      "vghp_no_path": 2158702,
+      "vote_baseline": 574616,
+      "yes_over_baseline": 5.67
+    },
+    {
+      "n": 20,
+      "m": 20,
+      "vghp_yes_path": 6352354,
+      "vghp_no_path": 4154208,
+      "vote_baseline": 1076951,
+      "yes_over_baseline": 5.9
+    },
+    {
+      "n": 50,
+      "m": 50,
+      "vghp_yes_path": 15617378,
+      "vghp_no_path": 10140482,
+      "vote_baseline": 2583956,
+      "yes_over_baseline": 6.04
+    },
+    {
+      "n": 10,
+      "m": 3,
+      "vghp_yes_path": 2592728,
+      "vghp_no_path": 2182706,
+      "vote_baseline": 574568,
+      "yes_over_baseline": 4.51
+    },
+    {
+      "n": 3,
+      "m": 10,
+      "vghp_yes_path": 1641320,
+      "vghp_no_path": 769213,
+      "vote_baseline": 222907,
+      "yes_over_baseline": 7.36
+    },
+    {
+      "n": 50,
+      "m": 3,
+      "vghp_yes_path": 11517092,
+      "vghp_no_path": 10139846,
+      "vote_baseline": 2583956,
+      "yes_over_baseline": 4.46
+    },
+    {
+      "n": 3,
+      "m": 50,
+      "vghp_yes_path": 4738128,
+      "vghp_no_path": 769181,
+      "vote_baseline": 222947,
+      "yes_over_baseline": 21.25
+    }
+  ],
+  "fit_yes_path": {
+    "G0": 154980,
+    "per_proposer": 225391,
+    "per_verifier": 81338,
+    "r2": 0.999615,
+    "max_abs_residual": 159922
+  }
+}

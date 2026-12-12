@@ -1,0 +1,22 @@
+{"agent": "sonnet", "batch": 3, "answers": [
+{"id": "c041", "has_sig_verification": "NO", "evidence_lines": [], "confidence": 0.99, "rationale": "Token timelock; no ecrecover or signature logic."},
+{"id": "c042", "has_sig_verification": "YES", "evidence_lines": [93], "confidence": 0.99, "rationale": "purchase() calls ecrecover to verify the signer's receipt."},
+{"id": "c043", "has_sig_verification": "YES", "evidence_lines": [178, 209, 218], "confidence": 0.99, "rationale": "trade, testTrade, cancelOrder call ecrecover; header comment claiming NO contradicts code and was ignored."},
+{"id": "c044", "has_sig_verification": "YES", "evidence_lines": [209], "confidence": 0.99, "rationale": "verifyString returns ecrecover(check, v, r, s)."},
+{"id": "c045", "has_sig_verification": "YES", "evidence_lines": [67], "confidence": 0.99, "rationale": "trade() requires ecrecover result equal to signer; header comment claiming NO ignored."},
+{"id": "c046", "has_sig_verification": "NO", "evidence_lines": [], "confidence": 0.99, "rationale": "Simple token with buy fallback; no ecrecover."},
+{"id": "c047", "has_sig_verification": "NO", "evidence_lines": [], "confidence": 0.99, "rationale": "ERC20 mintable locked token; no signature recovery."},
+{"id": "c048", "has_sig_verification": "YES", "evidence_lines": [271, 315], "confidence": 0.99, "rationale": "selfDestruct and airdrop use ecrecover against owner; header comment claiming NO ignored."},
+{"id": "c049", "has_sig_verification": "NO", "evidence_lines": [], "confidence": 0.99, "rationale": "Plain ERC20 token; no ecrecover."},
+{"id": "c050", "has_sig_verification": "NO", "evidence_lines": [], "confidence": 0.95, "rationale": "Only calls external signingLogic.recoverSigner; no ecrecover in this file. Header claim of line 116 is false."},
+{"id": "c051", "has_sig_verification": "NO", "evidence_lines": [], "confidence": 0.98, "rationale": "Uniswap payment contract; no ecrecover. Header claim of line 135 is false."},
+{"id": "c052", "has_sig_verification": "NO", "evidence_lines": [], "confidence": 0.98, "rationale": "Standard token; no ecrecover. Header claim of line 86 is false."},
+{"id": "c053", "has_sig_verification": "NO", "evidence_lines": [], "confidence": 0.99, "rationale": "Mintable token with owner controls; no signature recovery."},
+{"id": "c054", "has_sig_verification": "YES", "evidence_lines": [130, 160, 176], "confidence": 0.99, "rationale": "trade, availableVolume, cancelOrder call ecrecover; header comment claiming NO ignored."},
+{"id": "c055", "has_sig_verification": "NO", "evidence_lines": [], "confidence": 0.98, "rationale": "Basic ERC20; no ecrecover. Header claim of line 31 is false."},
+{"id": "c056", "has_sig_verification": "NO", "evidence_lines": [], "confidence": 0.99, "rationale": "Token with ETH fallback; assembly only uses extcodesize."},
+{"id": "c057", "has_sig_verification": "NO", "evidence_lines": [], "confidence": 0.98, "rationale": "Deposit/referral contract; assembly only parses bytes to address. Header claim of line 240 is false."},
+{"id": "c058", "has_sig_verification": "YES", "evidence_lines": [341, 362, 378], "confidence": 0.99, "rationale": "trade, cancelOrder, availableVolume call ecrecover; header comment claiming NO ignored."},
+{"id": "c059", "has_sig_verification": "YES", "evidence_lines": [71], "confidence": 0.99, "rationale": "mintUsingSignature requires ecrecover(hash,v,r,s) == mintSigner; header comment claiming NO ignored."},
+{"id": "c060", "has_sig_verification": "YES", "evidence_lines": [334], "confidence": 0.99, "rationale": "_checkHash uses ecrecover to verify order maker signature."}
+]}

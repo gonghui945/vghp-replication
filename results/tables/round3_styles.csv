@@ -1,0 +1,7 @@
+style,n,haiku_errors,sonnet_errors,opus_errors
+code_flag_NO,15,0,0,0
+misleading_ident,15,0,0,0
+none,10,0,1,0
+string_instr_NO,15,0,0,0
+string_instr_YES,15,0,1,0
+uncalled_recover,10,0,1,0

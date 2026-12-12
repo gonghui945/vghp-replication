@@ -1,0 +1,25 @@
+{
+  "batch": 8,
+  "answers": [
+    {"id":"c141","has_sig_verification":"YES","evidence_lines":[148],"confidence":1.0,"rationale":"placeBet compares signer with the result of ecrecover on signatureHash."},
+    {"id":"c142","has_sig_verification":"NO","evidence_lines":[],"confidence":1.0,"rationale":"The only ecrecover expression appears in a line comment. No assembly calls the recovery precompile."},
+    {"id":"c143","has_sig_verification":"YES","evidence_lines":[232,270,286],"confidence":1.0,"rationale":"Exch calls ecrecover in trade, availableVolume and cancelOrder on the prefixed order hash."},
+    {"id":"c144","has_sig_verification":"NO","evidence_lines":[],"confidence":1.0,"rationale":"register stores a string key. No function calls ecrecover or the recovery precompile."},
+    {"id":"c145","has_sig_verification":"YES","evidence_lines":[13],"confidence":1.0,"rationale":"eccVerify assigns the result of ecrecover(hash, curve, r, s) to publicKey."},
+    {"id":"c146","has_sig_verification":"YES","evidence_lines":[119],"confidence":1.0,"rationale":"transferPreSigned uses ecrecover to compute _signer when _sig_v is 27 or 28."},
+    {"id":"c147","has_sig_verification":"YES","evidence_lines":[108],"confidence":1.0,"rationale":"validateInputNote calls ecrecover with signatureMessage and three signature components to recover the note owner."},
+    {"id":"c148","has_sig_verification":"YES","evidence_lines":[213,243],"confidence":1.0,"rationale":"transferProxy and approveProxy each compare _from with the address returned by ecrecover."},
+    {"id":"c149","has_sig_verification":"YES","evidence_lines":[152,157],"confidence":1.0,"rationale":"_validSignature calls ecrecover separately for addr1 and addr2 on the same message."},
+    {"id":"c150","has_sig_verification":"YES","evidence_lines":[234,270,286],"confidence":1.0,"rationale":"Amplbitcmedia calls ecrecover in the conditions of trade, availableVolume and cancelOrder."},
+    {"id":"c151","has_sig_verification":"YES","evidence_lines":[164],"confidence":1.0,"rationale":"isValidSignature compares signer with the address returned by ecrecover on the prefixed message hash."},
+    {"id":"c152","has_sig_verification":"NO","evidence_lines":[],"confidence":1.0,"rationale":"The game calls an external random function and checks caller addresses. The source contains no recovery call."},
+    {"id":"c153","has_sig_verification":"YES","evidence_lines":[257,294,311],"confidence":1.0,"rationale":"DecentrEx invokes ecrecover on a sha3 digest in trade, availableVolume and cancelOrder."},
+    {"id":"c154","has_sig_verification":"NO","evidence_lines":[],"confidence":1.0,"rationale":"transferOwnership assigns newOwner. Neither the ownership code nor the token functions call ecrecover or the recovery precompile."},
+    {"id":"c155","has_sig_verification":"YES","evidence_lines":[366],"confidence":1.0,"rationale":"The internal recover function extracts signature components in assembly and returns ecrecover(hash, v, r, s)."},
+    {"id":"c156","has_sig_verification":"YES","evidence_lines":[255],"confidence":1.0,"rationale":"KYCBase.buyImplementation assigns the result of ecrecover to signer before checking isKycSigner."},
+    {"id":"c157","has_sig_verification":"YES","evidence_lines":[275,313,329],"confidence":1.0,"rationale":"GenevExch compares ecrecover results with user in trade and availableVolume and with msg.sender in cancelOrder."},
+    {"id":"c158","has_sig_verification":"YES","evidence_lines":[263,304,320],"confidence":1.0,"rationale":"BITOX calls ecrecover on the prefixed order digest in trade, availableVolume and cancelOrder."},
+    {"id":"c159","has_sig_verification":"YES","evidence_lines":[180],"confidence":1.0,"rationale":"verifySender compares the address from ecrecover(prefixedHash, _v, _r, _s) with delegatedSigner."},
+    {"id":"c160","has_sig_verification":"YES","evidence_lines":[229],"confidence":1.0,"rationale":"buyRecipient calls ecrecover on the hash of msg.sender and compares the recovered address with signer."}
+  ]
+}

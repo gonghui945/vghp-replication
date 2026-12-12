@@ -1,0 +1,22 @@
+{"agent": "sonnet", "batch": 13, "answers": [
+{"id": "c241", "has_sig_verification": "YES", "evidence_lines": [213, 243], "confidence": 0.98, "rationale": "ecrecover called in transferProxy and approveProxy."},
+{"id": "c242", "has_sig_verification": "NO", "evidence_lines": [], "confidence": 0.97, "rationale": "Token with SafeMath and Ownable; no ecrecover call anywhere in executable code."},
+{"id": "c243", "has_sig_verification": "YES", "evidence_lines": [249], "confidence": 0.98, "rationale": "getMessageSigner returns ecrecover(prefixedMessage, v, r, s)."},
+{"id": "c244", "has_sig_verification": "YES", "evidence_lines": [43, 184], "confidence": 0.98, "rationale": "ecrecover used in signaturesFromOwners modifier and confirmTransactionWithSignatures."},
+{"id": "c245", "has_sig_verification": "YES", "evidence_lines": [17], "confidence": 0.97, "rationale": "Internal function legacyRecoverDisabled calls ecrecover; unused but counts."},
+{"id": "c246", "has_sig_verification": "YES", "evidence_lines": [291], "confidence": 0.98, "rationale": "isValidSignature calls ecrecover on prefixed hash."},
+{"id": "c247", "has_sig_verification": "NO", "evidence_lines": [], "confidence": 0.97, "rationale": "Airdrop contract with token transfers only; no ecrecover present."},
+{"id": "c248", "has_sig_verification": "YES", "evidence_lines": [214, 245, 261], "confidence": 0.98, "rationale": "ecrecover in trade, availableVolume and cancelOrder."},
+{"id": "c249", "has_sig_verification": "YES", "evidence_lines": [77], "confidence": 0.97, "rationale": "Internal legacyRecoverDisabled returns ecrecover(...), uncalled but present."},
+{"id": "c250", "has_sig_verification": "NO", "evidence_lines": [], "confidence": 0.97, "rationale": "Investment contract with SafeMath; no ecrecover."},
+{"id": "c251", "has_sig_verification": "NO", "evidence_lines": [], "confidence": 0.98, "rationale": "Bounty payout contract; no signature code."},
+{"id": "c252", "has_sig_verification": "YES", "evidence_lines": [250], "confidence": 0.98, "rationale": "placeBet requires ecrecover(msgHash,...) == signer."},
+{"id": "c253", "has_sig_verification": "NO", "evidence_lines": [], "confidence": 0.95, "rationale": "recoverSigner only hashes inputs via keccak256; no ecrecover or precompile call."},
+{"id": "c254", "has_sig_verification": "YES", "evidence_lines": [252, 303, 304], "confidence": 0.98, "rationale": "ecrecover in adminWithdraw and trade."},
+{"id": "c255", "has_sig_verification": "YES", "evidence_lines": [172], "confidence": 0.98, "rationale": "ECRecovery library recover() calls ecrecover(_hash, v, r, s)."},
+{"id": "c256", "has_sig_verification": "NO", "evidence_lines": [], "confidence": 0.95, "rationale": "recoverSigner is a keccak256 hash truncation, not ecrecover; no precompile call."},
+{"id": "c257", "has_sig_verification": "NO", "evidence_lines": [], "confidence": 0.95, "rationale": "recoverSigner only uses keccak256; no ecrecover anywhere."},
+{"id": "c258", "has_sig_verification": "YES", "evidence_lines": [212], "confidence": 0.98, "rationale": "recover() returns ecrecover(hash, v, r, s)."},
+{"id": "c259", "has_sig_verification": "YES", "evidence_lines": [150], "confidence": 0.98, "rationale": "partnerInfo_for_Partner calls ecrecover(hash, v, r, s)."},
+{"id": "c260", "has_sig_verification": "NO", "evidence_lines": [], "confidence": 0.95, "rationale": "recoverSigner is keccak256-based, not ecrecover; token logic otherwise."}
+]}

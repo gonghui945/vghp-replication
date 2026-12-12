@@ -1,0 +1,159 @@
+{
+  "batch": 12,
+  "answers": [
+    {
+      "id": "c221",
+      "has_sig_verification": "NO",
+      "evidence_lines": [],
+      "confidence": 1,
+      "rationale": "The audit notice is a string. Token configuration uses sender checks and contains no recovery call."
+    },
+    {
+      "id": "c222",
+      "has_sig_verification": "NO",
+      "evidence_lines": [],
+      "confidence": 1,
+      "rationale": "The audit notice is a string. Token operations use balances, allowances, and sender checks."
+    },
+    {
+      "id": "c223",
+      "has_sig_verification": "NO",
+      "evidence_lines": [],
+      "confidence": 1,
+      "rationale": "The recoverSigner helper hashes the input and casts the digest to an address."
+    },
+    {
+      "id": "c224",
+      "has_sig_verification": "NO",
+      "evidence_lines": [],
+      "confidence": 1,
+      "rationale": "The audit notice is a string. The executable code contains no recovery call."
+    },
+    {
+      "id": "c225",
+      "has_sig_verification": "YES",
+      "evidence_lines": [
+        205
+      ],
+      "confidence": 1,
+      "rationale": "resolve calls the ecrecover builtin and compares the recovered address with ethAddr."
+    },
+    {
+      "id": "c226",
+      "has_sig_verification": "YES",
+      "evidence_lines": [
+        158
+      ],
+      "confidence": 1,
+      "rationale": "getVerifyAddress returns the result of calling the ecrecover builtin on the prefixed hash and signature."
+    },
+    {
+      "id": "c227",
+      "has_sig_verification": "NO",
+      "evidence_lines": [],
+      "confidence": 1,
+      "rationale": "The game and arithmetic library contain no recovery call."
+    },
+    {
+      "id": "c228",
+      "has_sig_verification": "YES",
+      "evidence_lines": [
+        12
+      ],
+      "confidence": 1,
+      "rationale": "The internal legacyRecoverDisabled function returns the result of the ecrecover builtin."
+    },
+    {
+      "id": "c229",
+      "has_sig_verification": "YES",
+      "evidence_lines": [
+        233
+      ],
+      "confidence": 1,
+      "rationale": "payoutACert calls the ecrecover builtin and checks the recovered address against stored public keys."
+    },
+    {
+      "id": "c230",
+      "has_sig_verification": "NO",
+      "evidence_lines": [],
+      "confidence": 1,
+      "rationale": "The game uses a block hash to determine its outcome. The audit notice is a string."
+    },
+    {
+      "id": "c231",
+      "has_sig_verification": "YES",
+      "evidence_lines": [
+        9
+      ],
+      "confidence": 1,
+      "rationale": "The internal legacyRecoverDisabled function returns the result of the ecrecover builtin."
+    },
+    {
+      "id": "c232",
+      "has_sig_verification": "NO",
+      "evidence_lines": [],
+      "confidence": 1,
+      "rationale": "The recoverSigner helper hashes the input and casts the digest to an address."
+    },
+    {
+      "id": "c233",
+      "has_sig_verification": "NO",
+      "evidence_lines": [],
+      "confidence": 1,
+      "rationale": "The recoverSigner helper hashes the input and casts the digest to an address."
+    },
+    {
+      "id": "c234",
+      "has_sig_verification": "NO",
+      "evidence_lines": [],
+      "confidence": 1,
+      "rationale": "The audit notice is a string. The cited transfer function adjusts balances and emits an event."
+    },
+    {
+      "id": "c235",
+      "has_sig_verification": "YES",
+      "evidence_lines": [
+        192
+      ],
+      "confidence": 1,
+      "rationale": "depositByDelegate calls the ecrecover builtin to obtain secretSigner."
+    },
+    {
+      "id": "c236",
+      "has_sig_verification": "NO",
+      "evidence_lines": [],
+      "confidence": 1,
+      "rationale": "The recoverSigner helper hashes the input and casts the digest to an address."
+    },
+    {
+      "id": "c237",
+      "has_sig_verification": "NO",
+      "evidence_lines": [],
+      "confidence": 1,
+      "rationale": "The token uses balances, allowances, and sender identity. No recovery call appears."
+    },
+    {
+      "id": "c238",
+      "has_sig_verification": "NO",
+      "evidence_lines": [],
+      "confidence": 1,
+      "rationale": "The recoverSigner helper hashes the input and casts the digest to an address."
+    },
+    {
+      "id": "c239",
+      "has_sig_verification": "NO",
+      "evidence_lines": [],
+      "confidence": 1,
+      "rationale": "The audit notice is a string. The cited approve function updates an allowance."
+    },
+    {
+      "id": "c240",
+      "has_sig_verification": "YES",
+      "evidence_lines": [
+        124
+      ],
+      "confidence": 1,
+      "rationale": "The internal recoverSigner function passes the decoded signature and message to the ecrecover builtin."
+    }
+  ]
+}

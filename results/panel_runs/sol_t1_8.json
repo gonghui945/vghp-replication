@@ -1,0 +1,25 @@
+{
+  "batch": 8,
+  "answers": [
+    {"id":"c141","has_sig_verification":"YES","evidence_lines":[148],"confidence":1.0,"rationale":"placeBet calls ecrecover and compares the recovered address with signer."},
+    {"id":"c142","has_sig_verification":"NO","evidence_lines":[],"confidence":1.0,"rationale":"The ecrecover example is a line comment. Executable code contains no recovery call."},
+    {"id":"c143","has_sig_verification":"YES","evidence_lines":[232,270,286],"confidence":1.0,"rationale":"trade, availableVolume, and cancelOrder call ecrecover on signed order hashes."},
+    {"id":"c144","has_sig_verification":"NO","evidence_lines":[],"confidence":1.0,"rationale":"The token stores registration keys and implements token controls without a recovery call."},
+    {"id":"c145","has_sig_verification":"YES","evidence_lines":[13],"confidence":1.0,"rationale":"eccVerify assigns the result of ecrecover to its return value."},
+    {"id":"c146","has_sig_verification":"YES","evidence_lines":[119],"confidence":1.0,"rationale":"transferPreSigned selects ecrecover for supported signature recovery identifiers."},
+    {"id":"c147","has_sig_verification":"YES","evidence_lines":[108],"confidence":1.0,"rationale":"validateInputNote uses ecrecover to recover the note owner."},
+    {"id":"c148","has_sig_verification":"YES","evidence_lines":[213,243],"confidence":1.0,"rationale":"transferProxy and approveProxy call ecrecover and compare the recovered address with the account owner."},
+    {"id":"c149","has_sig_verification":"YES","evidence_lines":[152,157],"confidence":1.0,"rationale":"_validSignature calls ecrecover twice to recover the addresses of the two signers."},
+    {"id":"c150","has_sig_verification":"YES","evidence_lines":[234,270,286],"confidence":1.0,"rationale":"trade, availableVolume, and cancelOrder use ecrecover to check order signatures."},
+    {"id":"c151","has_sig_verification":"YES","evidence_lines":[164],"confidence":1.0,"rationale":"isValidSignature compares signer with the ecrecover result for the prefixed message hash."},
+    {"id":"c152","has_sig_verification":"NO","evidence_lines":[],"confidence":1.0,"rationale":"The casino uses an external randomness interface and contains no recovery call."},
+    {"id":"c153","has_sig_verification":"YES","evidence_lines":[257,294,311],"confidence":1.0,"rationale":"trade, availableVolume, and cancelOrder contain executable ecrecover calls."},
+    {"id":"c154","has_sig_verification":"NO","evidence_lines":[],"confidence":1.0,"rationale":"Ownership transfer and token operations contain no ecrecover or recovery precompile call."},
+    {"id":"c155","has_sig_verification":"YES","evidence_lines":[366],"confidence":1.0,"rationale":"The internal recover function unpacks the signature and returns ecrecover for supported recovery identifiers."},
+    {"id":"c156","has_sig_verification":"YES","evidence_lines":[255],"confidence":1.0,"rationale":"buyImplementation uses ecrecover to look up the recovered address in the authorized signer mapping."},
+    {"id":"c157","has_sig_verification":"YES","evidence_lines":[275,313,329],"confidence":1.0,"rationale":"The exchange invokes ecrecover in trade, availableVolume, and cancelOrder."},
+    {"id":"c158","has_sig_verification":"YES","evidence_lines":[263,304,320],"confidence":1.0,"rationale":"The exchange uses ecrecover to recover order signers in three functions."},
+    {"id":"c159","has_sig_verification":"YES","evidence_lines":[180],"confidence":1.0,"rationale":"verifySender compares the ecrecover result with delegatedSigner."},
+    {"id":"c160","has_sig_verification":"YES","evidence_lines":[229],"confidence":1.0,"rationale":"buyRecipient compares the ecrecover result with the configured signer."}
+  ]
+}
