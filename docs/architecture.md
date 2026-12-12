@@ -11,7 +11,7 @@ The protocol separates three operations. Proposers infer an answer, verifiers ch
 | Proposer | Commits to an answer and evidence hash, then reveals the matching opening. A positive answer supplies a witness for inspection. |
 | Verifier | Checks a specific revealed witness against the agreed task input and policy. Eligible verifiers contribute at most one positive attestation each and can reject individual submissions. |
 | Commitment contract | Records proposals and verdicts, applies the thresholds, and settles bonds at the permitted time. |
-| Review process | Uses a separate mandate to resolve referred cases. |
+| Review process | Uses a separate mandate to resolve escalated cases. |
 
 ## Deadlines and decision order
 
@@ -21,7 +21,7 @@ Reveal and verification overlap. At or after the reveal deadline, anyone can fin
 
 1. Finalize **YES** if the positive attestation threshold has been met.
 2. Finalize **NO** if the negative proposer quorum has been met.
-3. Refer the claim for further review.
+3. Escalate the task. Any subsequent review proceeds under a separate mandate.
 
 An early **YES** closes new attestations. Rejections can still be registered until the verification deadline. Bond settlement requires both a terminal outcome and the end of verification. The implementation is [VGHPCommitV5.sol](../code/contracts/VGHPCommitV5.sol).
 

@@ -2,13 +2,13 @@
 
 Research code and data for *No Single Orchestrator: A Verifier-Gated Harness Protocol for Trust-Minimized Coordination of Decentralized AI Agents*, by Hui Gong and Francesca Medda (manuscript v0.9).
 
-VGHP helps independent organisations decide which findings from their AI agents enter a shared record. Agents propose claims and cite evidence. Independent verifiers check the cited evidence off-chain. A commitment contract applies the agreed deadlines and thresholds, sets the final answer or refers the claim for review. Any subsequent institutional action remains subject to its own authorisation.
+VGHP helps independent organisations decide which findings from their AI agents enter a shared record. Agents propose claims and cite evidence. Independent verifiers check the cited evidence off-chain. A commitment contract applies the agreed deadlines and thresholds, finalizes the answer or records an escalation. Any subsequent institutional action remains subject to its own authorisation.
 
 ## Architecture
 
-![VGHP roles and authority. The requester fixes the task. The registrar manages verifier eligibility. Proposers provide evidence to verifiers off-chain. Proposals and verifier votes go to the commitment contract, which records a decision or referral.](docs/figures/vghp-architecture.png)
+![VGHP roles and authority. The requester fixes the task. The registrar manages verifier eligibility. Proposers provide evidence to verifiers off-chain. Proposals and verifier votes go to the commitment contract, which records a binding answer or an escalation.](docs/figures/vghp-architecture.png)
 
-In the evaluated protocol, a **YES** requires a quorum of verifier attestations. A **NO** requires a quorum of negative proposer reveals after the evidence deadline. If neither condition is met, the task goes to review. See [Protocol and replication architecture](docs/architecture.md) for the timing diagram, decision order, trust assumptions and component links.
+In the evaluated protocol, a **YES** requires a quorum of verifier attestations. A **NO** requires a quorum of negative proposer reveals after the evidence deadline. If neither condition is met, the task ends in an escalation. Any follow-up review operates under a separate mandate. See [Protocol and replication architecture](docs/architecture.md) for the timing diagram, decision order, trust assumptions and component links.
 
 ## Evaluation
 
@@ -21,7 +21,7 @@ The six-model panel contains Claude Haiku, Sonnet and Opus 5.5, GPT-6.2 Sol and 
 | T1 extension | 80 additional | Examine misleading strings, flags, identifier names and uncalled helpers. This group contains 70 transformed files and 10 controls. |
 | T2 call paths | 40 additional | Measure evidence discovery and check the effect of missed or invalid paths. |
 
-On the 60-file peer subset, majority voting made 60 wrong decisions with two copies of the opposing answer. VGHP made 23 correct decisions and referred 37. On the 70 transformed extension files, VGHP made zero to two wrong decisions per rotation of the remaining proposer. On T2, all models reported that a path existed and 235 of 240 paths passed the checker. In the two-negative-vote condition, each missed path became a false negative. The separate archived EVM study matched the rules on all 4,520 executions across 42 configurations. The six-model rotations were evaluated using the rules, while the archived EVM configurations use the recorded replay plan.
+On the 60-file peer subset, majority voting made 60 wrong decisions with two copies of the opposing answer. VGHP made 23 correct decisions and escalated 37 tasks. On the 70 transformed extension files, VGHP made zero to two wrong decisions per rotation of the remaining proposer. On T2, all models reported that a path existed and 235 of 240 paths passed the checker. In the two-negative-vote condition, each missed path became a false negative. The separate archived EVM study matched the rules on all 4,520 executions across 42 configurations. The six-model rotations were evaluated using the rules, while the archived EVM configurations use the recorded replay plan.
 
 ## Reproduce the tables
 
